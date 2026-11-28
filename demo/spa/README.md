@@ -152,7 +152,7 @@ in a view route listener.
 
 ## 5. Base URL & Relative Routing
 
-When serving the SPA from a subpath (e.g. `/spa/` or `https://ashlar.live.net.mk/spa/`), `<head>` declares the standard HTML base element:
+When serving the SPA from a subpath (e.g. `/spa/` or `https://demo.ashlar.software/spa/`), `<head>` declares the standard HTML base element:
 
 ```html
 <base href="/spa/">

@@ -112,6 +112,8 @@ function buildLlmsTxt() {
   lines.push('ln-ashlar provides a robust, production-proven foundation for web applications. It supports both Progressive Enhancement (Server-Rendered HTML in Laravel, Go, Rails, Django) and Client-Side Single Page Applications (SPAs consuming REST/JSON APIs).');
   lines.push('');
   lines.push('- Official Website: https://ashlar.software/');
+  lines.push('- Live Demo: https://demo.ashlar.software/');
+  lines.push('- Documentation: https://docs.ashlar.software/');
   lines.push('- GitHub Repository: https://github.com/livenetworks/ln-ashlar');
   lines.push('- npm Package: https://www.npmjs.com/package/@livenetworks/ashlar');
   lines.push('');
@@ -283,7 +285,7 @@ function buildLlmsFullTxt() {
   lines.push('');
   lines.push('## 🧭 PART 3: COMPONENT SELECTION ROUTER');
   lines.push('');
-  
+
   // Read component-router.md tables
   const routerPath = path.join(REPO_ROOT, 'docs-mcp', 'component-router.md');
   if (fs.existsSync(routerPath)) {

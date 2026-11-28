@@ -7,7 +7,7 @@ const pagesDir = join(__dir, 'pages');
 const shellPath = join(__dir, 'shell.html');
 const outDir = join(__dir, '..');
 // Sitemap <loc> values must be absolute URLs — Google rejects relative ones.
-const siteUrl = 'https://ashlar.live.net.mk/';
+const siteUrl = 'https://demo.ashlar.software/';
 
 
 function escapeRegex(str) {

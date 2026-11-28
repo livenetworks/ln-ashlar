@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ashlar.live.net.mk/sitemap.xml
+Sitemap: https://demo.ashlar.software/sitemap.xml

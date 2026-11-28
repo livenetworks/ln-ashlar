@@ -2,379 +2,379 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 	<!-- Main Demos -->
 	<url>
-		<loc>https://ashlar.live.net.mk/</loc>
+		<loc>https://demo.ashlar.software/</loc>
 		<changefreq>weekly</changefreq>
 		<priority>1.0</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/corporate/index.html</loc>
+		<loc>https://demo.ashlar.software/corporate/index.html</loc>
 		<changefreq>weekly</changefreq>
 		<priority>0.9</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/landing/index.html</loc>
+		<loc>https://demo.ashlar.software/landing/index.html</loc>
 		<changefreq>weekly</changefreq>
 		<priority>0.9</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/index.html</loc>
+		<loc>https://demo.ashlar.software/admin/index.html</loc>
 		<changefreq>weekly</changefreq>
 		<priority>0.9</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/spa/index.html</loc>
+		<loc>https://demo.ashlar.software/spa/index.html</loc>
 		<changefreq>weekly</changefreq>
 		<priority>0.8</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/docuflow/index.html</loc>
+		<loc>https://demo.ashlar.software/docuflow/index.html</loc>
 		<changefreq>weekly</changefreq>
 		<priority>0.7</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/scoped-theme.html</loc>
+		<loc>https://demo.ashlar.software/scoped-theme.html</loc>
 		<changefreq>weekly</changefreq>
 		<priority>0.7</priority>
 	</url>
 
 	<!-- Admin Demo Pages -->
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/accordion.html</loc>
+		<loc>https://demo.ashlar.software/admin/accordion.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/ajax.html</loc>
+		<loc>https://demo.ashlar.software/admin/ajax.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/api-connector.html</loc>
+		<loc>https://demo.ashlar.software/admin/api-connector.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/api-queue.html</loc>
+		<loc>https://demo.ashlar.software/admin/api-queue.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/autoresize.html</loc>
+		<loc>https://demo.ashlar.software/admin/autoresize.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/autosave.html</loc>
+		<loc>https://demo.ashlar.software/admin/autosave.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/cards.html</loc>
+		<loc>https://demo.ashlar.software/admin/cards.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/chip.html</loc>
+		<loc>https://demo.ashlar.software/admin/chip.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/circular-progress.html</loc>
+		<loc>https://demo.ashlar.software/admin/circular-progress.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/confirm.html</loc>
+		<loc>https://demo.ashlar.software/admin/confirm.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/coordinator.html</loc>
+		<loc>https://demo.ashlar.software/admin/coordinator.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/couchdb-connector.html</loc>
+		<loc>https://demo.ashlar.software/admin/couchdb-connector.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/density.html</loc>
+		<loc>https://demo.ashlar.software/admin/density.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/diagnostics.html</loc>
+		<loc>https://demo.ashlar.software/admin/diagnostics.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/dropdown.html</loc>
+		<loc>https://demo.ashlar.software/admin/dropdown.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/editor.html</loc>
+		<loc>https://demo.ashlar.software/admin/editor.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/empty-state.html</loc>
+		<loc>https://demo.ashlar.software/admin/empty-state.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/external-links.html</loc>
+		<loc>https://demo.ashlar.software/admin/external-links.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/filter.html</loc>
+		<loc>https://demo.ashlar.software/admin/filter.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/forms.html</loc>
+		<loc>https://demo.ashlar.software/admin/forms.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/getting-started.html</loc>
+		<loc>https://demo.ashlar.software/admin/getting-started.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/http.html</loc>
+		<loc>https://demo.ashlar.software/admin/http.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/icons.html</loc>
+		<loc>https://demo.ashlar.software/admin/icons.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/include.html</loc>
+		<loc>https://demo.ashlar.software/admin/include.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/kbd.html</loc>
+		<loc>https://demo.ashlar.software/admin/kbd.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/layout.html</loc>
+		<loc>https://demo.ashlar.software/admin/layout.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/link.html</loc>
+		<loc>https://demo.ashlar.software/admin/link.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/list.html</loc>
+		<loc>https://demo.ashlar.software/admin/list.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/localization.html</loc>
+		<loc>https://demo.ashlar.software/admin/localization.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/mixins.html</loc>
+		<loc>https://demo.ashlar.software/admin/mixins.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/modal.html</loc>
+		<loc>https://demo.ashlar.software/admin/modal.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/nav.html</loc>
+		<loc>https://demo.ashlar.software/admin/nav.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/obfuscator.html</loc>
+		<loc>https://demo.ashlar.software/admin/obfuscator.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/page-header.html</loc>
+		<loc>https://demo.ashlar.software/admin/page-header.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/persist.html</loc>
+		<loc>https://demo.ashlar.software/admin/persist.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/picklist.html</loc>
+		<loc>https://demo.ashlar.software/admin/picklist.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/popover.html</loc>
+		<loc>https://demo.ashlar.software/admin/popover.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/progress.html</loc>
+		<loc>https://demo.ashlar.software/admin/progress.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/prose.html</loc>
+		<loc>https://demo.ashlar.software/admin/prose.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/repeater.html</loc>
+		<loc>https://demo.ashlar.software/admin/repeater.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/router.html</loc>
+		<loc>https://demo.ashlar.software/admin/router.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/search.html</loc>
+		<loc>https://demo.ashlar.software/admin/search.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/sections.html</loc>
+		<loc>https://demo.ashlar.software/admin/sections.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/slug.html</loc>
+		<loc>https://demo.ashlar.software/admin/slug.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/sortable.html</loc>
+		<loc>https://demo.ashlar.software/admin/sortable.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/stat-card.html</loc>
+		<loc>https://demo.ashlar.software/admin/stat-card.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/status-badge.html</loc>
+		<loc>https://demo.ashlar.software/admin/status-badge.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/stepper.html</loc>
+		<loc>https://demo.ashlar.software/admin/stepper.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/store-usecase.html</loc>
+		<loc>https://demo.ashlar.software/admin/store-usecase.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/store.html</loc>
+		<loc>https://demo.ashlar.software/admin/store.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/table-api.html</loc>
+		<loc>https://demo.ashlar.software/admin/table-api.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/table-filter.html</loc>
+		<loc>https://demo.ashlar.software/admin/table-filter.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/table-seed.html</loc>
+		<loc>https://demo.ashlar.software/admin/table-seed.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/table.html</loc>
+		<loc>https://demo.ashlar.software/admin/table.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/tables.html</loc>
+		<loc>https://demo.ashlar.software/admin/tables.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/tabs.html</loc>
+		<loc>https://demo.ashlar.software/admin/tabs.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/time.html</loc>
+		<loc>https://demo.ashlar.software/admin/time.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/timeline.html</loc>
+		<loc>https://demo.ashlar.software/admin/timeline.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/toast.html</loc>
+		<loc>https://demo.ashlar.software/admin/toast.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/toggle.html</loc>
+		<loc>https://demo.ashlar.software/admin/toggle.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/tooltip.html</loc>
+		<loc>https://demo.ashlar.software/admin/tooltip.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/translations.html</loc>
+		<loc>https://demo.ashlar.software/admin/translations.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/typography.html</loc>
+		<loc>https://demo.ashlar.software/admin/typography.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/upload.html</loc>
+		<loc>https://demo.ashlar.software/admin/upload.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/utilities.html</loc>
+		<loc>https://demo.ashlar.software/admin/utilities.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/validate.html</loc>
+		<loc>https://demo.ashlar.software/admin/validate.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/websocket-connector.html</loc>
+		<loc>https://demo.ashlar.software/admin/websocket-connector.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://ashlar.live.net.mk/admin/write-workflow.html</loc>
+		<loc>https://demo.ashlar.software/admin/write-workflow.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
 	</url>
