@@ -4,6 +4,14 @@ A chronological index of releases for the Ashlar UI framework. Each release incl
 
 ---
 
+### [v2.3.0](./v2.3.0.md) — November 29, 2026
+Out-of-the-box horizontal table scrolling with bounded scrollports (`--table-max-block-size`) and pinned `100cqi` toolbars/footers, balanced `<th>` wrapping, `--table-cell-max-width` truncation, `@mixin table-fixed` / `.table-fixed`, fluid `%` vs `px` column locking in `ln-table`, nested interactive control isolation in `ln-ajax` & `ln-sortable`, header/button polish, and `ashlar.software` domain links.  
+👉 [Read full v2.3.0 release notes](./v2.3.0.md)
+
+### [v2.2.10](./v2.2.10.md) — November 28, 2026
+Lifecycle & DOM ownership fixes in `ln-translations` and `ln-repeater`, shared `coerceBool()` helper in `ln-core`, automated doc link validation (`npm run check:doc-links`), and MCP/doctrine alignment.  
+👉 [Read full v2.2.10 release notes](./v2.2.10.md)
+
 ### [v2.2.9](./v2.2.9.md) — November 24, 2026
 npm registry release for `ln-repeater` and `ln-translations` dynamic-row sync (superseding previously used npm version `2.2.8`), plus draft-release handling fix in `scripts/publish-github-releases.mjs`.  
 👉 [Read full v2.2.9 release notes](./v2.2.9.md)

@@ -150,7 +150,7 @@ The `ln-ashlar` mixin architecture powers the **Visual Theme Layer** (`ln-ashlar
 | `card-add` | mixin | — | "Add new item" overlay on `card`: dashed transparent border, no shadow, centred muted icon + label that turns accent on hover; works on `<a>` and `<button>` |
 | `card-header`, `card-body`, `card-footer` | mixin | — | Internal card structural regions with standard padding |
 | `section` | mixin | — | Page section vertical rhythm and container constraints |
-| `table-base`, `table-striped` | mixin | `$sticky: true`, `$responsive: true` | Full table styling with sunken, page-sticky header and interactive hover |
+| `table-base`, `table-striped`, `table-fixed` | mixin | `$sticky: true`, `$responsive: true` | Full table styling with sunken sticky header, interactive hover, balanced `<th>` wrapping, and optional fixed-layout truncation |
 | `form-grid`, `form-input`, `form-label`, `form-element` | mixin | — | Responsive 6-column form grid, input, and field wrapper styling |
 | `btn`, `btn-soft`, `btn-ghost` | mixin | — | Turnkey button variants with interaction states |
 | `chip` | mixin | — | Dismissible pill badge with delete action |

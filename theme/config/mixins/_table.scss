@@ -17,6 +17,7 @@
 
 @mixin table-base($sticky: true, $responsive: true) {
 	@include w-full;
+	table-layout: var(--table-layout, auto);
 	background: var(--color-bg);
 	--radius: var(--radius-lg);
 	border-radius: var(--radius);
@@ -73,9 +74,12 @@
 		top: auto;
 		z-index: auto;
 		vertical-align: middle;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
+		// Wrap multi-word headers to balanced lines instead of blowing out column widths;
+		// use th.nowrap for explicit single-line headers.
+		white-space: normal;
+		text-wrap: balance;
+		line-height: 1.3;
+		overflow-wrap: break-word;
 
 		// Shared header-button stack — cascading single vs double action
 		&:has(:is([data-ln-sort], [data-ln-table-col-filter])) {
@@ -104,6 +108,10 @@
 				right: calc(var(--padding-x, var(--size-md)) + 1.75rem);
 			}
 		}
+	}
+
+	th[data-ln-table-col-select] {
+		inline-size: 3rem;
 	}
 
 	tbody tr {
@@ -149,6 +157,8 @@
 	td.nowrap,
 	th.nowrap {
 		@include whitespace-nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 
 	// Sticky section footer inside sticky/enhanced tables
@@ -210,6 +220,7 @@
 		--padding-x: var(--size-md);
 		padding: var(--padding-y) var(--padding-x);
 		border-block-end: none;
+		max-inline-size: none;
 		@include relative;
 	}
 
@@ -263,6 +274,20 @@
 	tbody tr:nth-child(odd) {
 		--color-bg: var(--bg-sunken);
 		background: var(--color-bg);
+	}
+}
+
+@mixin table-fixed {
+	--table-layout: fixed;
+
+	th,
+	td {
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	td {
+		white-space: nowrap;
 	}
 }
 

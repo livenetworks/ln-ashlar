@@ -4,6 +4,8 @@ import { guardBody, dispatch, dispatchCancelable, shouldInterceptLink, observeAt
 	const DOM_SELECTOR = 'data-ln-ajax';
 	const DOM_ATTRIBUTE = 'lnAjax';
 	const SCOPE_ATTR = 'data-ln-data-coordinator-scope';
+	// Interactive descendants of an ajax link that handle their own click.
+	const NESTED_CONTROL_SELECTOR = 'button, input, select, textarea, label, summary, [role="button"], [data-ln-sortable-handle]';
 
 	if (window[DOM_ATTRIBUTE] !== undefined) return;
 
@@ -39,6 +41,11 @@ import { guardBody, dispatch, dispatchCancelable, shouldInterceptLink, observeAt
 
 			const handler = function (e) {
 				if (!shouldInterceptLink(e, link)) return;
+				// A control nested inside the link (delete button in a card,
+				// sortable handle, checkbox…) owns its click — the link must
+				// not hijack it, or preventDefault here cancels its action.
+				const control = e.target.closest(NESTED_CONTROL_SELECTOR);
+				if (control && control !== link && link.contains(control)) return;
 
 				e.preventDefault();
 				const url = link.getAttribute('href');

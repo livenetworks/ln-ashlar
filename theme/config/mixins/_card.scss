@@ -7,6 +7,8 @@
 @use 'shadows' as *;
 @use 'transitions' as *;
 @use 'position' as *;
+@use 'breakpoints' as *;
+@use 'layout' as *;
 @use 'focus' as *;
 @use 'btn' as *;
 
@@ -207,14 +209,47 @@
 	--nested-card-bg:     var(--bg-elevated);
 	--nested-card-shadow: none;
 
-	// `clip`, not `auto` — a scrolling cell would trap the sticky thead.
-	&:has(> :is(table, .table-container, [data-ln-table], [data-ln-table-coordinator])) {
+	// `clip`, not `auto` — inner wrappers (.table-container, [data-ln-table])
+	// own their own scroll viewport.
+	&:has(> :is(.table-container, [data-ln-table], [data-ln-table-coordinator])) {
 		overflow-x: clip;
 		max-width: 100%;
 	}
 
+	// Bare <table> directly in panel-body: panel-body itself is the bounded scrollport
+	// so wide tables scroll horizontally while <thead> and sibling toolbar stay sticky.
+	&:has(> table) {
+		@include container(table);
+		display: grid;
+		grid-template-columns: minmax(100%, max-content);
+		overflow: auto;
+		overscroll-behavior-x: contain;
+		max-inline-size: 100%;
+		max-block-size: var(--table-max-block-size, min(75dvh, 48rem));
+
+		> :not(table, template, script, [hidden], [data-ln-popover]) {
+			inline-size: 100cqi;
+			position: sticky;
+			inset-inline-start: 0;
+		}
+
+		@include mq-down(md) {
+			display: block;
+			overflow: clip;
+			max-block-size: none;
+
+			> :not(table, template, script, [hidden], [data-ln-popover]) {
+				inline-size: auto;
+			}
+		}
+	}
+
+	&:has(> .ln-table__toolbar + table) {
+		gap: 0;
+	}
+
 	table {
-		min-width: var(--table-min-width, 600px);
+		min-width: var(--table-min-width, 0);
 	}
 
 	// Auto-flush: ONLY when the table (or .table-container) is the

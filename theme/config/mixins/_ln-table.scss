@@ -6,6 +6,7 @@
 @use 'borders' as *;
 @use 'shadows' as *;
 @use 'position' as *;
+@use 'breakpoints' as *;
 @use 'transitions' as *;
 @use 'interaction' as *;
 @use 'motion' as *;
@@ -35,12 +36,25 @@
 	--radius: var(--radius-lg);
 	border-radius: var(--radius);
 	background: var(--color-bg);
-	// `clip` not `auto` — no scroll container, so the sticky thead/footer
-	// bind to the outer .app-main > section scroll surface (same doctrine
-	// as @mixin section-card).
-	overflow-x: clip;
+	// Bounded scrollport + container query host: grid track `minmax(100%, max-content)`
+	// lets wide tables scroll horizontally while sticky <thead>, toolbar and footer
+	// stay pinned inside the frame.
+	@include container(ln-table);
+	display: grid;
+	grid-template-columns: minmax(100%, max-content);
+	overflow: auto;
+	overscroll-behavior-x: contain;
 	overflow-anchor: none;
-	max-width: 100%;
+	max-inline-size: 100%;
+	max-block-size: var(--table-max-block-size, min(75dvh, 48rem));
+
+	// Keep chrome children (toolbar, filters, chips, footer) pinned to the visible
+	// scrollport width during horizontal scroll.
+	> :not(table, template, script, [hidden]) {
+		inline-size: 100cqi;
+		position: sticky;
+		inset-inline-start: 0;
+	}
 
 	// Table overrides inside component
 	table {
@@ -50,7 +64,7 @@
 		border-radius: 0;
 		box-shadow: none;
 		table-layout: var(--table-layout, auto);
-		min-width: var(--table-min-width, 768px);
+		min-width: var(--table-min-width, 0);
 	}
 
 	// Pinned under the sibling toolbar when one exists (ln-table-toolbar-stack).
@@ -65,11 +79,13 @@
 		background: var(--bg-sunken);
 	}
 
-	// Prevent height fluctuation on recycled virtual table rows
+	// Prevent height fluctuation on recycled virtual table rows and cap
+	// wide single-line cells so normal tables fit without overflowing.
 	tbody tr[data-ln-table-row] td {
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
+		max-inline-size: var(--table-cell-max-width, 20rem);
 	}
 
 	// First td override -- remove global bold/bg
@@ -78,6 +94,17 @@
 		font-weight: normal;
 		--color-fg: var(--fg-muted);
 		color: var(--color-fg);
+	}
+
+	// Mobile card mode: drop nested scrollport so stacked cards scroll with the page.
+	@include mq-down(md) {
+		display: block;
+		overflow: clip;
+		max-block-size: none;
+
+		> :not(table, template, script, [hidden]) {
+			inline-size: auto;
+		}
 	}
 }
 
@@ -138,11 +165,14 @@
 @mixin ln-table-thead-toolbar {
 	// <th> resets — chrome lives on the inner <div>.
 	padding: 0;
+	overflow: visible;
 	text-align: left;
 	text-transform: none;
 	letter-spacing: normal;
 	font-size: var(--font-size);
 	font-weight: normal;
+	background: var(--color-bg);
+	border-block-end: var(--border-width) solid var(--border-subtle);
 
 	> div {
 		@include panel-header;
@@ -150,7 +180,10 @@
 		gap: var(--size-md);
 		border-radius: 0;
 		background: var(--color-bg);
-		border-bottom: var(--border-width) solid var(--border-subtle);
+		border-bottom: none;
+		inline-size: 100cqi;
+		position: sticky;
+		inset-inline-start: 0;
 
 		h3 {
 			margin: 0;
@@ -209,7 +242,7 @@
 	color: var(--color-fg);
 	position: sticky;
 	bottom: 0;
-	z-index: var(--z-sticky);
+	z-index: calc(var(--z-sticky) + 1);
 	isolation: isolate;
 
 	strong {

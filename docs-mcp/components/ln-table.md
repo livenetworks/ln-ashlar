@@ -316,7 +316,7 @@ Styles are divided according to **Separation of Concerns**:
 2. **Behavioral State Layer:** Defined in the component styles [ln-table.scss](../../components/ln-table/ln-table.scss).
 
 ### Core SCSS Mixins
-* `@mixin ln-table`: Styles border radii, header stickiness (`position: sticky`), shadows, and responsive scrolling wrapper.
+* `@mixin ln-table`: Styles border radii, bounded scrollport (`overflow: auto`, `max-block-size: var(--table-max-block-size, min(75dvh, 48rem))`) for horizontal/vertical scrolling with `minmax(100%, max-content)` grid tracks, sticky `<thead>`, pinned `100cqi` toolbar/footer chrome, `--table-cell-max-width` (`20rem`) cell truncation, and mobile card fallback (`overflow: clip` below `md`).
 * `@mixin ln-table-footer`: Styles the sticky footer at the bottom.
 * `@mixin ln-table-empty-state`: Centers and shapes empty search placeholders.
 * `@mixin ln-table-spacer-row`: Applied to `.ln-table__spacer` virtual scroll mock elements to hide paddings, borders, and backgrounds.
@@ -350,7 +350,7 @@ Automatically activates when rows exceed `VIRTUAL_THRESHOLD = 200`.
 ```
 
 #### 2. Width Locking (`_lockColumnWidths`)
-To prevent column width adjustments as virtual scrolling swaps rows in and out of the viewport, the table generates a `<colgroup>` element with fixed column widths measured in pixels from the headers (`<th>`) upon initial render.
+To prevent column width adjustments as virtual scrolling swaps rows in and out of the viewport, `ln-table` generates a `<colgroup>` on initial render: when the table naturally fits inside its host (`totalWidth <= hostWidth`), columns are locked with fluid percentages (`%`) so resizing the window or toggling a sidebar shrinks columns smoothly without triggering a spurious horizontal scrollbar; when the table naturally overflows its host, columns are locked in pixels (`px`) so wide columns remain readable and scroll horizontally. Any consumer-authored `<colgroup>` or explicit `table-layout: fixed` (`.table-fixed` / `--table-layout: fixed`) is respected without overwriting column widths.
 
 #### 3. Locale-Aware Sorting
 Text comparisons utilize `Intl.Collator` read from the document `<html lang>` tag (case-insensitive, ignoring diacritics). Status counters in the footer are localized via `Intl.NumberFormat`.

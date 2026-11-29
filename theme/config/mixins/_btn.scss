@@ -184,6 +184,11 @@
 	svg.ln-icon {
 		--icon-size: 0.875rem;
 	}
+
+	&:has(> svg:only-child) {
+		--btn-padding-y: var(--size-2xs);
+		--btn-padding-x: var(--size-2xs);
+	}
 }
 
 @mixin btn-group {

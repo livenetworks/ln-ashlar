@@ -82,6 +82,7 @@
 		--color-fg: var(--fg-muted);
 		--btn-padding-y: 0;
 		--btn-padding-x: 0;
+		min-height: 0;
 		color: var(--color-fg);
 		box-shadow: none;
 
@@ -131,17 +132,19 @@
 	// search labels read --padding-y from @mixin form-input-icon-group
 	// (same var(--size-xs) value), so the formula resolves identically
 	// for both. Border-box is the project default (scss/base/_reset.scss).
-	:is(button, label) {
+	label {
 		min-height: calc(var(--control-line-height) + 2 * var(--padding-y) + 2 * var(--border-width));
 	}
 
-	button {
+	:is(button, a) {
 		// Bordered variant re-bound over @mixin app-header's ghost
 		// default. --color-border is already a composed hsl() value;
 		// read directly (no extra hsl() wrap).
 		--btn-border: var(--color-border);
 		--btn-padding-y: var(--size-xs);
 		--btn-padding-x: var(--size-sm-up);
+		--btn-line-height: 1.25;
+		min-height: 0;
 		@include text-xs;
 		font-weight: var(--font-medium);
 		border-radius: var(--radius);

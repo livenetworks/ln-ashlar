@@ -25,6 +25,12 @@
 			"sources": [
 				"ln-ajax-dev.scss"
 			]
+		},
+		"data-ln-sortable-handle": {
+			"direction": null,
+			"sources": [
+				"src/ln-ajax.js"
+			]
 		}
 	}
 }

@@ -32,6 +32,19 @@ import { registerComponent, dispatch, dispatchCancelable } from '../../ln-core';
 		};
 		dom.addEventListener('pointerdown', this._onPointerDown);
 
+		// A handle is a drag affordance, never an activation target. Items are
+		// often clickable cards (`<li><a href>…handle…</a></li>`); without this
+		// the click that ends a press on the handle would follow the link.
+		// Capture phase on the list root runs before any listener on the
+		// ancestor <a> (e.g. ln-ajax), so the link never sees the click.
+		this._onHandleClick = function (e) {
+			const handle = e.target.closest('[' + HANDLE_ATTR + ']');
+			if (!handle || !dom.contains(handle)) return;
+			e.preventDefault();
+			e.stopPropagation();
+		};
+		dom.addEventListener('click', this._onHandleClick, true);
+
 		return this;
 	}
 
@@ -40,6 +53,7 @@ import { registerComponent, dispatch, dispatchCancelable } from '../../ln-core';
 	_component.prototype.destroy = function () {
 		if (!this.dom[DOM_ATTRIBUTE]) return;
 		this.dom.removeEventListener('pointerdown', this._onPointerDown);
+		this.dom.removeEventListener('click', this._onHandleClick, true);
 		delete this.dom[DOM_ATTRIBUTE];
 	};
 
@@ -76,6 +90,8 @@ import { registerComponent, dispatch, dispatchCancelable } from '../../ln-core';
 		if (before.defaultPrevented) return;
 
 		e.preventDefault();
+		e.stopPropagation();
+		e.stopImmediatePropagation();
 		handle.setPointerCapture(e.pointerId);
 
 		this._dragging = item;
@@ -119,6 +135,11 @@ import { registerComponent, dispatch, dispatchCancelable } from '../../ln-core';
 
 	_component.prototype._handlePointerMove = function (e) {
 		if (!this._dragging) return;
+		if (e) {
+			e.preventDefault();
+			e.stopPropagation();
+			e.stopImmediatePropagation();
+		}
 
 		const children = Array.from(this.dom.children);
 		const dragging = this._dragging;
@@ -173,6 +194,11 @@ import { registerComponent, dispatch, dispatchCancelable } from '../../ln-core';
 
 	_component.prototype._handlePointerEnd = function (e) {
 		if (!this._dragging) return;
+		if (e) {
+			e.preventDefault();
+			e.stopPropagation();
+			e.stopImmediatePropagation();
+		}
 
 		const item = this._dragging;
 		const children = Array.from(this.dom.children);

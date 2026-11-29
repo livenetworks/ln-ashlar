@@ -663,19 +663,37 @@ import { calculateSelectionState, calculateVirtualWindow, calculatePoolSize, tog
 
 	_component.prototype._lockColumnWidths = function () {
 		if (!this.table || !this.thead || this._colgroup) return;
+		// Respect consumer-authored <colgroup> or CSS fixed layout without overwriting column widths.
+		const existingColgroup = this.table.querySelector(':scope > colgroup');
+		if (existingColgroup) {
+			this._colgroup = existingColgroup;
+			return;
+		}
+		if (getComputedStyle(this.table).tableLayout === 'fixed') return;
 		// Header row has no box (card mode, hidden ancestor): don't lock 0px columns; retried on resize.
 		if (this.ths.length && !this.ths[0].offsetWidth) return;
 
+		const hostWidth = this.dom ? this.dom.clientWidth : 0;
+		const widths = this.ths.map(function (th) { return th.offsetWidth; });
+		const totalWidth = widths.reduce(function (sum, w) { return sum + w; }, 0);
+		// Use fluid percentages when the table fits its host so sidebar/window resizes
+		// shrink smoothly without triggering a spurious horizontal scrollbar; keep px
+		// when the table naturally overflows so wide columns remain readable and scroll.
+		const fitsHost = hostWidth > 0 && totalWidth > 0 && totalWidth <= hostWidth + 1;
+
 		const colgroup = document.createElement('colgroup');
-		this.ths.forEach(function (th) {
+		this.ths.forEach(function (th, i) {
 			const col = document.createElement('col');
-			col.style.width = th.offsetWidth + 'px';
+			col.style.width = fitsHost
+				? ((widths[i] / totalWidth) * 100).toFixed(3) + '%'
+				: widths[i] + 'px';
 			colgroup.appendChild(col);
 		});
 
 		this.table.insertBefore(colgroup, this.table.firstChild);
 		this.table.style.tableLayout = 'fixed';
 		this._colgroup = colgroup;
+		this._colgroupOwned = true;
 	};
 
 	// ─── Render ────────────────────────────────────────────────
@@ -813,6 +831,15 @@ import { calculateSelectionState, calculateVirtualWindow, calculatePoolSize, tog
 		// Resize shares the scroll rAF; the flag scopes re-measuring to resize frames.
 		// A lock deferred while the header row had no box happens here, before the re-measure.
 		this._resizeHandler = function () {
+			const nextScrollContainer = _findScrollContainer(self.dom, self.table);
+			if (nextScrollContainer !== self._scrollContainer) {
+				const prevTarget = self._scrollContainer || window;
+				prevTarget.removeEventListener('scroll', self._scrollHandler);
+				if (self._scrollContainer) self._scrollContainer.style.overflowAnchor = '';
+				self._scrollContainer = nextScrollContainer;
+				if (self._scrollContainer) self._scrollContainer.style.overflowAnchor = 'none';
+				(self._scrollContainer || window).addEventListener('scroll', self._scrollHandler, { passive: true });
+			}
 			self._lockColumnWidths();
 			self._vResized = true;
 			self._scrollHandler();
@@ -1724,8 +1751,9 @@ import { calculateSelectionState, calculateVirtualWindow, calculatePoolSize, tog
 		if (this._selectAllCheckbox && this._onSelectAll) this._selectAllCheckbox.removeEventListener('change', this._onSelectAll);
 
 		if (this._colgroup) {
-			this._colgroup.remove();
+			if (this._colgroupOwned) this._colgroup.remove();
 			this._colgroup = null;
+			this._colgroupOwned = false;
 		}
 		if (this.table) this.table.style.tableLayout = '';
 		if (this._windowed) this._teardownWindow();

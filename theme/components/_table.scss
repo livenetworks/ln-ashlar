@@ -25,14 +25,23 @@ table {
 
 .table-container {
 	@include container(table);
-	// `clip`, not `auto` — keeps the thead pinned to the page scroller;
-	// narrow containers stack records instead (below).
-	overflow-x: clip;
+	// Bounded scrollport: wide tables scroll horizontally while <thead> stays sticky.
+	overflow: auto;
+	overscroll-behavior-x: contain;
+	max-inline-size: 100%;
+	max-block-size: var(--table-max-block-size, min(75dvh, 48rem));
+	border-radius: var(--radius-lg);
 
-	// Narrow container (e.g. a side column on desktop) — same card mode.
+	// Narrow container (e.g. a side column on desktop) — card mode, no nested scroll.
 	@include cq-down(md, table) {
+		overflow: clip;
+		max-block-size: none;
 		table { @include table-responsive; }
 	}
+}
+
+table.table-fixed {
+	@include table-fixed;
 }
 
 // ─── Shared Column Filter Button ─────────────────────────────────
