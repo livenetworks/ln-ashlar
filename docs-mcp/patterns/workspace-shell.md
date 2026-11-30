@@ -255,7 +255,7 @@ Submit New Issue modal      ──► ln-validate gates submit         ──►
 ## 5. Common Pitfalls
 
 > [!CAUTION]
-> 1. **Do Not Expect a Skin Alone to Produce a 3-Column Shell:** `data-skin` only rebinds visual tokens (radii, shadows, borders, tints, motion). Moving from a fixed full-width header + 2-column [`app-shell`](../css/app-shell.md) to 3 full-height panes requires workspace grid CSS and markup.
+> 1. **Do Not Expect a Skin Alone to Produce a 3-Column Shell:** `data-skin` governs visual tokens (radii, shadows, borders, tints, motion, `--panel-header-bg`) and surface/edge rules (for example, `demo/themes/enterprise-edge.css` layers an edge-to-edge canvas, sunken block headers, and flush sticky-header tables onto the 2-column [`app-shell`](../css/app-shell.md)). Moving from a fixed full-width header + 2-column shell to 3 full-height panes still requires workspace grid CSS and markup.
 > 2. **Always Pair With `data-density="compact"`:** Under R6 in [`theming`](../css/theming.md), geometric tokens (`--font-size`, `--padding-y`, `--gap`, `--density-row-h`) are owned by `[data-density]`, not `[data-skin]`.
 > 3. **Zero `--shadow-xs` and `--shadow-sm` Alongside `--shadow-resting`:** Inputs read `--shadow-xs` directly and nested `[data-theme]` islands re-derive `--shadow-resting: var(--shadow-sm)`. Leave `--shadow-md` and `--shadow-xl` intact so popovers and modals retain elevation.
 > 4. **Always Rebind `--transition: var(--transition-base)`:** Without rebinding `--transition` on the `[data-skin]` rule, elements reading `var(--transition)` stay frozen on `:root`'s default timing.

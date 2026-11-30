@@ -4,6 +4,14 @@ A chronological index of releases for the Ashlar UI framework. Each release incl
 
 ---
 
+### [v2.5.0](./v2.5.0.md) — December 1, 2026
+Edge-to-edge `enterprise-edge` layout, sunken block headers, marginless/paddingless tables, and page-level sticky `<thead>` headers in `demo/admin/`, multi-page Workspace SPA routing & `ln-data-store` seeding (`demo/workspace/`, `server.ts`, `worker.ts`), and updated MCP documentation (`theming.md`, `tables.md`, `workspace-shell.md`).  
+👉 [Read full v2.5.0 release notes](./v2.5.0.md)
+
+### [v2.4.0](./v2.4.0.md) — November 30, 2026
+New `enterprise-edge` structural skin, interactive three-column Linear-inspired Workspace demo (`demo/workspace/`), and expanded MCP documentation (`workspace-shell.md`, `theming.md`, `app-shell.md`, `presentation.md`, `component-router.md`).  
+👉 [Read full v2.4.0 release notes](./v2.4.0.md)
+
 ### [v2.3.0](./v2.3.0.md) — November 29, 2026
 Out-of-the-box horizontal table scrolling with bounded scrollports (`--table-max-block-size`) and pinned `100cqi` toolbars/footers, balanced `<th>` wrapping, `--table-cell-max-width` truncation, `@mixin table-fixed` / `.table-fixed`, fluid `%` vs `px` column locking in `ln-table`, nested interactive control isolation in `ln-ajax` & `ln-sortable`, header/button polish, and `ashlar.software` domain links.  
 👉 [Read full v2.3.0 release notes](./v2.3.0.md)

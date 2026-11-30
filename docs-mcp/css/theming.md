@@ -85,7 +85,10 @@ The `ln-ashlar` theming system enables Dark Mode, custom client branding (`brand
 
 ### Variant 4: Enterprise Edge Structural Skin
 
-Pairs flat resting surfaces and crisp radii with preserved floating shadows (`popover` / `modal`) and `data-density="compact"` for dense, full-bleed workspaces (see [`workspace-shell`](../patterns/workspace-shell.md)):
+Pairs flat resting surfaces and crisp radii with preserved floating shadows (`popover` / `modal`) and `data-density="compact"` for dense, full-bleed workspaces (see [`workspace-shell`](../patterns/workspace-shell.md)). Two reference implementations exist in the demos:
+
+- **3-Column Workspace (`demo/workspace/workspace.css`):** Full-height split workspace paired with `data-density="compact"`.
+- **Edge-to-Edge Admin Shell (`demo/themes/enterprise-edge.css`):** Layers an edge-to-edge treatment directly onto the standard 2-column [`app-shell`](./app-shell.md) without HTML changes — sets `--panel-header-bg: var(--bg-sunken)` (sunken full-bleed block headers on `.section-card > header`, `.page-header`, and `#dashboard-welcome`), drops outer `.app-main > section` and `.app-content-wrapper` gutters (`--bg-base` canvas, `0` radius, 1px horizontal section dividers), flushes tables and `.ln-table__toolbar` edge-to-edge without margins/padding, and uses `overflow: clip; max-block-size: none` on `.section-card`, `.table-container`, and `main:has(> table)` so `<thead>` sticks to `.app-main > section` (while `[data-ln-table]` keeps its bounded virtual-scroll scrollport).
 
 ```html
 <html lang="en" data-mode="light" data-skin="enterprise-edge" data-density="compact">
@@ -117,7 +120,7 @@ Pairs flat resting surfaces and crisp radii with preserved floating shadows (`po
 | `data-skin="glass"` | attribute | — | Glass structural preset — flat radius/shadow, translucent button chrome, accent nav/menu rebinds. Polarity-agnostic |
 | `data-skin="outline"` | attribute | — | Outline structural preset — zero shadows, stronger subtle borders (`neutral-300`), transparent outlined button chrome. Polarity-agnostic |
 | `data-skin="hairline"` | attribute | — | Hairline structural preset — zero shadows across all layers, fast cubic-bezier transitions with `--transition` rebound. Polarity-agnostic |
-| `data-skin="enterprise-edge"` | attribute | — | Enterprise workspace structural preset (demo in `demo/workspace/workspace.css`) — full-bleed `--max-w-container: 100%`, crisp 3–16px radii, flat resting/input shadows (`--shadow-xs/sm/resting: none`) while preserving floating/overlay shadows (`--shadow-md/xl`), subtle `--btn-border`, and fast transitions. Pair with `data-density="compact"`. Polarity-agnostic |
+| `data-skin="enterprise-edge"` | attribute | — | Enterprise workspace structural preset (`demo/workspace/workspace.css` and edge-to-edge `app-shell` layer in `demo/themes/enterprise-edge.css`) — full-bleed `--max-w-container: 100%`, crisp 3–16px radii, flat resting/input shadows (`--shadow-xs/sm/resting: none`) while preserving floating/overlay shadows (`--shadow-md/xl`), subtle `--btn-border`, `--panel-header-bg: var(--bg-sunken)`, edge-to-edge sunken header blocks, flush sticky-header tables, and fast transitions. Pair with `data-density="compact"`. Polarity-agnostic |
 | `--brand-primary` | token | `201 96% 32%` | Primary brand color bare HSL triplet (sky blue; lifts to `199 89% 64%` with an ink label on dark surfaces outside a `[data-theme]`) |
 | `--brand-secondary` | token | `160 84% 36%` | Secondary brand color bare HSL triplet |
 | `--bg-base` | token | `hsl(var(--color-white)) (light) / hsl(var(--color-neutral-100)) (dark)` | Base canvas background |
@@ -158,7 +161,7 @@ Pairs flat resting surfaces and crisp radii with preserved floating shadows (`po
 > 6. **Authoring Flat-Resting Skins Without Cascade Leaks:**
 >    - Setting only `--shadow-resting: none` leaves form controls shadowed because `input`, `textarea`, `select`, and `[data-ln-date-field]` read `--shadow-xs` directly; and nested `[data-theme]` islands re-evaluate `--shadow-resting: var(--shadow-sm)`. Zero `--shadow-xs: none; --shadow-sm: none; --shadow-resting: none;` (plus `--surface-highlight: inset 0 0 0 0 transparent`) to keep resting chrome flat while preserving `--shadow-md` / `--shadow-xl` for popovers and modals.
 >    - Whenever a skin rebinds `--transition-base`, it must also rebind `--transition: var(--transition-base);` on the same `[data-skin]` rule. Otherwise `:root`-frozen consumers (`.app-main`, `.app-sidebar`, `.app-content-wrapper`, `.ln-chevron`, `.ln-modal::backdrop`) retain the default duration.
->    - Skins govern visual tokens only (radii, shadows, borders, tints, motion); changing shell topology (such as a 3-column full-height workspace without a global top header) requires a dedicated layout/design binding and markup (see [`workspace-shell`](../patterns/workspace-shell.md)).
+>    - Skins govern visual tokens and surface/edge rules (radii, shadows, borders, tints, motion, `--panel-header-bg`, and edge-to-edge flush overrides as in `demo/themes/enterprise-edge.css`); changing macro shell topology (such as a 3-column full-height workspace without a global top header) still requires dedicated layout markup (see [`workspace-shell`](../patterns/workspace-shell.md)).
 
 ### Contrast Budget for a Custom Brand
 

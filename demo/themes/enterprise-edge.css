@@ -33,6 +33,7 @@
 	--btn-bg: var(--bg-base);
 	--btn-border: var(--border-subtle);
 	--btn-border-hover: var(--border-strong);
+	--panel-header-bg: var(--bg-sunken);
 
 	/* Motion (rebind --transition so :root consumers unfreeze) */
 	--transition-fast: 0.1s cubic-bezier(0.2, 0, 0, 1);
@@ -45,6 +46,235 @@
 	--tint-hover: 5%;
 	--tint-selected: 9%;
 	--tint-active: 12%;
+}
+
+/* ==========================================================================
+   Edge-to-Edge Admin Layout — full-bleed canvas, block title bands,
+   joined hairline sections, and marginless/paddingless tables.
+   ========================================================================== */
+[data-skin="enterprise-edge"] .app-wrapper {
+	background: var(--bg-base);
+}
+
+[data-skin="enterprise-edge"] .app-main > section {
+	padding-inline: 0;
+	--gap: 0;
+	gap: 0;
+}
+
+[data-skin="enterprise-edge"] .app-main > section > :first-child {
+	margin-block-start: 0;
+}
+
+[data-skin="enterprise-edge"] .app-main > section > :last-child {
+	margin-block-end: 0;
+}
+
+[data-skin="enterprise-edge"] .app-content-wrapper {
+	max-width: 100%;
+	--gap: 0;
+	gap: 0;
+	--panel-margin-block: 0;
+}
+
+/* Title / header blocks — edge-to-edge sunken bands */
+[data-skin="enterprise-edge"] .app-content-wrapper > .page-header,
+[data-skin="enterprise-edge"] #dashboard-welcome {
+	background: var(--bg-sunken);
+	padding: var(--size-md) var(--card-padding-x, var(--size-lg));
+	margin-block: 0;
+	border-block-end: var(--border-width) solid var(--border-subtle);
+}
+
+/* Joined edge-to-edge section cards */
+[data-skin="enterprise-edge"] .app-content-wrapper .section-card {
+	--panel-radius: 0;
+	--shadow: none;
+	border-radius: 0;
+	box-shadow: none;
+	overflow: clip;
+	margin-block-end: 0;
+	border-inline: none;
+	border-block-start: none;
+	border-block-end: var(--border-width) solid var(--border-subtle);
+}
+
+[data-skin="enterprise-edge"] .app-content-wrapper .section-card > header {
+	background: var(--bg-sunken);
+	border-block-end: var(--border-width) solid var(--border-subtle);
+}
+
+/* Track body padding so nested tables can bleed flush when mixed with prose */
+[data-skin="enterprise-edge"] .app-content-wrapper .section-card > main {
+	--_pb-x: var(--card-padding-x, var(--size-md));
+	--_pb-y: var(--card-padding-y, var(--size-sm-up));
+	padding: var(--_pb-y) var(--_pb-x);
+}
+
+/* Pure table sections (including toolbars/hidden coordinators): zero body padding */
+[data-skin="enterprise-edge"] .app-content-wrapper .section-card > main:has(> :is(table, .table-container, [data-ln-table], [data-ln-table-coordinator])):not(:has(> :not(
+	table,
+	.table-container,
+	[data-ln-table],
+	[data-ln-table-coordinator],
+	.ln-table__toolbar,
+	.ln-table__footer,
+	.ln-table__filters,
+	.ln-table__chips,
+	[data-ln-table-empty],
+	template,
+	script,
+	[hidden]
+))) {
+	--_pb-x: 0px;
+	--_pb-y: 0px;
+	padding: 0;
+}
+
+/* Mixed-content sections ending with a table: drop trailing bottom padding */
+[data-skin="enterprise-edge"] .app-content-wrapper .section-card > main:has(> :is(table, .table-container, [data-ln-table], [data-ln-table-coordinator]):last-child) {
+	padding-block-end: 0;
+}
+
+/* Visible content followed by a flush table/toolbar gets a crisp 1px top divider */
+[data-skin="enterprise-edge"] .app-content-wrapper .section-card > main > :not(template, script, [hidden]) + :is(.table-container, [data-ln-table], [data-ln-table-coordinator], .ln-table__toolbar, table) {
+	border-block-start: var(--border-width) solid var(--border-subtle);
+}
+
+/* Flush tables & wrappers: zero margins, zero outer borders, zero corner radius */
+[data-skin="enterprise-edge"] .app-content-wrapper .section-card > main > :is(.table-container, [data-ln-table], [data-ln-table-coordinator]) {
+	margin-inline: calc(-1 * var(--_pb-x, 0px));
+	margin-block: 0;
+	max-inline-size: none;
+	width: auto;
+	border-radius: 0;
+	border-inline: none;
+	box-shadow: none;
+}
+
+[data-skin="enterprise-edge"] .app-content-wrapper .section-card > main > :is(.ln-table__toolbar, .ln-table__footer) {
+	margin-inline: calc(-1 * var(--_pb-x, 0px));
+	margin-block: 0;
+	max-inline-size: none;
+	border-radius: 0;
+	border-inline: none;
+	box-shadow: none;
+}
+
+[data-skin="enterprise-edge"] .app-content-wrapper .section-card > main > table {
+	margin-inline: calc(-1 * var(--_pb-x, 0px));
+	margin-block: 0;
+	inline-size: calc(100% + 2 * var(--_pb-x, 0px));
+	max-inline-size: none;
+	border-radius: 0;
+	border-inline: none;
+	border-block: none;
+	box-shadow: none;
+}
+
+/* Un-trap sticky <thead> for standard tables so headers pin to .app-main > section */
+[data-skin="enterprise-edge"] .app-content-wrapper .section-card > main:has(> table),
+[data-skin="enterprise-edge"] .app-content-wrapper .table-container {
+	overflow: clip;
+	max-block-size: none;
+}
+
+/* Virtual/windowed [data-ln-table] keeps a bounded scrollport */
+[data-skin="enterprise-edge"] .app-content-wrapper [data-ln-table] {
+	overflow: auto;
+	max-block-size: var(--table-max-block-size, min(75dvh, 48rem));
+}
+
+[data-skin="enterprise-edge"] .app-content-wrapper :is(.table-container, [data-ln-table], [data-ln-table-coordinator]) {
+	border-radius: 0;
+	border-inline: none;
+	border-block-start: none;
+	box-shadow: none;
+	margin-block: 0;
+}
+
+[data-skin="enterprise-edge"] .app-content-wrapper :is(.table-container, [data-ln-table], [data-ln-table-coordinator]) table {
+	border-radius: 0;
+	border-inline: none;
+	border-block: none;
+	box-shadow: none;
+	margin: 0;
+}
+
+/* Sticky table headers across all CSS engines (Ashlar, Tailwind, Relaxed) */
+[data-skin="enterprise-edge"] .app-content-wrapper table {
+	border-collapse: separate;
+	border-spacing: 0;
+}
+
+[data-skin="enterprise-edge"] .app-content-wrapper table thead {
+	position: sticky;
+	top: var(--table-toolbar-block-size, 0);
+	z-index: var(--z-sticky, 10);
+	background: var(--bg-sunken);
+}
+
+[data-skin="enterprise-edge"] .app-content-wrapper table thead th {
+	background: var(--bg-sunken);
+	border-block-end: var(--border-width) solid var(--border-subtle);
+}
+
+[data-skin="enterprise-edge"] .app-content-wrapper .ln-table__toolbar {
+	position: sticky;
+	top: 0;
+	z-index: calc(var(--z-sticky, 10) + 1);
+	border-inline: none;
+	border-radius: 0;
+	background: var(--bg-sunken);
+}
+
+[data-skin="enterprise-edge"] .app-content-wrapper :is(main, section, article):has(> .ln-table__toolbar + :is(table, [data-ln-table])) {
+	--table-toolbar-block-size: calc(2 * var(--card-padding-y, var(--size-sm-up)) + var(--control-line-height, 1.375rem) + 2 * var(--size-xs, 0.25rem) + 3 * var(--border-width, 1px));
+}
+
+[data-skin="enterprise-edge"] .app-content-wrapper .ln-table__footer {
+	border-inline: none;
+	border-block-end: none;
+	border-radius: 0;
+}
+
+/* Dashboard KPI bar & split register: crisp 1px hairlines, zero outer gutters */
+[data-skin="enterprise-edge"] #dashboard-stats > ul {
+	gap: 1px;
+	background-color: var(--border-subtle);
+	border-block-end: var(--border-width) solid var(--border-subtle);
+}
+
+[data-skin="enterprise-edge"] #dashboard-stats [data-ln-stat-card] {
+	border-radius: 0;
+	border-block: none;
+	border-inline-end: none;
+	box-shadow: none;
+}
+
+[data-skin="enterprise-edge"] #dashboard-stats [data-ln-stat-card]:not(.success, .warning, .info) {
+	border-inline-start: none;
+}
+
+[data-skin="enterprise-edge"] #dashboard-main {
+	gap: 1px;
+	background-color: var(--border-subtle);
+	border-block-end: var(--border-width) solid var(--border-subtle);
+	align-items: stretch;
+}
+
+[data-skin="enterprise-edge"] #dashboard-main > #register {
+	border-block-end: none;
+}
+
+[data-skin="enterprise-edge"] #dashboard-side {
+	gap: 0;
+	background-color: var(--bg-base);
+	align-content: start;
+}
+
+[data-skin="enterprise-edge"] #dashboard-side .section-card:last-child {
+	border-block-end: none;
 }
 
 /* Demo Appearance Picker swatch & active checkmark (engine-agnostic) */

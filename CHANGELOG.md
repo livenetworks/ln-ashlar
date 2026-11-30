@@ -7,6 +7,27 @@ For GitHub releases and individual release pages, see [GitHub Releases](https://
 
 ---
 
+## [v2.5.0](https://github.com/livenetworks/ln-ashlar/blob/main/releases/v2.5.0.md) — December 1, 2026
+
+> **Summary:** Edge-to-edge `enterprise-edge` layout & page-level sticky table headers for `demo/admin/`, multi-page SPA Workspace routing & IndexedDB store seeding (`demo/workspace/` + Express/Worker routes), and updated MCP CSS/pattern documentation.
+
+### Overview
+
+**1. Edge-to-Edge Admin Layout & Sticky Table Headers (`demo/themes/enterprise-edge.css`).**
+- Upgraded `[data-skin="enterprise-edge"]` for the two-column `app-shell` in `demo/admin/`: flattened `.app-wrapper` to `--bg-base`, stripped outer `.app-main > section` and `.app-content-wrapper` gutters (`max-width: 100%`, `gap: 0`), and joined `.section-card` panels edge-to-edge with `0` radius and 1px horizontal hairline dividers.
+- Added `--panel-header-bg: var(--bg-sunken)` and full-bleed sunken title bands for `.section-card > header`, `.page-header`, and `#dashboard-welcome`, plus crisp 1px-gap hairline grids for `#dashboard-stats` and `#dashboard-main`.
+- Flushed tables, `.table-container`, `[data-ln-table]`, `.ln-table__toolbar`, and `.ln-table__footer` edge-to-edge with zero outer margins/padding (both pure-table sections and mixed-content sections).
+- Un-trapped `<thead>` and `.ln-table__toolbar` sticky positioning across Ashlar SCSS, Tailwind v4, and Relaxed bundles via `overflow: clip; max-block-size: none` on `.section-card`, `.table-container`, and `main:has(> table)` (while preserving `[data-ln-table]`'s bounded virtual-scroll viewport).
+
+**2. Multi-Page Workspace SPA & Deep-Link Routing (`demo/workspace/`, `server.ts`, `worker.ts`).**
+- Expanded `demo/workspace/` into a multi-view SPA powered by `ln-router`, inline JSON seeding into `ln-data-store` (`ws_issues`, `ws_inbox`, `ws_teams`), `ln-fill` inspector hydration, sortable queues, roadmaps accordion, and modal CRUD (`ln-modal` + `ln-form` + `ln-validate` + `ln-toast`).
+- Added Apache rewrite rules (`demo/workspace/.htaccess`) and `/workspace/*` + `/demo/workspace/*` SPA deep-link fallbacks in `server.ts` and `worker.ts`.
+
+**3. MCP Documentation Corpus Updates (`docs-mcp/`).**
+- Updated `docs-mcp/css/theming.md`, `docs-mcp/css/tables.md`, and `docs-mcp/patterns/workspace-shell.md` to document the edge-to-edge `app-shell` skin layer, `--panel-header-bg`, flush tables, and `overflow: clip` page-level sticky `<thead>` pattern.
+
+---
+
 ## [v2.4.0](https://github.com/livenetworks/ln-ashlar/blob/main/releases/v2.4.0.md) — November 30, 2026
 
 > **Summary:** New `enterprise-edge` structural skin, interactive three-column Linear-inspired Workspace demo (`demo/workspace/`), and expanded MCP documentation (`patterns/workspace-shell.md`, `css/theming.md`, `css/app-shell.md`, `doctrine/presentation.md`, and `component-router.md`).
@@ -24,7 +45,7 @@ For GitHub releases and individual release pages, see [GitHub Releases](https://
 - Linked the new demo from `demo/index.html` and added `workspace/index.html` to `demo/sitemap.xml` via `demo/admin/src/build-pages.mjs`.
 
 **3. MCP Documentation Corpus Updates (`docs-mcp/`).**
-- Added [`docs-mcp/patterns/workspace-shell.md`](docs-mcp/patterns/workspace-shell.md) following the `_templates/pattern.md` parsing contract.
+- Added `docs-mcp/patterns/workspace-shell.md` following the `_templates/pattern.md` parsing contract.
 - Updated `docs-mcp/css/theming.md` to document `outline`, `hairline`, and `enterprise-edge` structural skins alongside cascade invariants for flat-resting skins (`--shadow-xs`/`--shadow-sm` and `--transition` rebinds).
 - Cross-linked `workspace-shell` from `docs-mcp/css/app-shell.md`, updated the skin axis in `docs-mcp/doctrine/presentation.md`, and added a routing row in `docs-mcp/component-router.md`.
 

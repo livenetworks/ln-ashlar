@@ -162,6 +162,7 @@ for (const dir of ['assets', 'components', 'docs', 'docs-mcp']) {
 // ─── 4. SPA Deep-Link Fallbacks (mirrors demo/spa/.htaccess) ──────────
 const spaIndex = path.join(DEMO_DIR, 'spa', 'index.html');
 const docuflowIndex = path.join(DEMO_DIR, 'docuflow', 'index.html');
+const workspaceIndex = path.join(DEMO_DIR, 'workspace', 'index.html');
 
 app.get(['/spa', '/spa/{*splat}', '/demo/spa', '/demo/spa/{*splat}'], (_req: Request, res: Response) => {
 	res.sendFile(spaIndex);
@@ -169,6 +170,10 @@ app.get(['/spa', '/spa/{*splat}', '/demo/spa', '/demo/spa/{*splat}'], (_req: Req
 
 app.get(['/docuflow', '/docuflow/{*splat}', '/demo/docuflow', '/demo/docuflow/{*splat}'], (_req: Request, res: Response) => {
 	res.sendFile(docuflowIndex);
+});
+
+app.get(['/workspace', '/workspace/{*splat}', '/demo/workspace', '/demo/workspace/{*splat}'], (_req: Request, res: Response) => {
+	res.sendFile(workspaceIndex);
 });
 
 const PORT = Number(process.env.PORT) || 3000;
