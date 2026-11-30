@@ -7,6 +7,21 @@ For GitHub releases and individual release pages, see [GitHub Releases](https://
 
 ---
 
+## [v2.5.1](https://github.com/livenetworks/ln-ashlar/blob/main/releases/v2.5.1.md) — December 1, 2026
+
+> **Summary:** Restore `@livenetworks/ashlar` npm package manifest (`package.json`) for public registry publishing, add `enterprise-edge` skin rows to `scripts/sync-css-tokens.mjs`, and preserve zero runtime dependencies.
+
+### Overview
+
+**1. npm Package Manifest Restoration (`package.json`).**
+- Restored `@livenetworks/ashlar` package metadata, `publishConfig` (`access: public`), `main`/`style`/`web-types`/`files`/`exports` entry points, and framework build/sync/test scripts (replacing the private `ln-ashlar-demos` manifest accidentally committed in `43472062`).
+- Moved local dev server and Cloudflare Worker tooling (`express`, `tsx`, `typescript`, `@types/express`, `@types/node`) into `devDependencies` (`serve`, `lint:server`, `test:server`, `dev:cf`, `deploy:cf`) so `@livenetworks/ashlar` remains strictly zero-runtime-dependencies on npm.
+
+**2. Token Sync Script Alignment (`scripts/sync-css-tokens.mjs`).**
+- Added `outline`, `hairline`, and `enterprise-edge` rows to `generateThemingTable()` so `npm run sync:css-tokens:check` passes without drift against `docs-mcp/css/theming.md`.
+
+---
+
 ## [v2.5.0](https://github.com/livenetworks/ln-ashlar/blob/main/releases/v2.5.0.md) — December 1, 2026
 
 > **Summary:** Edge-to-edge `enterprise-edge` layout & page-level sticky table headers for `demo/admin/`, multi-page SPA Workspace routing & IndexedDB store seeding (`demo/workspace/` + Express/Worker routes), and updated MCP CSS/pattern documentation.

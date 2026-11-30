@@ -4,6 +4,10 @@ A chronological index of releases for the Ashlar UI framework. Each release incl
 
 ---
 
+### [v2.5.1](./v2.5.1.md) — December 1, 2026
+Restored `@livenetworks/ashlar` npm package manifest (`publishConfig`, `exports`, `files`, framework scripts, zero runtime dependencies) and aligned `scripts/sync-css-tokens.mjs` with `enterprise-edge` documentation.  
+👉 [Read full v2.5.1 release notes](./v2.5.1.md)
+
 ### [v2.5.0](./v2.5.0.md) — December 1, 2026
 Edge-to-edge `enterprise-edge` layout, sunken block headers, marginless/paddingless tables, and page-level sticky `<thead>` headers in `demo/admin/`, multi-page Workspace SPA routing & `ln-data-store` seeding (`demo/workspace/`, `server.ts`, `worker.ts`), and updated MCP documentation (`theming.md`, `tables.md`, `workspace-shell.md`).  
 👉 [Read full v2.5.0 release notes](./v2.5.0.md)
