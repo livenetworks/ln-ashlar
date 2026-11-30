@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light" data-skin="enterprise-edge" data-density="compact">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Project Hotek Chain — ln-ashlar Enterprise Edge Demo</title>
+	<meta name="description" content="Linear-inspired 3-column workspace demo powered by ln-ashlar and the enterprise-edge skin.">
+	<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<script>
+	(function () {
+		try {
+			var mode = localStorage.getItem('ln-ws-mode');
+			var skin = localStorage.getItem('ln-ws-skin');
+			var density = localStorage.getItem('ln-ws-density');
+			if (mode === 'light' || mode === 'dark') document.documentElement.setAttribute('data-mode', mode);
+			if (skin === 'default') document.documentElement.removeAttribute('data-skin');
+			else if (skin) document.documentElement.setAttribute('data-skin', skin);
+			if (density) document.documentElement.setAttribute('data-density', density);
+		} catch (e) { /* storage unavailable */ }
+	})();
+	</script>
+	<link rel="stylesheet" href="../dist/ln-ashlar.css?v=2.4.0">
+	<link rel="stylesheet" href="workspace.css?v=2.4.0">
+	<script src="../dist/ln-ashlar.iife.js?v=2.4.0" defer></script>
+	<script src="app.js?v=2.4.0" defer></script>
+</head>
+<body>
+	<!-- Inline SVG sprite for crisp offline icons & status glyphs -->
+	<svg id="ws-icon-sprite" hidden aria-hidden="true">
+		<defs>
+			<symbol id="ws-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+				<path d="M12 12l8-4.5"/>
+				<path d="M12 12v9"/>
+				<path d="M12 12L4 7.5"/>
+			</symbol>
+			<symbol id="ws-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M15 6l-6 6l6 6"/>
+			</symbol>
+			<symbol id="ws-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M9 6l6 6l-6 6"/>
+			</symbol>
+			<symbol id="ws-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M6 9l6 6l6-6"/>
+			</symbol>
+			<symbol id="ws-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1"/>
+				<path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z"/>
+			</symbol>
+			<symbol id="ws-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<circle cx="10" cy="10" r="7"/>
+				<path d="M21 21l-6 -6"/>
+			</symbol>
+			<symbol id="ws-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<rect x="4" y="4" width="16" height="16" rx="2"/>
+				<path d="M4 13h3l3 3h4l3 -3h3"/>
+			</symbol>
+			<symbol id="ws-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<circle cx="12" cy="12" r="9"/>
+				<circle cx="12" cy="12" r="2"/>
+			</symbol>
+			<symbol id="ws-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M12 4l-8 4l8 4l8 -4l-8 -4"/>
+				<path d="M4 12l8 4l8 -4"/>
+				<path d="M4 16l8 4l8 -4"/>
+			</symbol>
+			<symbol id="ws-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13"/>
+				<path d="M9 4v13"/>
+				<path d="M15 7v13"/>
+			</symbol>
+			<symbol id="ws-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<circle cx="9" cy="7" r="4"/>
+				<path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/>
+				<path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+				<path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/>
+			</symbol>
+			<symbol id="ws-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"/>
+			</symbol>
+			<symbol id="ws-command" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M7 9a2 2 0 1 1 2 -2v10a2 2 0 1 1 -2 -2h10a2 2 0 1 1 -2 2v-10a2 2 0 1 1 2 2h-10"/>
+			</symbol>
+			<symbol id="ws-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>
+			</symbol>
+			<symbol id="ws-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M4 6h16M4 12h16M4 18h16"/>
+			</symbol>
+			<symbol id="ws-board" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<rect x="4" y="4" width="6" height="16" rx="1"/>
+				<rect x="14" y="4" width="6" height="10" rx="1"/>
+			</symbol>
+			<symbol id="ws-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M4 8h4v4h-4zM6 4v4M6 12v8M10 14h4v4h-4zM12 4v10M12 18v2M16 5h4v4h-4zM18 4v1M18 9v11"/>
+			</symbol>
+			<symbol id="ws-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M12 5v14M5 12h14"/>
+			</symbol>
+			<symbol id="ws-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M18 6l-12 12M6 6l12 12"/>
+			</symbol>
+			<symbol id="ws-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/>
+				<path d="M9 17v1a3 3 0 0 0 6 0v-1"/>
+			</symbol>
+			<symbol id="ws-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M3 12h4l3 8l4 -16l3 8h4"/>
+			</symbol>
+			<symbol id="ws-sidebar-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<rect x="4" y="4" width="16" height="16" rx="2"/>
+				<path d="M15 4v16"/>
+			</symbol>
+			<symbol id="ws-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M4 6h16M4 12h16M4 18h16"/>
+			</symbol>
+			<symbol id="ws-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<rect x="4" y="5" width="16" height="16" rx="2"/>
+				<path d="M16 3v4M8 3v4M4 11h16"/>
+			</symbol>
+			<symbol id="ws-dots" viewBox="0 0 24 24" fill="currentColor">
+				<circle cx="6" cy="12" r="1.6"/>
+				<circle cx="12" cy="12" r="1.6"/>
+				<circle cx="18" cy="12" r="1.6"/>
+			</symbol>
+			<symbol id="ws-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M14 3v4a1 1 0 0 0 1 1h4"/>
+				<path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>
+			</symbol>
+			<symbol id="ws-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5"/>
+				<path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5"/>
+			</symbol>
+			<symbol id="ws-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<circle cx="12" cy="12" r="9"/>
+				<path d="M12 17v.01"/>
+				<path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4"/>
+			</symbol>
+			<!-- Linear-style Issue Status Rings -->
+			<symbol id="ws-status-in-progress" viewBox="0 0 24 24" fill="none">
+				<circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/>
+				<path d="M12 5.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/>
+			</symbol>
+			<symbol id="ws-status-backlog" viewBox="0 0 24 24" fill="none">
+				<circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/>
+			</symbol>
+			<symbol id="ws-status-icebox" viewBox="0 0 24 24" fill="none">
+				<circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" stroke-dasharray="3.5 3.5"/>
+			</symbol>
+			<symbol id="ws-status-done" viewBox="0 0 24 24" fill="none">
+				<circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/>
+				<path d="M8.5 12.2l2.3 2.3l4.7 -4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+			</symbol>
+			<symbol id="ws-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2l4 -4"/>
+			</symbol>
+			<symbol id="ws-info-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/>
+			</symbol>
+		</defs>
+	</svg>
+
+	<!-- Toast container (ln-toast) -->
+	<ul data-ln-toast>
+		<template data-ln-template="ln-toast-item">
+			<li data-ln-toast-item data-ln-attr="class:type">
+				<div class="icon">
+					<ul>
+						<li data-ln-toast-when="success"><svg class="ln-icon" aria-hidden="true"><use href="#ws-circle-check"></use></svg></li>
+						<li data-ln-toast-when="info"><svg class="ln-icon" aria-hidden="true"><use href="#ws-info-circle"></use></svg></li>
+						<li data-ln-toast-when="warn"><svg class="ln-icon" aria-hidden="true"><use href="#ws-info-circle"></use></svg></li>
+						<li data-ln-toast-when="error"><svg class="ln-icon" aria-hidden="true"><use href="#ws-x"></use></svg></li>
+					</ul>
+				</div>
+				<section class="content">
+					<header>
+						<strong class="title" data-ln-field="title"></strong>
+						<button type="button" data-ln-toast-close aria-label="Close notification">
+							<svg class="ln-icon" aria-hidden="true"><use href="#ws-x"></use></svg>
+						</button>
+					</header>
+					<main class="body" data-ln-field="message"></main>
+				</section>
+			</li>
+		</template>
+	</ul>
+
+	<div id="workspace-shell">
+		<!-- ================================================================
+		     COLUMN 1: LEFT NAVIGATION SIDEBAR
+		     ================================================================ -->
+		<aside id="workspace-sidebar" data-ln-toggle="open" aria-label="Workspace navigation">
+			<header>
+				<a href="../index.html" class="workspace-brand" title="Back to ln-ashlar Demos">
+					<span class="workspace-brand-mark" aria-hidden="true">
+						<svg class="ln-icon" aria-hidden="true"><use href="#ws-cube"></use></svg>
+					</span>
+					<span>Ashlar</span>
+				</a>
+				<ul class="pane-nav-history">
+					<li>
+						<a href="../index.html" class="icon-btn" aria-label="Back to demos hub" title="Back to Demos">
+							<svg class="ln-icon" aria-hidden="true"><use href="#ws-chevron-left"></use></svg>
+						</a>
+					</li>
+					<li>
+						<button type="button" class="icon-btn" data-ln-toggle-for="workspace-sidebar" aria-label="Collapse sidebar" title="Collapse sidebar">
+							<svg class="ln-icon" aria-hidden="true"><use href="#ws-chevron-right"></use></svg>
+						</button>
+					</li>
+				</ul>
+			</header>
+
+			<div class="sidebar-profile">
+				<span class="avatar-circle" data-member="DN" aria-hidden="true">DN</span>
+				<strong>Design Nerd</strong>
+				<span>(Team lead)</span>
+			</div>
+
+			<div class="sidebar-quick-actions">
+				<button type="button" class="new-issue-btn" data-ln-modal-for="new-issue-modal" data-default-status="in-progress">
+					<svg class="ln-icon" aria-hidden="true"><use href="#ws-edit"></use></svg>
+					<span>New issue</span>
+				</button>
+				<button type="button" class="search-trigger-btn" data-ln-toggle-for="issue-search-bar" aria-label="Search issues" title="Search issues (/)">
+					<svg class="ln-icon" aria-hidden="true"><use href="#ws-search"></use></svg>
+				</button>
+			</div>
+
+			<nav aria-label="Primary sections">
+				<ul>
+					<li>
+						<a href="#inbox" data-nav-filter="all">
+							<svg class="ln-icon" aria-hidden="true"><use href="#ws-inbox"></use></svg>
+							<span>Inbox</span>
+						</a>
+					</li>
+					<li>
+						<a href="#my-issues" data-nav-filter="mine">
+							<svg class="ln-icon" aria-hidden="true"><use href="#ws-target"></use></svg>
+							<span>My issues</span>
+						</a>
+					</li>
+					<li>
+						<a href="#views" data-nav-filter="all">
+							<svg class="ln-icon" aria-hidden="true"><use href="#ws-layers"></use></svg>
+							<span>Views</span>
+						</a>
+					</li>
+					<li>
+						<a href="#roadmaps" data-nav-filter="all">
+							<svg class="ln-icon" aria-hidden="true"><use href="#ws-map"></use></svg>
+							<span>Roadmaps</span>
+						</a>
+					</li>
+					<li>
+						<a href="#teams" data-nav-filter="all">
+							<svg class="ln-icon" aria-hidden="true"><use href="#ws-users"></use></svg>
+							<span>Teams</span>
+						</a>
+					</li>
+				</ul>
+
+				<span class="nav-group-label">Favorites</span>
+				<ul>
+					<li>
+						<a href="#slack" data-nav-tag="Infra">
+							<svg class="ln-icon" aria-hidden="true"><use href="#ws-bolt"></use></svg>
+							<span>Slack Integration</span>
+						</a>
+					</li>
+					<li>
+						<a href="#wrap-mode" data-nav-tag="Design">
+							<svg class="ln-icon" aria-hidden="true"><use href="#ws-layers"></use></svg>
+							<span>Wrap Mode</span>
+						</a>
+					</li>
+				</ul>
+
+				<span class="nav-group-label">Your Teams</span>
+				<ul>
+					<li>
+						<a href="#team-design" data-nav-tag="Design">
+							<span class="team-chip-icon neutral-team" aria-hidden="true">
+								<svg class="ln-icon" aria-hidden="true"><use href="#ws-layers"></use></svg>
+							</span>
+							<span>Design</span>
+						</a>
+					</li>
+					<li>
+						<button type="button" class="nav-tree-trigger" data-ln-toggle-for="team-engineering-tree" aria-expanded="true">
+							<span class="team-chip-icon" aria-hidden="true">
+								<svg class="ln-icon" aria-hidden="true"><use href="#ws-command"></use></svg>
+							</span>
+							<span>Engineering</span>
+							<svg class="ln-icon ln-chevron" aria-hidden="true"><use href="#ws-chevron-down"></use></svg>
+						</button>
+						<div id="team-engineering-tree" class="nav-sub-tree" data-ln-toggle="open">
+							<ul>
+								<li>
+									<a href="#triage" data-nav-status="backlog">
+										<svg class="ln-icon" aria-hidden="true"><use href="#ws-inbox"></use></svg>
+										<span>Triage</span>
+										<data id="triage-count" value="2">2</data>
+									</a>
+								</li>
+								<li>
+									<a href="#issues" data-nav-filter="all">
+										<svg class="ln-icon" aria-hidden="true"><use href="#ws-target"></use></svg>
+										<span>Issues</span>
+									</a>
+									<ul class="nav-leaf-tree">
+										<li><a href="#active" data-nav-status="in-progress">Active</a></li>
+										<li><a href="#backlogs" data-nav-status="backlog">Backlogs</a></li>
+										<li><a href="#board" data-nav-view="board">Board</a></li>
+									</ul>
+								</li>
+								<li>
+									<a href="#projects" aria-current="page" data-nav-filter="all">
+										<svg class="ln-icon" aria-hidden="true"><use href="#ws-cube"></use></svg>
+										<span>Projects</span>
+									</a>
+								</li>
+								<li>
+									<a href="#eng-views" data-nav-filter="all">
+										<svg class="ln-icon" aria-hidden="true"><use href="#ws-layers"></use></svg>
+										<span>Views</span>
+									</a>
+								</li>
+							</ul>
+						</div>
+					</li>
+				</ul>
+			</nav>
+
+			<footer>
+				<ul>
+					<li>
+						<button type="button" id="invite-members-btn">
+							<svg class="ln-icon" aria-hidden="true"><use href="#ws-plus"></use></svg>
+							<span>Invite members</span>
+						</button>
+					</li>
+					<li>
+						<a href="../admin/index.html">
+							<svg class="ln-icon" aria-hidden="true"><use href="#ws-help"></use></svg>
+							<span>Ashlar Admin Docs</span>
+						</a>
+					</li>
+				</ul>
+			</footer>
+		</aside>
+
+		<!-- ================================================================
+		     COLUMN 2: CENTER MAIN PANE
+		     ================================================================ -->
+		<main id="workspace-main">
+			<header>
+				<div class="project-heading">
+					<button type="button" class="icon-btn mobile-sidebar-btn" data-ln-toggle-for="workspace-sidebar" aria-label="Toggle navigation">
+						<svg class="ln-icon" aria-hidden="true"><use href="#ws-menu"></use></svg>
+					</button>
+					<button type="button" class="project-title-btn" id="project-overview-btn">
+						<span class="project-cube-icon" aria-hidden="true">
+							<svg class="ln-icon" aria-hidden="true"><use href="#ws-cube"></use></svg>
+						</span>
+						<span>Project Hotek Chain</span>
+						<svg class="ln-icon" aria-hidden="true"><use href="#ws-chevron-down"></use></svg>
+					</button>
+					<button type="button" class="icon-btn" id="star-project-btn" aria-pressed="false" aria-label="Star project" title="Star project">
+						<svg class="ln-icon" aria-hidden="true"><use href="#ws-star"></use></svg>
+					</button>
+				</div>
+
+				<div class="main-header-controls">
+					<ul class="view-mode-switch" role="group" aria-label="Layout view">
+						<li>
+							<button type="button" data-set-view="list" aria-pressed="true" aria-label="List view" title="List view">
+								<svg class="ln-icon" aria-hidden="true"><use href="#ws-list"></use></svg>
+							</button>
+						</li>
+						<li>
+							<button type="button" data-set-view="board" aria-pressed="false" aria-label="Board view" title="Board view">
+								<svg class="ln-icon" aria-hidden="true"><use href="#ws-board"></use></svg>
+							</button>
+						</li>
+					</ul>
+
+					<button type="button" class="chrome-btn" data-ln-popover-for="views-popover">
+						<svg class="ln-icon" aria-hidden="true"><use href="#ws-sliders"></use></svg>
+						<span>Views</span>
+						<svg class="ln-icon" aria-hidden="true"><use href="#ws-chevron-down"></use></svg>
+					</button>
+
+					<button type="button" class="icon-btn" data-ln-toggle-for="workspace-inspector" aria-label="Toggle inspector panel" title="Toggle inspector">
+						<svg class="ln-icon" aria-hidden="true"><use href="#ws-sidebar-right"></use></svg>
+					</button>
+				</div>
+			</header>
+
+			<!-- Popover: Views / Skin / Mode / Density Switcher -->
+			<div class="workspace-popover" data-ln-popover id="views-popover">
+				<section>
+					<h4>Mode</h4>
+					<ul class="popover-option-list">
+						<li><button type="button" data-ws-mode="light" aria-current="true"><span>Light</span></button></li>
+						<li><button type="button" data-ws-mode="dark"><span>Dark</span></button></li>
+					</ul>
+				</section>
+				<section>
+					<h4>Skin</h4>
+					<ul class="popover-option-list">
+						<li><button type="button" data-ws-skin="enterprise-edge" aria-current="true"><span>Enterprise Edge</span></button></li>
+						<li><button type="button" data-ws-skin="hairline"><span>Hairline</span></button></li>
+						<li><button type="button" data-ws-skin="outline"><span>Outline</span></button></li>
+						<li><button type="button" data-ws-skin="default"><span>Default (Solid)</span></button></li>
+					</ul>
+				</section>
+				<section>
+					<h4>Density</h4>
+					<ul class="popover-option-list">
+						<li><button type="button" data-ws-density="compact" aria-current="true"><span>Compact</span></button></li>
+						<li><button type="button" data-ws-density="comfortable"><span>Comfortable</span></button></li>
+					</ul>
+				</section>
+			</div>
+
+			<!-- Sub-toolbar: Team scope + Filter + Search -->
+			<section id="workspace-toolbar" aria-label="Issue filters">
+				<div class="toolbar-left">
+					<span class="scope-indicator">
+						<svg class="ln-icon" aria-hidden="true"><use href="#ws-command"></use></svg>
+						<span>Engineering</span>
+						<data id="engineering-pct" value="80">80%</data>
+					</span>
+
+					<button type="button" class="chrome-btn" data-ln-popover-for="filter-popover">
+						<svg class="ln-icon" aria-hidden="true"><use href="#ws-plus"></use></svg>
+						<span>Filter</span>
+					</button>
+
+					<div id="issue-search-bar" data-ln-toggle="close">
+						<search aria-label="Filter issues">
+							<svg class="ln-icon" aria-hidden="true"><use href="#ws-search"></use></svg>
+							<input type="search" id="issue-search-input" placeholder="Search issues…" aria-label="Search issues">
+							<button type="button" class="icon-btn" id="issue-search-clear" aria-label="Clear search">
+								<svg class="ln-icon" aria-hidden="true"><use href="#ws-x"></use></svg>
+							</button>
+						</search>
+					</div>
+
+					<span class="active-filter-indicator" id="active-filter-pill" hidden>
+						<span id="active-filter-text"></span>
+						<button type="button" id="clear-all-filters-btn" aria-label="Clear filters">
+							<svg class="ln-icon" aria-hidden="true"><use href="#ws-x"></use></svg>
+						</button>
+					</span>
+				</div>
+
+				<div class="toolbar-right">
+					<span id="visible-issues-summary">10 issues</span>
+				</div>
+			</section>
+
+			<!-- Popover: Filter by Status & Tag -->
+			<div class="workspace-popover" data-ln-popover id="filter-popover">
+				<section>
+					<h4>Status</h4>
+					<ul class="filter-checkbox-list">
+						<li><label><input type="checkbox" name="filter-status" value="in-progress"> In Progress</label></li>
+						<li><label><input type="checkbox" name="filter-status" value="backlog"> Backlog</label></li>
+						<li><label><input type="checkbox" name="filter-status" value="icebox"> Icebox</label></li>
+						<li><label><input type="checkbox" name="filter-status" value="done"> Done</label></li>
+					</ul>
+				</section>
+				<section>
+					<h4>Label</h4>
+					<ul class="filter-checkbox-list">
+						<li><label><input type="checkbox" name="filter-tag" value="Magic"> Magic</label></li>
+						<li><label><input type="checkbox" name="filter-tag" value="Design"> Design</label></li>
+						<li><label><input type="checkbox" name="filter-tag" value="Content"> Content</label></li>
+						<li><label><input type="checkbox" name="filter-tag" value="Bug"> Bug</label></li>
+						<li><label><input type="checkbox" name="filter-tag" value="Marketing"> Marketing</label></li>
+						<li><label><input type="checkbox" name="filter-tag" value="Testing"> Testing</label></li>
+						<li><label><input type="checkbox" name="filter-tag" value="Infra"> Infra</label></li>
+					</ul>
+				</section>
+				<div class="popover-footer-actions">
+					<button type="button" class="chrome-btn" id="reset-popover-filters-btn">Reset</button>
+				</div>
+			</div>
+
+			<!-- Scrollable Issue Groups -->
+			<div id="issue-canvas">
+				<div id="issue-groups" data-view="list">
+					<!-- Group 1: In Progress -->
+					<section class="issue-group" data-group="in-progress">
+						<header>
+							<span class="issue-group-title">
+								<svg class="status-icon in-progress" aria-hidden="true"><use href="#ws-status-in-progress"></use></svg>
+								<span>In Progress</span>
+								<data data-group-count="in-progress" value="3">3</data>
+							</span>
+							<button type="button" class="icon-btn" data-ln-modal-for="new-issue-modal" data-default-status="in-progress" aria-label="Add issue to In Progress">
+								<svg class="ln-icon" aria-hidden="true"><use href="#ws-plus"></use></svg>
+							</button>
+						</header>
+						<ul class="issue-rows" data-group-list="in-progress">
+							<li class="issue-row" data-id="ENG-345" data-status="in-progress" data-tag="Magic" data-assignee="PO" data-owner="Prince Ojakorotu" data-due="Feb 18" data-desc="Ship the v2.4 batch sync coordinator update with zero-downtime migration checks.">
+								<span class="priority-icon" title="Medium priority"><svg class="ln-icon" aria-hidden="true"><use href="#ws-dots"></use></svg></span>
+								<span class="issue-id">ENG-345</span>
+								<button type="button" class="status-cycle-btn" aria-label="Cycle status for ENG-345" title="Click to advance status">
+									<svg class="status-icon in-progress" aria-hidden="true"><use href="#ws-status-in-progress"></use></svg>
+								</button>
+								<button type="button" class="issue-title-btn">Push new update</button>
+								<div class="issue-meta">
+									<span class="issue-tag" data-tag="Magic">Magic</span>
+									<span class="issue-due"><svg class="ln-icon" aria-hidden="true"><use href="#ws-calendar"></use></svg> Feb 18</span>
+									<span class="issue-date-plain">Feb 18</span>
+									<span class="avatar-circle" data-member="PO" title="Prince Ojakorotu">PO</span>
+								</div>
+							</li>
+							<li class="issue-row" data-id="ENG-346" data-status="in-progress" data-tag="Design" data-assignee="DN" data-owner="Design Nerd" data-due="Feb 18" data-desc="Finalize responsive mobile drawer, compact filter sheet, and touch-safe row spacing.">
+								<span class="priority-icon" title="High priority"><svg class="ln-icon" aria-hidden="true"><use href="#ws-dots"></use></svg></span>
+								<span class="issue-id">ENG-346</span>
+								<button type="button" class="status-cycle-btn" aria-label="Cycle status for ENG-346" title="Click to advance status">
+									<svg class="status-icon in-progress" aria-hidden="true"><use href="#ws-status-in-progress"></use></svg>
+								</button>
+								<button type="button" class="issue-title-btn">Design mobile components</button>
+								<div class="issue-meta">
+									<span class="issue-tag" data-tag="Design">Design</span>
+									<span class="issue-due"><svg class="ln-icon" aria-hidden="true"><use href="#ws-calendar"></use></svg> Feb 18</span>
+									<span class="issue-date-plain">Feb 18</span>
+									<span class="avatar-circle" data-member="DN" title="Design Nerd">DN</span>
+								</div>
+							</li>
+							<li class="issue-row" data-id="ENG-347" data-status="in-progress" data-tag="Magic" data-assignee="AM" data-owner="Ana Markovska" data-due="Feb 18" data-desc="Publish updated marketing site with interactive enterprise-edge theme preview.">
+								<span class="priority-icon" title="Medium priority"><svg class="ln-icon" aria-hidden="true"><use href="#ws-dots"></use></svg></span>
+								<span class="issue-id">ENG-347</span>
+								<button type="button" class="status-cycle-btn" aria-label="Cycle status for ENG-347" title="Click to advance status">
+									<svg class="status-icon in-progress" aria-hidden="true"><use href="#ws-status-in-progress"></use></svg>
+								</button>
+								<button type="button" class="issue-title-btn">Release new website</button>
+								<div class="issue-meta">
+									<span class="issue-tag" data-tag="Magic">Magic</span>
+									<span class="issue-due"><svg class="ln-icon" aria-hidden="true"><use href="#ws-calendar"></use></svg> Feb 18</span>
+									<span class="issue-date-plain">Feb 18</span>
+									<span class="avatar-circle" data-member="AM" title="Ana Markovska">AM</span>
+								</div>
+							</li>
+						</ul>
+					</section>
+
+					<!-- Group 2: Backlog -->
+					<section class="issue-group" data-group="backlog">
+						<header>
+							<span class="issue-group-title">
+								<svg class="status-icon backlog" aria-hidden="true"><use href="#ws-status-backlog"></use></svg>
+								<span>Backlog</span>
+								<data data-group-count="backlog" value="2">2</data>
+							</span>
+							<button type="button" class="icon-btn" data-ln-modal-for="new-issue-modal" data-default-status="backlog" aria-label="Add issue to Backlog">
+								<svg class="ln-icon" aria-hidden="true"><use href="#ws-plus"></use></svg>
+							</button>
+						</header>
+						<ul class="issue-rows" data-group-list="backlog">
+							<li class="issue-row" data-id="ENG-348" data-status="backlog" data-tag="Content" data-assignee="AM" data-owner="Ana Markovska" data-due="Feb 18" data-desc="Review dual-licensing terms and update privacy appendix before Q2 release.">
+								<span class="priority-icon" title="Low priority"><svg class="ln-icon" aria-hidden="true"><use href="#ws-dots"></use></svg></span>
+								<span class="issue-id">ENG-348</span>
+								<button type="button" class="status-cycle-btn" aria-label="Cycle status for ENG-348" title="Click to advance status">
+									<svg class="status-icon backlog" aria-hidden="true"><use href="#ws-status-backlog"></use></svg>
+								</button>
+								<button type="button" class="issue-title-btn">Update legal documentation</button>
+								<div class="issue-meta">
+									<span class="issue-tag" data-tag="Content">Content</span>
+									<span class="issue-due"><svg class="ln-icon" aria-hidden="true"><use href="#ws-calendar"></use></svg> Feb 18</span>
+									<span class="issue-date-plain">Feb 18</span>
+									<span class="avatar-circle" data-member="AM" title="Ana Markovska">AM</span>
+								</div>
+							</li>
+							<li class="issue-row" data-id="ENG-349" data-status="backlog" data-tag="Bug" data-assignee="KL" data-owner="Kiril Lazarov" data-due="Feb 18" data-desc="Fix responsive SVG stroke clipping on narrow inspector panes in dark mode.">
+								<span class="priority-icon" title="High priority"><svg class="ln-icon" aria-hidden="true"><use href="#ws-dots"></use></svg></span>
+								<span class="issue-id">ENG-349</span>
+								<button type="button" class="status-cycle-btn" aria-label="Cycle status for ENG-349" title="Click to advance status">
+									<svg class="status-icon backlog" aria-hidden="true"><use href="#ws-status-backlog"></use></svg>
+								</button>
+								<button type="button" class="issue-title-btn">Fix CSS in team graph</button>
+								<div class="issue-meta">
+									<span class="issue-tag" data-tag="Bug">Bug</span>
+									<span class="issue-due"><svg class="ln-icon" aria-hidden="true"><use href="#ws-calendar"></use></svg> Feb 18</span>
+									<span class="issue-date-plain">Feb 18</span>
+									<span class="avatar-circle" data-member="KL" title="Kiril Lazarov">KL</span>
+								</div>
+							</li>
+						</ul>
+					</section>
+
+					<!-- Group 3: Icebox -->
+					<section class="issue-group" data-group="icebox">
+						<header>
+							<span class="issue-group-title">
+								<svg class="status-icon icebox" aria-hidden="true"><use href="#ws-status-icebox"></use></svg>
+								<span>Icebox</span>
+								<data data-group-count="icebox" value="2">2</data>
+							</span>
+							<button type="button" class="icon-btn" data-ln-modal-for="new-issue-modal" data-default-status="icebox" aria-label="Add issue to Icebox">
+								<svg class="ln-icon" aria-hidden="true"><use href="#ws-plus"></use></svg>
+							</button>
+						</header>
+						<ul class="issue-rows" data-group-list="icebox">
+							<li class="issue-row" data-id="ENG-350" data-status="icebox" data-tag="Infra" data-assignee="SR" data-owner="Stefan Ristov" data-due="Feb 18" data-desc="Evaluate WebSocket streaming transport for multi-tab workspace updates.">
+								<span class="priority-icon" title="Low priority"><svg class="ln-icon" aria-hidden="true"><use href="#ws-dots"></use></svg></span>
+								<span class="issue-id">ENG-350</span>
+								<button type="button" class="status-cycle-btn" aria-label="Cycle status for ENG-350" title="Click to advance status">
+									<svg class="status-icon icebox" aria-hidden="true"><use href="#ws-status-icebox"></use></svg>
+								</button>
+								<button type="button" class="issue-title-btn">Enable data transmission beams</button>
+								<div class="issue-meta">
+									<span class="issue-tag" data-tag="Infra">Infra</span>
+									<span class="issue-due"><svg class="ln-icon" aria-hidden="true"><use href="#ws-calendar"></use></svg> Feb 18</span>
+									<span class="issue-date-plain">Feb 18</span>
+									<span class="avatar-circle" data-member="SR" title="Stefan Ristov">SR</span>
+								</div>
+							</li>
+							<li class="issue-row" data-id="ENG-351" data-status="icebox" data-tag="Marketing" data-assignee="DN" data-owner="Design Nerd" data-due="Feb 18" data-desc="Draft changelog announcement and short preview clips for enterprise-edge release.">
+								<span class="priority-icon" title="Low priority"><svg class="ln-icon" aria-hidden="true"><use href="#ws-dots"></use></svg></span>
+								<span class="issue-id">ENG-351</span>
+								<button type="button" class="status-cycle-btn" aria-label="Cycle status for ENG-351" title="Click to advance status">
+									<svg class="status-icon icebox" aria-hidden="true"><use href="#ws-status-icebox"></use></svg>
+								</button>
+								<button type="button" class="issue-title-btn">Tease product update</button>
+								<div class="issue-meta">
+									<span class="issue-tag" data-tag="Marketing">Marketing</span>
+									<span class="issue-due"><svg class="ln-icon" aria-hidden="true"><use href="#ws-calendar"></use></svg> Feb 18</span>
+									<span class="issue-date-plain">Feb 18</span>
+									<span class="avatar-circle" data-member="DN" title="Design Nerd">DN</span>
+								</div>
+							</li>
+						</ul>
+					</section>
+
+					<!-- Group 4: Done -->
+					<section class="issue-group" data-group="done">
+						<header>
+							<span class="issue-group-title">
+								<svg class="status-icon done" aria-hidden="true"><use href="#ws-status-done"></use></svg>
+								<span>Done</span>
+								<data data-group-count="done" value="3">3</data>
+							</span>
+							<button type="button" class="icon-btn" data-ln-modal-for="new-issue-modal" data-default-status="done" aria-label="Add issue to Done">
+								<svg class="ln-icon" aria-hidden="true"><use href="#ws-plus"></use></svg>
+							</button>
+						</header>
+						<ul class="issue-rows" data-group-list="done">
+							<li class="issue-row" data-id="ENG-352" data-status="done" data-tag="Design" data-assignee="PO" data-owner="Prince Ojakorotu" data-due="Feb 18" data-desc="Completed editorial blog layout with fluid typography and code blocks.">
+								<span class="priority-icon" title="Normal priority"><svg class="ln-icon" aria-hidden="true"><use href="#ws-dots"></use></svg></span>
+								<span class="issue-id">ENG-352</span>
+								<button type="button" class="status-cycle-btn" aria-label="Cycle status for ENG-352" title="Click to advance status">
+									<svg class="status-icon done" aria-hidden="true"><use href="#ws-status-done"></use></svg>
+								</button>
+								<button type="button" class="issue-title-btn">Design blog page</button>
+								<div class="issue-meta">
+									<span class="issue-tag" data-tag="Design">Design</span>
+									<span class="issue-due"><svg class="ln-icon" aria-hidden="true"><use href="#ws-calendar"></use></svg> Feb 18</span>
+									<span class="issue-date-plain">Feb 18</span>
+									<span class="avatar-circle" data-member="PO" title="Prince Ojakorotu">PO</span>
+								</div>
+							</li>
+							<li class="issue-row" data-id="ENG-353" data-status="done" data-tag="Testing" data-assignee="KL" data-owner="Kiril Lazarov" data-due="Feb 18" data-desc="Synthesized beta user interviews into prioritized Q2 ergonomics checklist.">
+								<span class="priority-icon" title="Normal priority"><svg class="ln-icon" aria-hidden="true"><use href="#ws-dots"></use></svg></span>
+								<span class="issue-id">ENG-353</span>
+								<button type="button" class="status-cycle-btn" aria-label="Cycle status for ENG-353" title="Click to advance status">
+									<svg class="status-icon done" aria-hidden="true"><use href="#ws-status-done"></use></svg>
+								</button>
+								<button type="button" class="issue-title-btn">Compile user feedback</button>
+								<div class="issue-meta">
+									<span class="issue-tag" data-tag="Testing">Testing</span>
+									<span class="issue-due"><svg class="ln-icon" aria-hidden="true"><use href="#ws-calendar"></use></svg> Feb 18</span>
+									<span class="issue-date-plain">Feb 18</span>
+									<span class="avatar-circle" data-member="KL" title="Kiril Lazarov">KL</span>
+								</div>
+							</li>
+							<li class="issue-row" data-id="ENG-354" data-status="done" data-tag="Bug" data-assignee="AM" data-owner="Ana Markovska" data-due="Feb 18" data-desc="Resolved hero container overflow at 1280px breakpoint across Safari and Firefox.">
+								<span class="priority-icon" title="High priority"><svg class="ln-icon" aria-hidden="true"><use href="#ws-dots"></use></svg></span>
+								<span class="issue-id">ENG-354</span>
+								<button type="button" class="status-cycle-btn" aria-label="Cycle status for ENG-354" title="Click to advance status">
+									<svg class="status-icon done" aria-hidden="true"><use href="#ws-status-done"></use></svg>
+								</button>
+								<button type="button" class="issue-title-btn">Fix CSS in hero section</button>
+								<div class="issue-meta">
+									<span class="issue-tag" data-tag="Bug">Bug</span>
+									<span class="issue-due"><svg class="ln-icon" aria-hidden="true"><use href="#ws-calendar"></use></svg> Feb 18</span>
+									<span class="issue-date-plain">Feb 18</span>
+									<span class="avatar-circle" data-member="AM" title="Ana Markovska">AM</span>
+								</div>
+							</li>
+						</ul>
+					</section>
+				</div>
+
+				<section id="issues-empty-state" hidden>
+					<svg class="ln-icon" aria-hidden="true"><use href="#ws-search"></use></svg>
+					<h3>No matching issues</h3>
+					<p>Adjust your active filters or search query to see project issues.</p>
+					<button type="button" class="chrome-btn" id="empty-reset-btn">Reset filters</button>
+				</section>
+			</div>
+		</main>
+
+		<!-- ================================================================
+		     COLUMN 3: RIGHT INSPECTOR PANE
+		     ================================================================ -->
+		<aside id="workspace-inspector" data-ln-toggle="open" aria-label="Project details">
+			<header>
+				<span class="inspector-project-badge" aria-hidden="true">
+					<svg class="ln-icon" aria-hidden="true"><use href="#ws-cube"></use></svg>
+				</span>
+				<ul class="inspector-header-actions">
+					<li>
+						<button type="button" class="chrome-btn" id="updates-btn">
+							<svg class="ln-icon" aria-hidden="true"><use href="#ws-activity"></use></svg>
+							<span>Updates</span>
+						</button>
+					</li>
+					<li>
+						<button type="button" class="icon-btn" id="subscribe-btn" aria-pressed="false" aria-label="Subscribe to notifications" title="Notifications">
+							<svg class="ln-icon" aria-hidden="true"><use href="#ws-bell"></use></svg>
+						</button>
+					</li>
+					<li>
+						<button type="button" class="icon-btn" data-ln-toggle-for="workspace-inspector" aria-label="Close inspector" title="Close inspector">
+							<svg class="ln-icon" aria-hidden="true"><use href="#ws-sidebar-right"></use></svg>
+						</button>
+					</li>
+				</ul>
+			</header>
+
+			<section class="inspector-section inspector-summary">
+				<h2 id="inspector-title">Project Hotek Chain</h2>
+				<p id="inspector-desc">Lightning fast and lower gas fees</p>
+				<button type="button" class="chrome-btn inspector-back-btn" id="inspector-back-btn" hidden>
+					<svg class="ln-icon" aria-hidden="true"><use href="#ws-chevron-left"></use></svg>
+					<span>Back to project</span>
+				</button>
+			</section>
+
+			<section class="inspector-section">
+				<h3 class="inspector-section-heading">Properties</h3>
+				<dl class="properties-list">
+					<dt>Status</dt>
+					<dd id="inspector-status">
+						<svg class="status-icon in-progress" aria-hidden="true"><use href="#ws-status-in-progress"></use></svg>
+						<span>In Progress</span>
+					</dd>
+
+					<dt>Lead</dt>
+					<dd id="inspector-lead">
+						<span class="avatar-circle" data-member="PO" aria-hidden="true">PO</span>
+						<span>Prince Ojakorotu</span>
+					</dd>
+
+					<dt>Members</dt>
+					<dd>
+						<ul class="avatar-stack" aria-label="Project members">
+							<li><span class="avatar-circle" data-member="PO" title="Prince Ojakorotu">PO</span></li>
+							<li><span class="avatar-circle" data-member="DN" title="Design Nerd">DN</span></li>
+							<li><span class="avatar-circle" data-member="AM" title="Ana Markovska">AM</span></li>
+							<li><span class="avatar-circle" data-member="KL" title="Kiril Lazarov">KL</span></li>
+						</ul>
+					</dd>
+
+					<dt>Target date</dt>
+					<dd id="inspector-date">
+						<svg class="ln-icon" aria-hidden="true"><use href="#ws-calendar"></use></svg>
+						<span>Feb 18</span>
+					</dd>
+
+					<dt>Team</dt>
+					<dd>
+						<svg class="ln-icon" aria-hidden="true"><use href="#ws-command"></use></svg>
+						<span>ENG</span>
+					</dd>
+				</dl>
+			</section>
+
+			<section class="inspector-section">
+				<div class="inspector-collapsible-header">
+					<button type="button" class="inspector-collapsible-trigger" data-ln-toggle-for="inspector-docs-body" aria-expanded="false">
+						<span>Documents</span>
+						<svg class="ln-icon ln-chevron" aria-hidden="true"><use href="#ws-chevron-right"></use></svg>
+					</button>
+					<button type="button" class="icon-btn" id="add-doc-btn" aria-label="Add document">
+						<svg class="ln-icon" aria-hidden="true"><use href="#ws-plus"></use></svg>
+					</button>
+				</div>
+				<div id="inspector-docs-body" class="inspector-collapsible-body" data-ln-toggle="close">
+					<ul class="resource-list" id="docs-list">
+						<li>
+							<a href="#doc-spec">
+								<svg class="ln-icon" aria-hidden="true"><use href="#ws-file"></use></svg>
+								<span>Hotek Chain Architecture Spec</span>
+							</a>
+						</li>
+						<li>
+							<a href="#doc-rfc">
+								<svg class="ln-icon" aria-hidden="true"><use href="#ws-file"></use></svg>
+								<span>Gas Optimization RFC-014</span>
+							</a>
+						</li>
+					</ul>
+				</div>
+			</section>
+
+			<section class="inspector-section">
+				<div class="inspector-collapsible-header">
+					<button type="button" class="inspector-collapsible-trigger" data-ln-toggle-for="inspector-links-body" aria-expanded="false">
+						<span>Links</span>
+						<svg class="ln-icon ln-chevron" aria-hidden="true"><use href="#ws-chevron-right"></use></svg>
+					</button>
+					<button type="button" class="icon-btn" id="add-link-btn" aria-label="Add link">
+						<svg class="ln-icon" aria-hidden="true"><use href="#ws-plus"></use></svg>
+					</button>
+				</div>
+				<div id="inspector-links-body" class="inspector-collapsible-body" data-ln-toggle="close">
+					<ul class="resource-list" id="links-list">
+						<li>
+							<a href="../admin/index.html">
+								<svg class="ln-icon" aria-hidden="true"><use href="#ws-link"></use></svg>
+								<span>ln-ashlar Component Catalog</span>
+							</a>
+						</li>
+						<li>
+							<a href="../scoped-theme.html">
+								<svg class="ln-icon" aria-hidden="true"><use href="#ws-link"></use></svg>
+								<span>Scoped Theme Islands Demo</span>
+							</a>
+						</li>
+					</ul>
+				</div>
+			</section>
+
+			<section class="inspector-section">
+				<h3 class="inspector-section-heading">Progress</h3>
+				<ul class="progress-metrics">
+					<li class="metric-scope">
+						<span class="progress-metric-label">Scope</span>
+						<data class="progress-metric-val" id="metric-scope" value="10">10</data>
+					</li>
+					<li class="metric-started">
+						<span class="progress-metric-label">Started</span>
+						<data class="progress-metric-val" id="metric-started" value="30">3 &middot; 30%</data>
+					</li>
+					<li class="metric-completed">
+						<span class="progress-metric-label">Completed</span>
+						<data class="progress-metric-val" id="metric-completed" value="30">3 &middot; 30%</data>
+					</li>
+				</ul>
+
+				<figure class="progress-chart-figure">
+					<svg class="progress-chart-svg" viewBox="0 0 280 120" role="img" aria-label="Project progress trend chart">
+						<!-- Vertical dashed guide lines -->
+						<line class="chart-grid-line" x1="20" y1="8" x2="20" y2="114"/>
+						<line class="chart-grid-line" x1="56" y1="8" x2="56" y2="114"/>
+						<line class="chart-grid-line" x1="92" y1="8" x2="92" y2="114"/>
+						<line class="chart-grid-line" x1="128" y1="8" x2="128" y2="114"/>
+						<line class="chart-grid-line" x1="164" y1="8" x2="164" y2="114"/>
+						<line class="chart-grid-line" x1="200" y1="8" x2="200" y2="114"/>
+						<line class="chart-grid-line" x1="236" y1="8" x2="236" y2="114"/>
+						<line class="chart-grid-line" x1="272" y1="8" x2="272" y2="114"/>
+
+						<!-- Completed area fill -->
+						<path id="chart-completed-area" class="chart-area-completed" d="M 0 114 L 0 80 C 35 76, 65 95, 100 84 C 135 72, 165 56, 200 62 C 235 66, 255 38, 280 26 L 280 114 Z"/>
+						<!-- Scope curve -->
+						<path id="chart-scope-line" class="chart-line-scope" d="M 0 70 C 35 68, 65 52, 95 62 C 130 76, 155 44, 195 34 C 230 26, 255 32, 280 24"/>
+						<!-- Started curve -->
+						<path id="chart-started-line" class="chart-line-started" d="M 0 46 C 40 36, 85 40, 125 60 C 165 76, 215 36, 280 26"/>
+						<!-- Completed curve -->
+						<path id="chart-completed-line" class="chart-line-completed" d="M 0 80 C 35 76, 65 95, 100 84 C 135 72, 165 56, 200 62 C 235 66, 255 38, 280 26"/>
+					</svg>
+					<figcaption class="progress-chart-axis">
+						<span>12 Feb</span>
+						<span>12 Nov</span>
+					</figcaption>
+				</figure>
+			</section>
+		</aside>
+	</div>
+
+	<!-- ====================================================================
+	     MODAL: New Issue (ln-modal + ln-validate)
+	     ==================================================================== -->
+	<dialog class="ln-modal" data-ln-modal id="new-issue-modal">
+		<form id="new-issue-form" novalidate>
+			<header>
+				<h3>New Issue</h3>
+				<button type="button" data-ln-modal-close aria-label="Close">
+					<svg class="ln-icon" aria-hidden="true"><use href="#ws-x"></use></svg>
+				</button>
+			</header>
+			<main>
+				<div class="form-element">
+					<label for="issue-title-input">Title</label>
+					<input id="issue-title-input" name="title" type="text" required minlength="3" placeholder="e.g. Optimize token cascade for dark mode" data-ln-validate>
+					<ul data-ln-validate-errors>
+						<li class="hidden" data-ln-validate-error="required">Issue title is required</li>
+						<li class="hidden" data-ln-validate-error="tooShort">Title must be at least 3 characters</li>
+					</ul>
+				</div>
+
+				<div class="form-element">
+					<label for="issue-desc-input">Description</label>
+					<textarea id="issue-desc-input" name="description" rows="2" placeholder="Optional implementation context…"></textarea>
+				</div>
+
+				<div class="form-grid">
+					<div class="form-element">
+						<label for="issue-status-input">Status</label>
+						<select id="issue-status-input" name="status">
+							<option value="in-progress">In Progress</option>
+							<option value="backlog">Backlog</option>
+							<option value="icebox">Icebox</option>
+							<option value="done">Done</option>
+						</select>
+					</div>
+
+					<div class="form-element">
+						<label for="issue-tag-input">Label</label>
+						<select id="issue-tag-input" name="tag">
+							<option value="Magic">Magic</option>
+							<option value="Design">Design</option>
+							<option value="Bug">Bug</option>
+							<option value="Content">Content</option>
+							<option value="Marketing">Marketing</option>
+							<option value="Testing">Testing</option>
+							<option value="Infra">Infra</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="form-grid">
+					<div class="form-element">
+						<label for="issue-assignee-input">Assignee</label>
+						<select id="issue-assignee-input" name="assignee">
+							<option value="PO|Prince Ojakorotu">Prince Ojakorotu</option>
+							<option value="DN|Design Nerd">Design Nerd</option>
+							<option value="AM|Ana Markovska">Ana Markovska</option>
+							<option value="KL|Kiril Lazarov">Kiril Lazarov</option>
+							<option value="SR|Stefan Ristov">Stefan Ristov</option>
+						</select>
+					</div>
+
+					<div class="form-element">
+						<label for="issue-due-input">Target date</label>
+						<input id="issue-due-input" name="due" type="text" value="Feb 24">
+					</div>
+				</div>
+			</main>
+			<footer>
+				<button type="button" data-ln-modal-close>Cancel</button>
+				<button type="submit">Create Issue</button>
+			</footer>
+		</form>
+	</dialog>
+</body>
+</html>

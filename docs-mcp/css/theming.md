@@ -27,7 +27,7 @@ The `ln-ashlar` theming system enables Dark Mode, custom client branding (`brand
   1. Root level override: `<html data-mode="dark">`, `<html data-theme="glass">`, or `<html data-skin="glass">`.
   2. Scoped island: `<header data-mode="dark">` or `<section data-theme="sunset">`.
   3. Automatic system preference: `@media (prefers-color-scheme: dark)` when no explicit root polarity attribute is set.
-  4. Structural activation: `<html data-skin="glass">` globally applies structural overrides like flatter radii and shadows. A skin can also be scoped to an island (`<section data-skin="glass">`): `[data-skin]` is one of the four axes in the base-defaults block, so `--radius` and the colour primitives re-derive there. Root-level scales the skin rebinds directly (`--radius-*`, `--shadow-*`) still resolve on the skin element itself — see R6 for what does and does not follow an island.
+  4. Structural activation: `<html data-skin="glass">`, `<html data-skin="outline">`, `<html data-skin="hairline">`, or `<html data-skin="enterprise-edge">` globally applies structural overrides like flatter radii, shadows, motion, and container width. A skin can also be scoped to an island (`<section data-skin="glass">`): `[data-skin]` is one of the four axes in the base-defaults block, so `--radius` and the colour primitives re-derive there. Root-level scales the skin rebinds directly (`--radius-*`, `--shadow-*`) still resolve on the skin element itself — see R6 for what does and does not follow an island.
 - **Brand.css Integration:** Custom brand tokens are injected by declaring bare HSL triplets on `:root` in a client stylesheet, without editing library sources. Brand is polarity-free — one declaration serves both modes.
 - **Dual CSS Engine (Tailwind v4 Integration):** All design tokens, theme palettes, and dark mode surfaces map directly into Tailwind CSS v4 via `@theme` bindings in `theme/tailwind/theme.css` (output bundle: `dist/ln-ashlar-tailwind.css`).
 
@@ -83,6 +83,20 @@ The `ln-ashlar` theming system enables Dark Mode, custom client branding (`brand
 }
 ```
 
+### Variant 4: Enterprise Edge Structural Skin
+
+Pairs flat resting surfaces and crisp radii with preserved floating shadows (`popover` / `modal`) and `data-density="compact"` for dense, full-bleed workspaces (see [`workspace-shell`](../patterns/workspace-shell.md)):
+
+```html
+<html lang="en" data-mode="light" data-skin="enterprise-edge" data-density="compact">
+    <body>
+        <main id="workspace-main">
+            <!-- Full-bleed hairline workspace with subtle floating overlays -->
+        </main>
+    </body>
+</html>
+```
+
 ---
 
 ## 3. SCSS API (Mixins, Classes & Tokens)
@@ -101,6 +115,9 @@ The `ln-ashlar` theming system enables Dark Mode, custom client branding (`brand
 | `data-theme="glass"` | attribute | — | Glass luminous blue brand palette preset (`--brand-primary: 218 95% 71%`, ink text in both polarities) |
 | `data-theme="navy"` | attribute | — | Dark navy brand region; always paired with `data-mode="dark"` (`<aside data-mode="dark" data-theme="navy">`). Re-seats the dark neutral ramp on navy and lifts the accent (`--brand-primary: 199 89% 64%`, ink text) |
 | `data-skin="glass"` | attribute | — | Glass structural preset — flat radius/shadow, translucent button chrome, accent nav/menu rebinds. Polarity-agnostic |
+| `data-skin="outline"` | attribute | — | Outline structural preset — zero shadows, stronger subtle borders (`neutral-300`), transparent outlined button chrome. Polarity-agnostic |
+| `data-skin="hairline"` | attribute | — | Hairline structural preset — zero shadows across all layers, fast cubic-bezier transitions with `--transition` rebound. Polarity-agnostic |
+| `data-skin="enterprise-edge"` | attribute | — | Enterprise workspace structural preset (demo in `demo/workspace/workspace.css`) — full-bleed `--max-w-container: 100%`, crisp 3–16px radii, flat resting/input shadows (`--shadow-xs/sm/resting: none`) while preserving floating/overlay shadows (`--shadow-md/xl`), subtle `--btn-border`, and fast transitions. Pair with `data-density="compact"`. Polarity-agnostic |
 | `--brand-primary` | token | `201 96% 32%` | Primary brand color bare HSL triplet (sky blue; lifts to `199 89% 64%` with an ink label on dark surfaces outside a `[data-theme]`) |
 | `--brand-secondary` | token | `160 84% 36%` | Secondary brand color bare HSL triplet |
 | `--bg-base` | token | `hsl(var(--color-white)) (light) / hsl(var(--color-neutral-100)) (dark)` | Base canvas background |
@@ -138,6 +155,10 @@ The `ln-ashlar` theming system enables Dark Mode, custom client branding (`brand
 >    R7, which was authored but never implemented.)
 > 4. **Bare Triplets Requirement in Brand.css:** When customizing brand colors in `brand.css`, always provide bare HSL triplets (e.g. `215 85% 45%`), never `hsl(...)`, so that alpha transparency composition continues to work.
 > 5. **A Custom Brand Carries Its Own Contrast:** The shipped presets solve their lightness to 7:1 against the nearer foreground pole and declare the matching `--color-accent-fg`. That solve runs at build time, so it never sees a `--brand-primary` you set at runtime in `brand.css`. Rebinding the brand transfers the pairing to you — see the budget table below.
+> 6. **Authoring Flat-Resting Skins Without Cascade Leaks:**
+>    - Setting only `--shadow-resting: none` leaves form controls shadowed because `input`, `textarea`, `select`, and `[data-ln-date-field]` read `--shadow-xs` directly; and nested `[data-theme]` islands re-evaluate `--shadow-resting: var(--shadow-sm)`. Zero `--shadow-xs: none; --shadow-sm: none; --shadow-resting: none;` (plus `--surface-highlight: inset 0 0 0 0 transparent`) to keep resting chrome flat while preserving `--shadow-md` / `--shadow-xl` for popovers and modals.
+>    - Whenever a skin rebinds `--transition-base`, it must also rebind `--transition: var(--transition-base);` on the same `[data-skin]` rule. Otherwise `:root`-frozen consumers (`.app-main`, `.app-sidebar`, `.app-content-wrapper`, `.ln-chevron`, `.ln-modal::backdrop`) retain the default duration.
+>    - Skins govern visual tokens only (radii, shadows, borders, tints, motion); changing shell topology (such as a 3-column full-height workspace without a global top header) requires a dedicated layout/design binding and markup (see [`workspace-shell`](../patterns/workspace-shell.md)).
 
 ### Contrast Budget for a Custom Brand
 
@@ -170,4 +191,5 @@ The library's own test suite asserts these ratios for the shipped presets only. 
 - [`tokens`](./tokens.md) — 4-layer design tokens and brand architecture.
 - [`density`](./density.md) — Density tiers and runtime scaling.
 - [`cards`](./cards.md) — Surface elevation and card styling.
+- [`workspace-shell`](../patterns/workspace-shell.md) — Three-column full-height workspace pattern using `data-skin="enterprise-edge"`.
 - [`scss-architecture`](../doctrine/scss-architecture.md) — SCSS design system architecture and theming doctrine.

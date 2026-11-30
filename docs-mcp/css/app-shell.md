@@ -112,4 +112,5 @@ The `app-shell` mixin set (`theme/config/mixins/_app-shell.scss` and `theme/comp
 - [`navigation`](./navigation.md) — Navigation menus, links, and sidebar lists.
 - [`density`](./density.md) — Header and sidebar dimensions across density tiers.
 - [`breakpoints`](./breakpoints.md) — Viewport breakpoint media query thresholds.
+- [`workspace-shell`](../patterns/workspace-shell.md) — Three-column full-height split workspace alternative without a global top header.
 - [`scss-architecture`](../doctrine/scss-architecture.md) — Two-layer design system and mixin architecture.

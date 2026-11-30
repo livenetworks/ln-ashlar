@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Skin: Enterprise Edge — full-bleed geometry, crisp radii, flat resting
+   surfaces & inputs, preserved floating/overlay shadows, subtle buttons,
+   and fast motion. Polarity- and palette-agnostic (pairs with any data-mode,
+   data-theme, and data-density="compact").
+   ========================================================================== */
+[data-skin="enterprise-edge"] {
+	/* Content geometry */
+	--max-w-container: 100%;
+	--max-w-container-expanded: 100%;
+
+	/* Shape */
+	--radius-xs: 0.1875rem;   /* 3px */
+	--radius-sm: 0.3125rem;   /* 5px */
+	--radius-md: 0.4375rem;   /* 7px */
+	--radius-lg: 0.625rem;    /* 10px */
+	--radius-xl: 0.875rem;    /* 14px */
+	--radius-2xl: 1rem;       /* 16px */
+	--radius-full: 9999px;
+	--radius: var(--radius-md);
+	--panel-radius: var(--radius-lg);
+
+	/* Elevation — flat resting & inputs; popovers/modals keep shadow-md/xl */
+	--shadow-xs: none;
+	--shadow-sm: none;
+	--shadow-resting: none;
+	--shadow-floating: var(--shadow-md);
+	--shadow-overlay: var(--shadow-xl);
+	--shadow: var(--shadow-resting);
+	--surface-highlight: inset 0 0 0 0 transparent;
+
+	/* Subtle neutral secondary button chrome */
+	--btn-bg: var(--bg-base);
+	--btn-border: var(--border-subtle);
+	--btn-border-hover: var(--border-strong);
+
+	/* Motion (rebind --transition so :root consumers unfreeze) */
+	--transition-fast: 0.1s cubic-bezier(0.2, 0, 0, 1);
+	--transition-base: 0.16s cubic-bezier(0.2, 0, 0, 1);
+	--transition-slow: 0.22s cubic-bezier(0.2, 0, 0, 1);
+	--transition: var(--transition-base);
+	--easing-spring: var(--easing-standard);
+
+	/* Interaction tint strengths */
+	--tint-hover: 5%;
+	--tint-selected: 9%;
+	--tint-active: 12%;
+}
+
+/* Demo Appearance Picker swatch & active checkmark (engine-agnostic) */
+.demo-theme-swatch[data-preset="enterprise-edge"] {
+	background: linear-gradient(135deg, var(--bg-base) 50%, var(--bg-sunken) 50%);
+	border-radius: 3px;
+	border: 1px solid hsl(var(--color-neutral-400));
+}
+
+[data-skin="enterprise-edge"] [data-demo-skin="enterprise-edge"] {
+	color: var(--color-accent);
+	font-weight: var(--font-medium);
+}
+
+[data-skin="enterprise-edge"] [data-demo-skin="enterprise-edge"]::after {
+	content: '✓';
+	margin-left: auto;
+	font-weight: bold;
+}

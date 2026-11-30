@@ -14,8 +14,9 @@
 	&[data-preset="midnight"] { background: hsl(265 70% 60%); }
 	&[data-preset="glass"]    { background: hsl(218 95% 62%); }
 	&[data-preset="outline"]  { background: transparent; border: 2px solid hsl(var(--color-neutral-400)); }
-	&[data-preset="hairline"] { background: transparent; }
-	&[data-preset="navy"]    { background: hsl(213 74% 11%); }
+	&[data-preset="hairline"]        { background: transparent; }
+	&[data-preset="enterprise-edge"] { background: linear-gradient(135deg, var(--bg-base) 50%, var(--bg-sunken) 50%); border-radius: 3px; border: 1px solid hsl(var(--color-neutral-400)); }
+	&[data-preset="navy"]            { background: hsl(213 74% 11%); }
 }
 
 .demo-theme-picker {
@@ -78,6 +79,7 @@
 [data-skin="glass"] [data-demo-skin="glass"],
 [data-skin="outline"] [data-demo-skin="outline"],
 [data-skin="hairline"] [data-demo-skin="hairline"],
+[data-skin="enterprise-edge"] [data-demo-skin="enterprise-edge"],
 :root:not([data-skin]) [data-demo-skin="default"],
 [data-theme="ocean"] [data-demo-theme="ocean"],
 [data-theme="sunset"] [data-demo-theme="sunset"],

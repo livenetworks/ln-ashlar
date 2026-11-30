@@ -7,6 +7,29 @@ For GitHub releases and individual release pages, see [GitHub Releases](https://
 
 ---
 
+## [v2.4.0](https://github.com/livenetworks/ln-ashlar/blob/main/releases/v2.4.0.md) — November 30, 2026
+
+> **Summary:** New `enterprise-edge` structural skin, interactive three-column Linear-inspired Workspace demo (`demo/workspace/`), and expanded MCP documentation (`patterns/workspace-shell.md`, `css/theming.md`, `css/app-shell.md`, `doctrine/presentation.md`, and `component-router.md`).
+
+### Overview
+
+**1. `enterprise-edge` Structural Skin (`demo/themes/enterprise-edge.css` & `demo/workspace/workspace.css`).**
+- Introduces the polarity-agnostic `[data-skin="enterprise-edge"]` skin with full-bleed container geometry (`--max-w-container: 100%`), crisp 3–16px radii, flat resting and input surfaces (`--shadow-xs: none`, `--shadow-sm: none`, `--shadow-resting: none`, cleared `--surface-highlight`) while preserving floating/overlay shadows (`--shadow-md`, `--shadow-xl`) for popovers and modals.
+- Rebinds subtle neutral secondary button borders (`--btn-border: var(--border-subtle)`) and fast cubic-bezier motion (`--transition-fast/base/slow` plus `--transition: var(--transition-base)` to prevent `:root` freeze).
+- Registered **Enterprise Edge** in the `demo/admin/` Appearance → Skin picker (across Light/Dark modes, all color palettes, and all 3 CSS engines), and designed to pair seamlessly with `data-density="compact"`.
+
+**2. Three-Column Workspace Demo (`demo/workspace/` & Demo Hub).**
+- Added a full-height (`100dvh`) three-pane workspace demo (collapsible navigation sidebar with nested team tree, flush grouped issue list/board canvas, and collapsible right detail inspector with live progress metrics and SVG curve) built on native `ln-ashlar` primitives (`ln-toggle`, `ln-popover`, `ln-modal`, `ln-validate`, `ln-toast`).
+- Includes a live **Views** popover for switching Mode (`Light`/`Dark`), Skin (`Enterprise Edge`, `Hairline`, `Outline`, `Default`), and Density (`Compact`/`Comfortable`), plus status cycling, multi-criteria filtering, keyboard search (`/`), and modal issue creation.
+- Linked the new demo from `demo/index.html` and added `workspace/index.html` to `demo/sitemap.xml` via `demo/admin/src/build-pages.mjs`.
+
+**3. MCP Documentation Corpus Updates (`docs-mcp/`).**
+- Added [`docs-mcp/patterns/workspace-shell.md`](docs-mcp/patterns/workspace-shell.md) following the `_templates/pattern.md` parsing contract.
+- Updated `docs-mcp/css/theming.md` to document `outline`, `hairline`, and `enterprise-edge` structural skins alongside cascade invariants for flat-resting skins (`--shadow-xs`/`--shadow-sm` and `--transition` rebinds).
+- Cross-linked `workspace-shell` from `docs-mcp/css/app-shell.md`, updated the skin axis in `docs-mcp/doctrine/presentation.md`, and added a routing row in `docs-mcp/component-router.md`.
+
+---
+
 ## [v2.3.0](https://github.com/livenetworks/ln-ashlar/blob/main/releases/v2.3.0.md) — November 29, 2026
 
 > **Summary:** Out-of-the-box horizontal table scrolling with bounded scrollports and pinned chrome, natural column fitting and fixed-layout support (`table-fixed`), interactive control isolation in `ln-ajax` and `ln-sortable`, header/button polish, and official `ashlar.software` domain links.

@@ -23,7 +23,7 @@
 	(function () {
 		var config = [
 			{ key: 'ln-demo-mode', attr: 'data-mode', valid: ['light', 'dark'] },
-			{ key: 'ln-demo-skin', attr: 'data-skin', valid: ['glass', 'outline', 'hairline'] },
+			{ key: 'ln-demo-skin', attr: 'data-skin', valid: ['glass', 'outline', 'hairline', 'enterprise-edge'] },
 			{ key: 'ln-demo-theme', attr: 'data-theme', valid: ['ocean', 'sunset', 'midnight', 'glass'] },
 			{ key: 'ln-demo-density', attr: 'data-density', valid: ['compact', 'comfortable', 'spacious'] }
 		];
@@ -99,6 +99,7 @@
 		document.addEventListener('DOMContentLoaded', markActive);
 	})();
 	</script>
+	<link rel="stylesheet" href="../themes/enterprise-edge.css?v={{VERSION}}">
 	<link rel="stylesheet" href="../dist/ln-ashlar-dev.css?v={{VERSION}}">
 		<script src="../dist/ln-ashlar.iife.js" defer></script>
 	<script src="dist/demo.js" defer></script>
@@ -155,6 +156,7 @@
 								<li><button type="button" data-demo-skin="default">Solid</button></li>
 								<li><button type="button" data-demo-skin="outline"><span class="demo-theme-swatch" data-preset="outline"></span>Outline</button></li>
 								<li><button type="button" data-demo-skin="hairline"><span class="demo-theme-swatch" data-preset="hairline"></span>Hairline</button></li>
+								<li><button type="button" data-demo-skin="enterprise-edge"><span class="demo-theme-swatch" data-preset="enterprise-edge"></span>Enterprise Edge</button></li>
 								<li><button type="button" data-demo-skin="glass"><span class="demo-theme-swatch" data-preset="glass"></span>Glass</button></li>
 							</ul>
 						</section>
@@ -374,7 +376,7 @@
 
 	(function () {
 		const KEY = 'ln-demo-skin';
-		const VALID = ['glass', 'outline', 'hairline'];
+		const VALID = ['glass', 'outline', 'hairline', 'enterprise-edge'];
 		const root = document.documentElement;
 
 		function markActive() {
