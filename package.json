@@ -1,110 +1,24 @@
 {
-  "name": "@livenetworks/ashlar",
-  "version": "2.3.0",
-  "description": "AI-native, DOM-first frontend framework built with Vanilla JavaScript and SCSS",
-  "license": "GPL-3.0-or-later",
-  "author": "Live Networks",
+  "name": "ln-ashlar-demos",
+  "version": "1.0.0",
+  "private": true,
   "type": "module",
-  "publishConfig": {
-    "access": "public"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/livenetworks/ln-ashlar.git"
-  },
-  "homepage": "https://ashlar.software/",
-  "bugs": {
-    "url": "https://github.com/livenetworks/ln-ashlar/issues"
-  },
-  "keywords": [
-    "dom-first",
-    "frontend-framework",
-    "vanilla-js",
-    "javascript",
-    "css",
-    "scss",
-    "design-system",
-    "ui-components",
-    "components",
-    "progressive-enhancement",
-    "ai-native",
-    "zero-dependencies"
-  ],
-  "main": "./dist/ln-ashlar.js",
-  "style": "./dist/ln-ashlar.css",
-  "web-types": "./web-types.json",
-  "files": [
-    "dist/",
-    "theme/",
-    "components/",
-    "assets/",
-    "releases/",
-    "CHANGELOG.md",
-    "ln-ashlar.html-data.json",
-    "web-types.json"
-  ],
-  "exports": {
-    ".": {
-      "import": "./dist/ln-ashlar.js",
-      "default": "./dist/ln-ashlar.js"
-    },
-    "./core.css": "./dist/ln-ashlar-core.css",
-    "./theme.css": "./dist/ln-ashlar-theme.css",
-    "./full.css": "./dist/ln-ashlar.css",
-    "./landing.css": "./dist/ln-ashlar-landing.css",
-    "./presentation.css": "./dist/ln-ashlar-landing.css",
-    "./dev.css": "./dist/ln-ashlar-dev.css",
-    "./dev.js": "./dist/ln-ashlar-dev.js",
-    "./theme/*": "./theme/*",
-    "./components/*": "./components/*",
-    "./tailwind.css": "./dist/ln-ashlar-tailwind.css"
-  },
+  "description": "Local Node.js dev server and API runtime for ln-ashlar interactive demos",
   "scripts": {
-    "test": "npm run check:doc-links && npm run sync:ln-schemas:check && npm run sync:ln-events:check && npm run sync:css-tokens:check && npm run sync:changelog:check && node --test \"tests/*.test.js\"",
-    "check:doc-links": "node scripts/check-doc-links.mjs",
-    "test:p0": "node --test tests/p0-data-integrity.test.js",
-    "test:headless": "node tests/headless/run-all.mjs",
-    "dev": "node scripts/build.mjs --watch",
-    "build": "npm run sync:ln-schemas && npm run sync:ln-events && npm run sync:css-tokens && npm run sync:changelog && node scripts/build.mjs && npm run build:tailwind && npm run build:dev-css && npm run build:demos",
-    "build:tailwind": "node scripts/build-tailwind.mjs",
-    "build:demos": "npm run build:demo-index && npm run build:demo-admin && npm run build:demo-docuflow && npm run build:demo-spa && npm run build:demo-landing && npm run build:demo-corporate",
-    "build:dev-css": "sass theme/ln-ashlar-dev.scss demo/dist/ln-ashlar-dev.css --no-source-map --style=compressed",
-    "generate:brand-assets": "powershell -ExecutionPolicy Bypass -File scripts/generate-brand-assets.ps1 && node scripts/generate-svg-favicon.mjs",
-    "build:demo-index": "sass demo/index.scss demo/index.css --no-source-map --style=compressed",
-    "build:demo-admin": "sass demo/admin/src/admin.scss demo/admin/dist/admin.css --no-source-map --style=compressed && sass demo/admin/src/admin-relaxed.scss demo/admin/dist/admin-relaxed.css --no-source-map --style=compressed && node -e \"const fs = require('fs'); fs.copyFileSync('demo/admin/src/demo.js', 'demo/admin/dist/demo.js')\" && node demo/admin/src/build-pages.mjs",
-    "build:demo-docuflow": "sass demo/docuflow/docuflow.scss demo/docuflow/dist/docuflow.css --no-source-map --style=compressed",
-    "build:demo-spa": "node demo/spa/build.mjs",
-    "build:demo-landing": "sass demo/landing/landing.scss demo/landing/landing.css --no-source-map --style=compressed",
-    "build:demo-corporate": "sass demo/corporate/corporate.scss demo/corporate/corporate.css --no-source-map --style=compressed",
-    "sync:ln-schemas": "node scripts/sync-ln-schemas.mjs",
-    "sync:ln-schemas:check": "node scripts/sync-ln-schemas.mjs --check",
-    "sync:ln-events": "node scripts/sync-ln-events.mjs",
-    "sync:ln-events:check": "node scripts/sync-ln-events.mjs --check",
-    "sync:ln-events:strict": "node scripts/sync-ln-events.mjs --strict",
-    "sync:css-tokens": "node scripts/sync-css-tokens.mjs",
-    "sync:css-tokens:check": "node scripts/sync-css-tokens.mjs --check",
-    "sync:changelog": "node scripts/sync-changelog.mjs",
-    "sync:changelog:check": "node scripts/sync-changelog.mjs --check",
-    "release:github": "node scripts/publish-github-releases.mjs",
-    "manifest": "node scripts/extract-manifest.mjs",
-    "manifest:file": "node scripts/extract-manifest.mjs --output=docs/manifest.txt",
-    "generate:llms": "node scripts/generate-llms.mjs",
-    "generate:llms:check": "node scripts/generate-llms.mjs --check",
-    "test:visual": "node tests/headless/visual-run.mjs",
-    "test:perf": "node tests/headless/perf-run.mjs",
-    "test:perf:history": "node tests/headless/perf-run.mjs --history",
-    "test:perf:compare": "node tests/headless/perf-run.mjs --compare",
-    "test:perf:density": "node tests/headless/perf-density.mjs",
-    "test:dual": "node tests/headless/dual-run.mjs"
+    "dev": "node server.ts",
+    "start": "node server.ts",
+    "dev:cf": "npx wrangler dev",
+    "deploy:cf": "npx wrangler deploy",
+    "build": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "test": "tsx --test server/api-handlers.test.ts worker.test.ts"
   },
-  "devDependencies": {
-    "@tabler/icons": "^3.41.1",
-    "@tailwindcss/cli": "^4.3.3",
-    "fake-indexeddb": "^6.2.4",
-    "flag-icons": "^7.5.0",
-    "puppeteer-core": "^25.1.0",
-    "sass-embedded": "^1.83.0",
-    "tailwindcss": "^4.3.3",
-    "vite": "^6.0.0"
-  }
+  "dependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "express": "^5.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {}
 }
