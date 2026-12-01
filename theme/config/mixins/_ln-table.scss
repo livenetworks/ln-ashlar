@@ -52,6 +52,7 @@
 	// scrollport width during horizontal scroll.
 	> :not(table, template, script, [hidden]) {
 		inline-size: 100cqi;
+		min-inline-size: 0;
 		position: sticky;
 		inset-inline-start: 0;
 	}

@@ -10,6 +10,11 @@
 	@include flex;
 	@include border-b;
 
+	&.sticky-top {
+		--sticky-z: calc(var(--z-sticky) + 2);
+		background: var(--tabs-nav-bg, var(--bg-recessed));
+	}
+
 	[data-ln-tab][data-active] {
 		color: var(--color-accent);
 		border-bottom-color: var(--color-accent);

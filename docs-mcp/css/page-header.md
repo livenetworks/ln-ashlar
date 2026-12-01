@@ -64,6 +64,7 @@ The `page-header` module (`theme/config/mixins/_page-header.scss` and `theme/com
 |---|---|---|---|
 | `page-header` | mixin | — | Responsive page header CSS Grid layout with `:has()` slot detection |
 | `.page-header` | class | — | Prototyping class for `page-header` |
+| `.sticky-top` | class | — | Opt-in sticky pinning (`@include sticky-top`) with opaque `--page-header-bg` surface when applied to `.page-header`, `<nav>`, or `.section-card > header` |
 | `--text-display-sm` | token | `1.875rem` / `1.1` | Page header title size |
 | `--margin-block` | token | `var(--size-xl)` | Bottom separation margin |
 

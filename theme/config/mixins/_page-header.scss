@@ -22,6 +22,12 @@
 	margin-bottom: var(--margin-block);
 	border-block-end: var(--border-block-end, var(--border-width) solid var(--color-border));
 
+	&.sticky-top {
+		--sticky-z: calc(var(--z-sticky) + 2);
+		background: var(--page-header-bg, var(--bg-recessed));
+		padding-block-start: var(--size-sm);
+	}
+
 	@include cq-up(medium, page-header) {
 		grid-template-areas:
 			'breadcrumbs breadcrumbs'

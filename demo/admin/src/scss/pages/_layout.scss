@@ -22,12 +22,15 @@
 #demo-stack-row .demo-row-between { @include row-between; }
 
 // ─── Two-panel split layout demo (matches consumer editor + list pattern) ────
-#demo-split-layout {
-	display: grid;
-	gap: var(--size-lg);
-	align-items: start;
+#demo-split-subnav {
+	@include tabs-nav;
 
-	@include cq-up(medium, content) {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+	[data-ln-tab] {
+		@include tabs-tab;
 	}
+}
+
+#demo-split-layout {
+	@include split-layout(minmax(0, 1fr) minmax(0, 1.4fr));
+	gap: 0;
 }

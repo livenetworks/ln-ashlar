@@ -154,3 +154,71 @@
 		--border-block-start: none;
 	}
 }
+
+// ─── Split layout (two independently scrollable panes) ──────────────────
+// Responsive two-column split at @cq-up(medium, content). Below medium,
+// panes stack vertically and scroll with the outer page. At medium+,
+// the split container takes a bounded viewport height so each pane owns
+// its own independent scrollport.
+@mixin split-layout($columns: minmax(0, 1fr) minmax(0, 1fr), $gap: var(--size-lg)) {
+	display: grid;
+	gap: var(--split-layout-gap, #{$gap});
+	align-items: start;
+
+	@include cq-up(medium, content) {
+		grid-template-columns: var(--split-columns, #{$columns});
+		grid-template-rows: minmax(0, 1fr);
+		align-items: stretch;
+		flex: var(--split-layout-flex, 0 0 auto);
+		block-size: var(--split-layout-height, calc(100dvh - var(--app-header-height) - var(--app-footer-height, 2.5rem) - 2 * var(--size-lg)));
+		min-block-size: 20rem;
+		min-inline-size: 0;
+
+		> *,
+		> .section-card {
+			min-block-size: 0;
+			min-inline-size: 0;
+			overflow: auto;
+			overscroll-behavior: contain;
+
+			> .section-card:only-child {
+				display: flex;
+				flex-direction: column;
+				min-block-size: 100%;
+
+				> main {
+					flex: 1;
+				}
+			}
+		}
+
+		// Un-trap nested table scrollports inside split panes so the pane
+		// itself is the single scrollport (unless a sticky header pins above main).
+		> .section-card > main:has(> table) {
+			overflow: clip;
+			max-block-size: none;
+		}
+
+		// When a table pane's .section-card has a sticky header, keep header/footer
+		// pinned and let > main own the scrollport so <thead> sticks cleanly
+		// right below <header> without overlap.
+		> .section-card:has(> header.sticky-top):has(> main > table),
+		> :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child {
+			display: flex;
+			flex-direction: column;
+			block-size: 100%;
+			overflow: hidden;
+
+			> header,
+			> footer {
+				flex-shrink: 0;
+			}
+
+			> main {
+				flex: 1;
+				min-block-size: 0;
+				overflow: auto;
+			}
+		}
+	}
+}

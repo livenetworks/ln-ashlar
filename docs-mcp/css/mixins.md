@@ -130,6 +130,8 @@ The `ln-ashlar` mixin architecture powers the **Visual Theme Layer** (`ln-ashlar
 | `items-center`, `items-start`, `items-end` | mixin | — | Cross-axis alignment (`align-items`) |
 | `justify-center`, `justify-between`, `justify-end` | mixin | — | Main-axis alignment (`justify-content`) |
 | `grid`, `grid-2`, `grid-4` | mixin | `$container: null` | Responsive CSS Grid column presets (1→2→3, 1→2, 1→2→4); pass a container name or `true` for `@container` queries |
+| `split-layout` | mixin | `$columns: minmax(0, 1fr) minmax(0, 1fr), $gap: var(--size-lg)` | Two-column split at `cq-up(medium, content)` with independent pane scrolling |
+| `sticky-top` | mixin | `$top: var(--sticky-top, 0)` | Pins an element to `inset-block-start` inside its nearest scroll container (`z-index: var(--sticky-z, var(--z-sticky))`); also exposed as `.sticky-top` |
 | `container` | mixin | `$name: null` | Declares container query context (`container-type: inline-size`) |
 | `size` | mixin | `$width, $height: $width` | Equal width and height dimension shorthand |
 | `w-full`, `h-full`, `min-h-screen` | mixin | — | Dimensional extent shorthands |

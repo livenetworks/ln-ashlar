@@ -25,8 +25,8 @@
 // Z-index is fixed at var(--z-sticky) by design — sticky elements
 // across the system share the same z-layer.
 
-@mixin sticky-top($top: 0) {
+@mixin sticky-top($top: var(--sticky-top, 0)) {
 	position: sticky;
-	top: $top;
-	z-index: var(--z-sticky);
+	inset-block-start: $top;
+	z-index: var(--sticky-z, var(--z-sticky));
 }

@@ -81,8 +81,15 @@
 [data-skin="enterprise-edge"] .app-content-wrapper > .page-header,
 [data-skin="enterprise-edge"] #dashboard-welcome {
 	background: var(--bg-sunken);
-	padding: var(--size-md) var(--card-padding-x, var(--size-lg));
+	padding: var(--size-xs-up) var(--card-padding-x, var(--size-lg));
+	--gap: var(--size-2xs);
 	margin-block: 0;
+	border-block-end: var(--border-width) solid var(--border-subtle);
+}
+
+[data-skin="enterprise-edge"] .app-content-wrapper > nav {
+	padding: 0 var(--card-padding-x, var(--size-lg));
+	background: var(--color-bg);
 	border-block-end: var(--border-width) solid var(--border-subtle);
 }
 
@@ -102,6 +109,8 @@
 [data-skin="enterprise-edge"] .app-content-wrapper .section-card > header {
 	background: var(--bg-sunken);
 	border-block-end: var(--border-width) solid var(--border-subtle);
+	padding-block: var(--size-xs);
+	min-height: 0;
 }
 
 /* Track body padding so nested tables can bleed flush when mixed with prose */
@@ -202,6 +211,10 @@
 }
 
 /* Sticky table headers across all CSS engines (Ashlar, Tailwind, Relaxed) */
+[data-skin="enterprise-edge"] .app-content-wrapper .section-card:has(> header.sticky-top) > main:has(> table) {
+	--_sticky-section-header-h: calc(2 * var(--size-xs) + var(--text-heading-sm) * var(--lh-heading-sm) + var(--border-width));
+}
+
 [data-skin="enterprise-edge"] .app-content-wrapper table {
 	border-collapse: separate;
 	border-spacing: 0;
@@ -209,7 +222,7 @@
 
 [data-skin="enterprise-edge"] .app-content-wrapper table thead {
 	position: sticky;
-	top: var(--table-toolbar-block-size, 0);
+	top: calc(var(--_sticky-section-header-h, 0px) + var(--table-toolbar-block-size, 0px));
 	z-index: var(--z-sticky, 10);
 	background: var(--bg-sunken);
 }
@@ -275,6 +288,91 @@
 
 [data-skin="enterprise-edge"] #dashboard-side .section-card:last-child {
 	border-block-end: none;
+}
+
+/* Two-panel split layouts (e.g., editor + list/table) at desktop split width */
+[data-skin="enterprise-edge"] .app-content-wrapper:has(> :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card)) {
+	--split-layout-gap: 0px;
+	--split-layout-height: calc(100dvh - var(--app-header-height) - var(--app-footer-height, 2.5rem));
+}
+
+[data-skin="enterprise-edge"] .app-content-wrapper:has(> nav.sticky-top):not(:has(> .page-header.sticky-top)):has(> :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card)) {
+	--split-layout-height: calc(100dvh - var(--app-header-height) - var(--app-footer-height, 2.5rem) - (2 * var(--size-sm) + 1.25rem + 2 * var(--border-width)));
+}
+
+@container shell (min-width: 880px) {
+	[data-skin="enterprise-edge"] .app-main > section > .app-content-wrapper:has(> .page-header.sticky-top):has(> :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card)) {
+		flex: 1 1 0%;
+		min-height: 0;
+		--split-layout-flex: 1 1 0%;
+		--split-layout-height: auto;
+	}
+
+	[data-skin="enterprise-edge"] .app-main > section > .app-content-wrapper:has(> .page-header.sticky-top):has(> :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card)) > * {
+		flex-shrink: 0;
+	}
+}
+
+@container content (min-width: 880px) {
+	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) {
+		flex: var(--split-layout-flex, 0 0 auto);
+		block-size: var(--split-layout-height, calc(100dvh - var(--app-header-height) - var(--app-footer-height, 2.5rem)));
+		min-block-size: 20rem;
+		min-height: 0;
+		gap: var(--split-layout-gap, 0px);
+		align-items: stretch;
+		grid-template-rows: minmax(0, 1fr);
+	}
+
+	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > *,
+	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > .section-card {
+		min-height: 0;
+		min-inline-size: 0;
+		overflow: auto;
+		overscroll-behavior: contain;
+	}
+
+	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > * > .section-card:only-child {
+		display: flex;
+		flex-direction: column;
+		min-height: 100%;
+		border-block-end: none;
+	}
+
+	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > * > .section-card:only-child > main {
+		flex: 1;
+	}
+
+	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > .section-card:has(> header.sticky-top):has(> main > table),
+	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child {
+		display: flex;
+		flex-direction: column;
+		block-size: 100%;
+		overflow: hidden;
+	}
+
+	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > .section-card:has(> header.sticky-top):has(> main > table) > header,
+	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > .section-card:has(> header.sticky-top):has(> main > table) > footer,
+	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child > header,
+	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child > footer {
+		flex-shrink: 0;
+	}
+
+	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > .section-card:has(> header.sticky-top):has(> main > table) > main,
+	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child > main {
+		--_sticky-section-header-h: 0px;
+		flex: 1;
+		min-height: 0;
+		overflow: auto;
+	}
+
+	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > :first-child {
+		border-inline-end: var(--border-width) solid var(--border-subtle);
+	}
+
+	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > .section-card {
+		border-block-end: none;
+	}
 }
 
 /* Demo Appearance Picker swatch & active checkmark (engine-agnostic) */

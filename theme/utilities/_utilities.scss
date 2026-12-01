@@ -5,6 +5,8 @@
 
 .hidden { @include hidden; }
 
+.sticky-top { @include sticky-top; }
+
 .container {
 	@include w-full;
 	max-width: 80rem;

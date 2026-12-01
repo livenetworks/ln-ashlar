@@ -293,6 +293,7 @@
 						<li><a href="table-api.html"><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-database-share"></use></svg><span class="nav-label">Table 2: Remote API Sync</span></a></li>
 						<li><a href="table-seed.html"><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-database"></use></svg><span class="nav-label">Table 3: Injected JSON Seed</span></a></li>
 						<li><a href="table-filter.html"><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-table-column"></use></svg><span class="nav-label">Table — Advanced Filters</span></a></li>
+						<li><a href="table-full.html"><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-table-options"></use></svg><span class="nav-label">Table — Full-Page Audit</span></a></li>
 						<li><a href="tabs.html"><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-layout-navbar"></use></svg><span class="nav-label">Tabs</span></a></li>
 						<li><a href="time.html"><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-clock"></use></svg><span class="nav-label">Time</span></a></li>
 						<li><a href="toast.html"><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-notification"></use></svg><span class="nav-label">Toast</span></a></li>
@@ -328,17 +329,24 @@
 		<!-- Content -->
 		<section>
 			<div class="app-content-wrapper">
-<header class="page-header">
+<header class="page-header sticky-top">
 	<div>
 		<h1>Metadata Fields</h1>
-		<p>Two-panel editor &amp; register layout. Switch to <strong>Enterprise Edge</strong> skin to see flush split panes with a 1px divider and independent scrolling.</p>
+		<p>Two-panel editor &amp; register layout with independent pane scrolling and always-sticky table headers. Add <code>.sticky-top</code> (or <code>@include sticky-top</code>) to any page header, subnav, or section header to pin it on scroll.</p>
 	</div>
 </header>
 
-<section id="demo-split-layout">
+<nav id="demo-split-subnav" class="sticky-top" aria-label="Documents subnavigation">
+	<a href="#">Documents</a>
+	<a href="#" aria-current="page">Metadata Fields</a>
+	<a href="#">Document Types</a>
+	<a href="#">Retention Policies</a>
+</nav>
+
+<section id="demo-split-layout" class="split-layout">
 	<div id="demo-split-editor">
 		<form class="section-card">
-			<header>
+			<header class="sticky-top">
 				<h2>New Field</h2>
 			</header>
 			<main>
@@ -384,6 +392,21 @@
 					<input id="split-pattern" type="text" placeholder="^[A-Z0-9-]+$">
 				</div>
 				<div class="form-group">
+					<label for="split-max-len">Maximum Length</label>
+					<input id="split-max-len" type="number" value="255" min="1">
+				</div>
+				<fieldset>
+					<legend>Visibility &amp; Permissions</legend>
+					<label><input type="checkbox" checked> Editable by document owners</label>
+					<label><input type="checkbox" checked> Visible in public portal</label>
+					<label><input type="checkbox"> Lock value after approval</label>
+					<label><input type="checkbox"> Audit every value change</label>
+				</fieldset>
+				<div class="form-group">
+					<label for="split-group">Section Group</label>
+					<input id="split-group" type="text" placeholder="e.g. Classification">
+				</div>
+				<div class="form-group">
 					<label for="split-notes">Internal Notes</label>
 					<textarea id="split-notes" rows="4" placeholder="Administrative notes for reviewers"></textarea>
 				</div>
@@ -396,7 +419,7 @@
 
 	<section id="demo-split-list" class="section-card">
 		<header>
-			<h2>Defined Fields (18)</h2>
+			<h2>Defined Fields (26)</h2>
 		</header>
 		<main>
 			<table>
@@ -410,24 +433,32 @@
 					</tr>
 				</thead>
 				<tbody>
-					<tr><td>Department</td><td>Multi Select</td><td>required, in list</td><td>5</td><td><a href="#demo-split-editor">Edit</a></td></tr>
-					<tr><td>Document Type</td><td>Single Select</td><td>required, in list</td><td>142</td><td><a href="#demo-split-editor">Edit</a></td></tr>
-					<tr><td>Effective Date</td><td>Date</td><td>required, in list</td><td>138</td><td><a href="#demo-split-editor">Edit</a></td></tr>
-					<tr><td>Reference Number</td><td>Text</td><td>required, in list</td><td>142</td><td><a href="#demo-split-editor">Edit</a></td></tr>
-					<tr><td>Retention Years</td><td>Number</td><td>in list</td><td>96</td><td><a href="#demo-split-editor">Edit</a></td></tr>
-					<tr><td>Classification</td><td>Single Select</td><td>required</td><td>142</td><td><a href="#demo-split-editor">Edit</a></td></tr>
-					<tr><td>Author Unit</td><td>Single Select</td><td>in list</td><td>118</td><td><a href="#demo-split-editor">Edit</a></td></tr>
-					<tr><td>Approval Status</td><td>Single Select</td><td>in list</td><td>142</td><td><a href="#demo-split-editor">Edit</a></td></tr>
-					<tr><td>Review Cycle</td><td>Number</td><td>active</td><td>64</td><td><a href="#demo-split-editor">Edit</a></td></tr>
-					<tr><td>Keywords</td><td>Multi Select</td><td>active</td><td>87</td><td><a href="#demo-split-editor">Edit</a></td></tr>
-					<tr><td>External Link</td><td>Text</td><td>active</td><td>23</td><td><a href="#demo-split-editor">Edit</a></td></tr>
-					<tr><td>Supersedes</td><td>Text</td><td>active</td><td>19</td><td><a href="#demo-split-editor">Edit</a></td></tr>
-					<tr><td>Jurisdiction</td><td>Single Select</td><td>active</td><td>74</td><td><a href="#demo-split-editor">Edit</a></td></tr>
-					<tr><td>Archive Box</td><td>Text</td><td>active</td><td>31</td><td><a href="#demo-split-editor">Edit</a></td></tr>
-					<tr><td>Signatory</td><td>Text</td><td>in list</td><td>109</td><td><a href="#demo-split-editor">Edit</a></td></tr>
-					<tr><td>Language</td><td>Single Select</td><td>required</td><td>142</td><td><a href="#demo-split-editor">Edit</a></td></tr>
-					<tr><td>Contract Value</td><td>Number</td><td>active</td><td>41</td><td><a href="#demo-split-editor">Edit</a></td></tr>
-					<tr><td>Expiration Date</td><td>Date</td><td>in list</td><td>58</td><td><a href="#demo-split-editor">Edit</a></td></tr>
+					<tr><td>Department</td><td>Multi Select</td><td>required, in list</td><td>5</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Document Type</td><td>Single Select</td><td>required, in list</td><td>142</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Effective Date</td><td>Date</td><td>required, in list</td><td>138</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Reference Number</td><td>Text</td><td>required, in list</td><td>142</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Retention Years</td><td>Number</td><td>in list</td><td>96</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Classification</td><td>Single Select</td><td>required</td><td>142</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Author Unit</td><td>Single Select</td><td>in list</td><td>118</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Approval Status</td><td>Single Select</td><td>in list</td><td>142</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Review Cycle</td><td>Number</td><td>active</td><td>64</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Keywords</td><td>Multi Select</td><td>active</td><td>87</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>External Link</td><td>Text</td><td>active</td><td>23</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Supersedes</td><td>Text</td><td>active</td><td>19</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Jurisdiction</td><td>Single Select</td><td>active</td><td>74</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Archive Box</td><td>Text</td><td>active</td><td>31</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Signatory</td><td>Text</td><td>in list</td><td>109</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Language</td><td>Single Select</td><td>required</td><td>142</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Contract Value</td><td>Number</td><td>active</td><td>41</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Expiration Date</td><td>Date</td><td>in list</td><td>58</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Counterparty</td><td>Text</td><td>required, in list</td><td>112</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Governing Law</td><td>Single Select</td><td>active</td><td>84</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Renewal Notice Days</td><td>Number</td><td>active</td><td>47</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Cost Center</td><td>Single Select</td><td>in list</td><td>129</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Confidentiality</td><td>Single Select</td><td>required</td><td>142</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Retention Trigger</td><td>Single Select</td><td>active</td><td>91</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>Physical Location</td><td>Text</td><td>active</td><td>28</td><td><button type="button">Edit</button></td></tr>
+					<tr><td>External Reference</td><td>Text</td><td>in list</td><td>67</td><td><button type="button">Edit</button></td></tr>
 				</tbody>
 			</table>
 		</main>

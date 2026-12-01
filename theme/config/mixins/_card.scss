@@ -301,6 +301,11 @@
 		padding-bottom: var(--padding-y);
 		@include border-b;
 
+		&.sticky-top {
+			--sticky-z: calc(var(--z-sticky) + 1);
+			background: var(--bg-recessed);
+		}
+
 		:is(h1, h2, h3, h4, h5, h6) {
 			@include text-xl;
 			@include font-bold;
@@ -435,7 +440,13 @@
 	// Direct-child selectors only — nested <header>/<main>/<footer>
 	// elements inside the card's content are consumer-owned and
 	// must not inherit the card's own chrome styles.
-	> header { @include panel-header($group); }
+	> header {
+		@include panel-header($group);
+
+		&.sticky-top {
+			--sticky-z: calc(var(--z-sticky) + 1);
+		}
+	}
 	> main   { @include panel-body; }
 	> footer { @include panel-footer; }
 

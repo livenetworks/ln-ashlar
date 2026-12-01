@@ -1,0 +1,52 @@
+<!-- ln-page: title="Full-Page Table (Audit Log) — ln-ashlar" h1="Full-Page Table" -->
+
+<header class="page-header">
+	<h1>Audit Log</h1>
+	<p>Full-page data table layout. Switch to <strong>Enterprise Edge</strong> skin to see the table fill the remaining viewport height with its footer pinned flush at the bottom and zero horizontal scroll.</p>
+</header>
+
+<section data-ln-table="audit-log" data-ln-search="" id="audit-log">
+	<div class="ln-table__toolbar">
+		<h3>System Events</h3>
+		<search aria-label="Search audit log">
+			<svg class="ln-icon" aria-hidden="true">
+				<use href="#ln-icon-search"></use>
+			</svg>
+			<input type="search" placeholder="Search events..." data-ln-search-for="audit-log">
+			<button type="button" data-ln-search-clear aria-label="Clear search">
+				<svg class="ln-icon" aria-hidden="true">
+					<use href="#ln-icon-x"></use>
+				</svg>
+			</button>
+		</search>
+	</div>
+
+	<table>
+		<thead>
+			<tr>
+				<th data-ln-table-col="timestamp">Timestamp</th>
+				<th data-ln-table-col="actor">Actor</th>
+				<th data-ln-table-col="action">Action</th>
+				<th data-ln-table-col="resource">Resource</th>
+				<th data-ln-table-col="status">Status</th>
+			</tr>
+		</thead>
+		<tbody data-ln-table-body>
+			<tr><td><time datetime="2026-12-01T17:42:10Z" data-ln-date="medium datetime">2026-12-01 17:42</time></td><td>elena.petrova</td><td>metadata.field.create</td><td>Department (multiselect)</td><td><span class="badge success">OK</span></td></tr>
+			<tr><td><time datetime="2026-12-01T17:38:04Z" data-ln-date="medium datetime">2026-12-01 17:38</time></td><td>marko.nikolov</td><td>document.upload</td><td>Q4-Financial-Report.pdf</td><td><span class="badge success">OK</span></td></tr>
+			<tr><td><time datetime="2026-12-01T17:15:22Z" data-ln-date="medium datetime">2026-12-01 17:15</time></td><td>ana.stojanova</td><td>auth.login.failed</td><td>SSO / OIDC</td><td><span class="badge warning">Retry</span></td></tr>
+			<tr><td><time datetime="2026-12-01T16:50:19Z" data-ln-date="medium datetime">2026-12-01 16:50</time></td><td>elena.petrova</td><td>metadata.field.update</td><td>Retention Years</td><td><span class="badge success">OK</span></td></tr>
+			<tr><td><time datetime="2026-12-01T16:12:45Z" data-ln-date="medium datetime">2026-12-01 16:12</time></td><td>system</td><td>archive.sweep</td><td>Batch #2048</td><td><span class="badge info">Info</span></td></tr>
+			<tr><td><time datetime="2026-12-01T15:44:01Z" data-ln-date="medium datetime">2026-12-01 15:44</time></td><td>marko.nikolov</td><td>document.approve</td><td>Contract-2026-119.pdf</td><td><span class="badge success">OK</span></td></tr>
+			<tr><td><time datetime="2026-12-01T15:10:33Z" data-ln-date="medium datetime">2026-12-01 15:10</time></td><td>ivan.georgiev</td><td>permission.grant</td><td>Legal Workspace</td><td><span class="badge success">OK</span></td></tr>
+			<tr><td><time datetime="2026-12-01T14:29:58Z" data-ln-date="medium datetime">2026-12-01 14:29</time></td><td>ana.stojanova</td><td>document.delete</td><td>Draft-Notes-01.docx</td><td><span class="badge error">Denied</span></td></tr>
+		</tbody>
+	</table>
+
+	<footer class="ln-table__footer">
+		<p>
+			<span class="hidden"><span data-ln-table-filtered data-ln-number></span> / </span>
+			<span data-ln-table-total data-ln-number>8</span> events
+		</p>
+	</footer>
+</section>

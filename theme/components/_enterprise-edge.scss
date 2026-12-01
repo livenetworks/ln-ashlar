@@ -33,6 +33,11 @@
 		--gap: 0;
 		gap: 0;
 		--panel-margin-block: 0;
+		--margin-block: 0;
+
+		> * {
+			margin-block: 0;
+		}
 
 		// Compact enterprise heading scale inside content workspace
 		h1 { @include typography(heading-md); }
@@ -56,6 +61,12 @@
 			}
 		}
 
+		> nav {
+			padding: 0 var(--card-padding-x, var(--size-lg));
+			background: var(--color-bg);
+			border-block-end: var(--border-width) solid var(--border-subtle);
+		}
+
 		// Joined edge-to-edge section cards
 		.section-card {
 			--panel-radius: 0;
@@ -73,6 +84,11 @@
 				border-block-end: var(--border-width) solid var(--border-subtle);
 				padding-block: var(--size-xs);
 				min-height: 0;
+			}
+
+			// Offset sticky <thead> below sticky section header when main is un-trapped (overflow: clip)
+			&:has(> header.sticky-top) > main:has(> table) {
+				--_sticky-section-header-h: calc(2 * var(--size-xs) + var(--text-heading-sm) * var(--lh-heading-sm) + var(--border-width));
 			}
 
 			// Track body padding so nested tables can bleed flush when mixed with prose
@@ -184,7 +200,7 @@
 
 			thead {
 				position: sticky;
-				top: var(--table-toolbar-block-size, 0);
+				top: calc(var(--_sticky-section-header-h, 0px) + var(--table-toolbar-block-size, 0px));
 				z-index: var(--z-sticky, 10);
 				background: var(--bg-sunken);
 
@@ -218,6 +234,40 @@
 	// Full-page data table views ([data-ln-table] or [data-ln-table-coordinator] as the
 	// trailing workspace block): fill remaining viewport height so the table footer
 	// sits flush at the bottom of the page with no empty gap underneath.
+	@mixin _full-page-ln-table {
+		flex: 1;
+		min-height: 0;
+		max-block-size: none;
+		border-radius: 0;
+		border-inline: none;
+		border-block-start: none;
+		border-block-end: none;
+		box-shadow: none;
+		grid-template-rows: 1fr auto;
+
+		// Keep `1fr` on the <table> row even when toolbar/filters/chips precede it.
+		&:has(> :not(table, template, script, [hidden]) + table) {
+			grid-template-rows: auto 1fr auto;
+		}
+
+		&:has(> :not(table, template, script, [hidden]) + :not(table, template, script, [hidden]) + table) {
+			grid-template-rows: auto auto 1fr auto;
+		}
+
+		&:has(> :not(table, template, script, [hidden]) + :not(table, template, script, [hidden]) + :not(table, template, script, [hidden]) + table) {
+			grid-template-rows: auto auto auto 1fr auto;
+		}
+
+		> table {
+			align-self: start;
+		}
+
+		> :is(footer, .ln-table__footer) {
+			align-self: end;
+			margin-block-start: auto;
+		}
+	}
+
 	.app-main > section:has(> .app-content-wrapper > :is([data-ln-table], [data-ln-table-coordinator]):last-child) {
 		overflow: hidden;
 
@@ -225,73 +275,121 @@
 			flex: 1;
 			min-height: 0;
 
+			> * {
+				flex-shrink: 0;
+			}
+
 			> [data-ln-table-coordinator]:last-child {
 				display: flex;
 				flex-direction: column;
-				flex: 1;
+				flex: 1 1 0%;
 				min-height: 0;
 
 				> [data-ln-table] {
+					@include _full-page-ln-table;
+				}
+
+				> .section-card:last-child {
+					display: flex;
+					flex-direction: column;
 					flex: 1;
 					min-height: 0;
-					max-block-size: none;
-					grid-template-rows: 1fr auto;
+					border-block-end: none;
 
-					> :is(footer, .ln-table__footer) {
-						align-self: end;
-						margin-block-start: auto;
+					> main {
+						display: flex;
+						flex-direction: column;
+						flex: 1;
+						min-height: 0;
+
+						> [data-ln-table]:last-child {
+							@include _full-page-ln-table;
+						}
 					}
 				}
 			}
 
 			> [data-ln-table]:last-child {
-				flex: 1;
-				min-height: 0;
-				max-block-size: none;
-				grid-template-rows: 1fr auto;
-
-				> :is(footer, .ln-table__footer) {
-					align-self: end;
-					margin-block-start: auto;
-				}
+				@include _full-page-ln-table;
 			}
 		}
 	}
 
 	// Two-panel split layouts (e.g., editor + list/table) at desktop split width:
 	// Flush columns joined by a 1px vertical divider, each independently scrollable.
-	// Note: .app-main > section and .app-content-wrapper are outside/at the `content`
-	// container boundary, so they use @include mq-up(lg) while the child split
-	// container uses @include cq-up(medium, content).
+	// When .page-header has .sticky-top, lock the wrapper so header/subnav stay
+	// pinned and the split fills the remaining height; otherwise .page-header scrolls
+	// naturally with .app-main > section while the split panes retain independent scroll.
 	$split-layout: ':is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card)';
 
-	@include mq-up(lg) {
-		.app-main > section:has(> .app-content-wrapper > #{$split-layout}) {
-			overflow: hidden;
+	.app-main > section > .app-content-wrapper:has(> #{$split-layout}) {
+		--split-layout-gap: 0px;
+		--split-layout-height: calc(100dvh - var(--app-header-height) - var(--app-footer-height, 2.5rem));
 
-			> .app-content-wrapper {
-				flex: 1;
-				min-height: 0;
+		&:has(> nav.sticky-top):not(:has(> .page-header.sticky-top)) {
+			--split-layout-height: calc(100dvh - var(--app-header-height) - var(--app-footer-height, 2.5rem) - (2 * var(--size-sm) + 1.25rem + 2 * var(--border-width)));
+		}
+	}
+
+	@include cq-up(medium, shell) {
+		.app-main > section > .app-content-wrapper:has(> .page-header.sticky-top):has(> #{$split-layout}) {
+			flex: 1 1 0%;
+			min-height: 0;
+			--split-layout-flex: 1 1 0%;
+			--split-layout-height: auto;
+
+			> * {
+				flex-shrink: 0;
 			}
 		}
 	}
 
 	@include cq-up(medium, content) {
 		.app-content-wrapper > #{$split-layout} {
-			flex: 1;
+			flex: var(--split-layout-flex, 0 0 auto);
+			block-size: var(--split-layout-height, calc(100dvh - var(--app-header-height) - var(--app-footer-height, 2.5rem)));
+			min-block-size: 20rem;
 			min-height: 0;
-			gap: 0 !important;
-			align-items: stretch !important;
+			gap: var(--split-layout-gap, 0px);
+			align-items: stretch;
 			grid-template-rows: minmax(0, 1fr);
 
-			> * {
+			> *,
+			> .section-card {
 				min-height: 0;
-				overflow-y: auto;
+				min-inline-size: 0;
+				overflow: auto;
 				overscroll-behavior: contain;
 
 				> .section-card:only-child {
+					display: flex;
+					flex-direction: column;
 					min-height: 100%;
 					border-block-end: none;
+
+					> main {
+						flex: 1;
+					}
+				}
+			}
+
+			> .section-card:has(> header.sticky-top):has(> main > table),
+			> :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child {
+				display: flex;
+				flex-direction: column;
+				block-size: 100%;
+				overflow: hidden;
+
+				> header,
+				> footer {
+					flex-shrink: 0;
+				}
+
+				> main {
+					--_sticky-section-header-h: 0px;
+					flex: 1;
+					min-height: 0;
+					overflow: auto;
 				}
 			}
 

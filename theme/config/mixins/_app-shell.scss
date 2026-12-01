@@ -232,6 +232,7 @@
 	// flex items default to min-height: auto and refuse to shrink below
 	// intrinsic content size, defeating the bounded scroll contract.
 	> section {
+		@include container(shell);
 		@include flex-1;
 		min-height: 0;
 		// NO padding-block — sticky descendants (e.g. ln-table's <thead>
@@ -328,6 +329,7 @@
 // and `<aside> > footer` (via @mixin sidebar in _sidebar.scss).
 
 @mixin app-content-wrapper {
+	@include container(content);
 	max-width: var(--app-content-max-w, var(--max-w-container));
 	@include mx(auto);
 	@include w-full;

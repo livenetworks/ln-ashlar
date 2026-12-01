@@ -89,10 +89,12 @@ The `layout` mixin module (`theme/config/mixins/_layout.scss`) provides foundati
 | `grid-auto` | mixin | `$min: var(--grid-item-min-width)` | Auto-fit grid: columns of at least `$min`, collapsing empty tracks so sparse rows stretch (KPI/banner rows) |
 | `grid-fill` | mixin | `$min: var(--grid-item-min-width)` | Auto-fill grid: columns of at least `$min`, preserving empty slot width so sparse card collections do not stretch |
 | `flat-stack` | mixin | — | Parent-scope rebind joining card children flush with shared divider rule |
+| `split-layout` | mixin | `$columns: minmax(0, 1fr) minmax(0, 1fr), $gap: var(--size-lg)` | Two-column split at `cq-up(medium, content)` with independent pane scrolling; pins `<header class="sticky-top">` cleanly above scrolling table `<main>` |
 | `container` | mixin | `$name: null` | Declares container query context (`container-type: inline-size`) |
 | `.grid`, `.grid-2`, `.grid-4` | class | — | Prototyping classes for grid layouts |
 | `.stack`, `.row` | class | — | Prototyping classes for flex layouts |
 | `.flat-stack` | class | — | Prototyping class for joined flush list |
+| `.split-layout` | class | — | Prototyping class for two-pane independently scrollable split layout |
 
 ---
 

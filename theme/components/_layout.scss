@@ -12,3 +12,21 @@
 .grid-4     { @include grid-4; }
 .stack      { @include stack; }
 .row        { @include row; }
+.split-layout { @include split-layout; }
+
+.app-main > section > .app-content-wrapper:has(> nav.sticky-top):not(:has(> .page-header.sticky-top)):has(> .split-layout) {
+	--split-layout-height: calc(100dvh - var(--app-header-height) - var(--app-footer-height, 2.5rem) - 2 * var(--size-lg) - (2 * var(--size-sm) + 1.25rem + 2 * var(--border-width)));
+}
+
+@include cq-up(medium, shell) {
+	.app-main > section > .app-content-wrapper:has(> .page-header.sticky-top):has(> .split-layout) {
+		flex: 1 1 0%;
+		min-height: 0;
+		--split-layout-flex: 1 1 0%;
+		--split-layout-height: auto;
+
+		> * {
+			flex-shrink: 0;
+		}
+	}
+}

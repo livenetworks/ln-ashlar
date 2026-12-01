@@ -182,6 +182,7 @@ body:has(.app-wrapper) {
 	overflow-y: auto;
 	padding: 1.5rem;
 	width: 100%;
+	container: shell / inline-size;
 }
 
 .app-content-wrapper {
@@ -190,6 +191,7 @@ body:has(.app-wrapper) {
 	display: flex;
 	flex-direction: column;
 	gap: 1.5rem;
+	container: content / inline-size;
 }
 
 .app-footer {
@@ -642,7 +644,7 @@ nav.nav a.active,
 	border-radius: 0.75rem;
 	box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
 	margin-bottom: 1.5rem;
-	overflow: hidden;
+	overflow: clip;
 }
 
 [data-mode="dark"] .section-card,
@@ -658,6 +660,7 @@ nav.nav a.active,
 	align-items: center;
 	justify-content: space-between;
 	padding: 1rem 1.25rem;
+	background-color: #ffffff;
 	border-bottom: 1px solid #f1f5f9;
 	font-weight: 600;
 	font-size: 0.9375rem;
@@ -666,6 +669,7 @@ nav.nav a.active,
 
 [data-mode="dark"] .section-card > header,
 [data-mode="dark"] .card > header {
+	background-color: #0f172a;
 	border-bottom-color: #1e293b;
 	color: #f8fafc;
 }
@@ -930,6 +934,9 @@ table, [data-ln-table] {
 }
 
 table thead, [data-ln-table] thead {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 10;
 	background-color: #f8fafc;
 	border-bottom: 1px solid #e2e8f0;
 }
@@ -2195,4 +2202,114 @@ ul[data-ln-toast] li[data-ln-toast-item],
 	background: none;
 	box-shadow: none;
 	height: auto;
+}
+
+/* --------------------------------------------------------------------------
+   19. Sticky Helpers & Split Layout
+   -------------------------------------------------------------------------- */
+.sticky-top {
+	position: sticky;
+	inset-block-start: var(--sticky-top, 0);
+	z-index: var(--sticky-z, 10);
+}
+
+.page-header.sticky-top {
+	--sticky-z: 12;
+	background-color: #f8fafc;
+	padding-block-start: 0.5rem;
+}
+
+[data-mode="dark"] .page-header.sticky-top {
+	background-color: #020617;
+}
+
+nav.sticky-top {
+	--sticky-z: 12;
+	background-color: #f8fafc;
+}
+
+[data-mode="dark"] nav.sticky-top {
+	background-color: #020617;
+}
+
+.section-card > header.sticky-top {
+	--sticky-z: 11;
+}
+
+.split-layout {
+	display: grid;
+	gap: 1.5rem;
+	align-items: start;
+}
+
+.app-main > section > .app-content-wrapper:has(> nav.sticky-top):not(:has(> .page-header.sticky-top)):has(> .split-layout) {
+	--split-layout-height: calc(100dvh - 3.5rem - 2.5rem - 3rem - 2.375rem);
+}
+
+@container shell (min-width: 880px) {
+	.app-main > section > .app-content-wrapper:has(> .page-header.sticky-top):has(> .split-layout) {
+		flex: 1 1 0%;
+		min-height: 0;
+		--split-layout-flex: 1 1 0%;
+		--split-layout-height: auto;
+	}
+
+	.app-main > section > .app-content-wrapper:has(> .page-header.sticky-top):has(> .split-layout) > * {
+		flex-shrink: 0;
+	}
+}
+
+@container content (min-width: 880px) {
+	.split-layout {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		grid-template-rows: minmax(0, 1fr);
+		align-items: stretch;
+		flex: var(--split-layout-flex, 0 0 auto);
+		block-size: var(--split-layout-height, calc(100dvh - 3.5rem - 2.5rem - 3rem));
+		min-block-size: 20rem;
+		min-inline-size: 0;
+	}
+
+	.split-layout > *,
+	.split-layout > .section-card {
+		min-block-size: 0;
+		min-inline-size: 0;
+		overflow: auto;
+		overscroll-behavior: contain;
+	}
+
+	.split-layout > * > .section-card:only-child {
+		display: flex;
+		flex-direction: column;
+		min-block-size: 100%;
+	}
+
+	.split-layout > * > .section-card:only-child > main {
+		flex: 1;
+	}
+
+	.split-layout > .section-card > main:has(> table) {
+		overflow: clip;
+		max-block-size: none;
+	}
+
+	.split-layout > .section-card:has(> header.sticky-top):has(> main > table),
+	.split-layout > :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child {
+		display: flex;
+		flex-direction: column;
+		block-size: 100%;
+		overflow: hidden;
+	}
+
+	.split-layout > .section-card:has(> header.sticky-top):has(> main > table) > :is(header, footer),
+	.split-layout > :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child > :is(header, footer) {
+		flex-shrink: 0;
+	}
+
+	.split-layout > .section-card:has(> header.sticky-top):has(> main > table) > main,
+	.split-layout > :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child > main {
+		flex: 1;
+		min-block-size: 0;
+		overflow: auto;
+	}
 }
