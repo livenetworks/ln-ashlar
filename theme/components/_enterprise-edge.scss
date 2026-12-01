@@ -15,6 +15,7 @@
 
 	.app-main > section {
 		padding-inline: 0;
+		overflow-x: hidden;
 		--gap: 0;
 		gap: 0;
 
@@ -41,13 +42,17 @@
 		// Title / header blocks — edge-to-edge sunken bands
 		> .page-header {
 			background: var(--bg-sunken);
-			padding: var(--size-md) var(--card-padding-x, var(--size-lg));
+			padding: var(--size-xs-up) var(--card-padding-x, var(--size-lg));
+			--gap: var(--size-2xs);
 			margin-block: 0;
 			border-block-end: var(--border-width) solid var(--border-subtle);
 
 			> div:has(> h1) {
 				h1 { @include typography(heading-sm); }
-				p { @include typography(body-sm); }
+				p {
+					@include typography(body-sm);
+					margin-block-start: var(--size-2xs);
+				}
 			}
 		}
 
@@ -66,6 +71,8 @@
 			> header {
 				background: var(--bg-sunken);
 				border-block-end: var(--border-width) solid var(--border-subtle);
+				padding-block: var(--size-xs);
+				min-height: 0;
 			}
 
 			// Track body padding so nested tables can bleed flush when mixed with prose
@@ -208,44 +215,92 @@
 		}
 	}
 
+	// Full-page data table views ([data-ln-table] or [data-ln-table-coordinator] as the
+	// trailing workspace block): fill remaining viewport height so the table footer
+	// sits flush at the bottom of the page with no empty gap underneath.
+	.app-main > section:has(> .app-content-wrapper > :is([data-ln-table], [data-ln-table-coordinator]):last-child) {
+		overflow: hidden;
+
+		> .app-content-wrapper {
+			flex: 1;
+			min-height: 0;
+
+			> [data-ln-table-coordinator]:last-child {
+				display: flex;
+				flex-direction: column;
+				flex: 1;
+				min-height: 0;
+
+				> [data-ln-table] {
+					flex: 1;
+					min-height: 0;
+					max-block-size: none;
+					grid-template-rows: 1fr auto;
+
+					> :is(footer, .ln-table__footer) {
+						align-self: end;
+						margin-block-start: auto;
+					}
+				}
+			}
+
+			> [data-ln-table]:last-child {
+				flex: 1;
+				min-height: 0;
+				max-block-size: none;
+				grid-template-rows: 1fr auto;
+
+				> :is(footer, .ln-table__footer) {
+					align-self: end;
+					margin-block-start: auto;
+				}
+			}
+		}
+	}
+
 	// Two-panel split layouts (e.g., editor + list/table) at desktop split width:
 	// Flush columns joined by a 1px vertical divider, each independently scrollable.
+	// Note: .app-main > section and .app-content-wrapper are outside/at the `content`
+	// container boundary, so they use @include mq-up(lg) while the child split
+	// container uses @include cq-up(medium, content).
 	$split-layout: ':is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card)';
 
-	@include cq-up(medium, content) {
+	@include mq-up(lg) {
 		.app-main > section:has(> .app-content-wrapper > #{$split-layout}) {
 			overflow: hidden;
 
 			> .app-content-wrapper {
 				flex: 1;
 				min-height: 0;
+			}
+		}
+	}
 
-				> #{$split-layout} {
-					flex: 1;
-					min-height: 0;
-					gap: 0 !important;
-					align-items: stretch !important;
-					grid-template-rows: minmax(0, 1fr);
+	@include cq-up(medium, content) {
+		.app-content-wrapper > #{$split-layout} {
+			flex: 1;
+			min-height: 0;
+			gap: 0 !important;
+			align-items: stretch !important;
+			grid-template-rows: minmax(0, 1fr);
 
-					> * {
-						min-height: 0;
-						overflow-y: auto;
-						overscroll-behavior: contain;
+			> * {
+				min-height: 0;
+				overflow-y: auto;
+				overscroll-behavior: contain;
 
-						> .section-card:only-child {
-							min-height: 100%;
-							border-block-end: none;
-						}
-					}
-
-					> :first-child {
-						border-inline-end: var(--border-width) solid var(--border-subtle);
-					}
-
-					> .section-card {
-						border-block-end: none;
-					}
+				> .section-card:only-child {
+					min-height: 100%;
+					border-block-end: none;
 				}
+			}
+
+			> :first-child {
+				border-inline-end: var(--border-width) solid var(--border-subtle);
+			}
+
+			> .section-card {
+				border-block-end: none;
 			}
 		}
 	}
