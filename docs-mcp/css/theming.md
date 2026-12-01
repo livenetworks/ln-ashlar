@@ -100,6 +100,34 @@ Pairs flat resting surfaces and crisp radii with preserved floating shadows (`po
 </html>
 ```
 
+### Two-Panel Split Layout (`theme/components/_enterprise-edge.scss`)
+
+Inside a standard `app-shell`, `enterprise-edge` automatically upgrades any two-panel split container inside `.app-content-wrapper` into flush, independently scrollable panes separated by a `1px` vertical divider (`var(--border-subtle)`) at `@container content (min-width: 880px)` (`@include cq-up(medium, content)`), with zero markup changes and without affecting other skins.
+
+**Selector contract (matched automatically in `_enterprise-edge.scss`):**
+- **Shell path:** `.app-main > section > .app-content-wrapper`
+- **Split container:** `> :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card)`
+  - Must be a direct `section` or `div` child of `.app-content-wrapper` (not a `.section-card` itself).
+  - Must have **exact 2 direct children** (e.g., left editor/form panel + right list/table panel).
+  - Must contain `.section-card` (either directly on the child or wrapped inside a `div`, e.g., `<div id="editor"><form class="section-card">...</form></div>` + `<section class="section-card">...</section>`).
+
+**Consumer layout CSS:**
+Define the responsive two-column grid on your split container; `enterprise-edge` overrides `gap` (`0`), `align-items` (`stretch`), `grid-template-rows` (`minmax(0, 1fr)`), adds `border-inline-end` on `:first-child`, and sets `min-height: 0; overflow-y: auto; overscroll-behavior: contain` on each pane:
+
+```scss
+#my-split-layout {
+	display: grid;
+	gap: var(--size-lg);
+	align-items: start;
+
+	@include cq-up(medium, content) {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+	}
+}
+```
+
+See `demo/admin/src/pages/split-layout.html` for a live example.
+
 ---
 
 ## 3. SCSS API (Mixins, Classes & Tokens)

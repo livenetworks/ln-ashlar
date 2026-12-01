@@ -20,3 +20,14 @@
 #demo-stack-row .demo-stack       { @include stack; }
 #demo-stack-row .demo-row         { @include row; }
 #demo-stack-row .demo-row-between { @include row-between; }
+
+// ─── Two-panel split layout demo (matches consumer editor + list pattern) ────
+#demo-split-layout {
+	display: grid;
+	gap: var(--size-lg);
+	align-items: start;
+
+	@include cq-up(medium, content) {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+	}
+}

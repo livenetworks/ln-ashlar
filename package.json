@@ -1,6 +1,6 @@
 {
   "name": "@livenetworks/ashlar",
-  "version": "2.5.2",
+  "version": "2.5.3",
   "description": "AI-native, DOM-first frontend framework built with Vanilla JavaScript and SCSS",
   "license": "GPL-3.0-or-later",
   "author": "Live Networks",

@@ -4,6 +4,10 @@
 	"description": "Machine-readable catalog of events emitted and listened to per component. Generated from source by scripts/sync-ln-events.mjs — do not hand-edit. The detail field is a human-readable signature, not a machine-checkable type. The source field indicates per-entry provenance ('static' or 'dynamic-allowlist').",
 	"generator": "scripts/sync-ln-events.mjs",
 	"components": {
+		"assets": {
+			"emits": [],
+			"listens": []
+		},
 		"ln-accordion": {
 			"emits": [
 				{

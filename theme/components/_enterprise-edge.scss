@@ -1,3 +1,5 @@
+@use '../config/mixins' as *;
+
 // ==========================================================================
 // Skin: Enterprise Edge — Edge-to-Edge App Shell & Flush Sticky-Header Tables
 // ==========================================================================
@@ -31,12 +33,22 @@
 		gap: 0;
 		--panel-margin-block: 0;
 
+		// Compact enterprise heading scale inside content workspace
+		h1 { @include typography(heading-md); }
+		h2 { @include typography(heading-sm); }
+		h3 { @include typography(title-md); }
+
 		// Title / header blocks — edge-to-edge sunken bands
 		> .page-header {
 			background: var(--bg-sunken);
 			padding: var(--size-md) var(--card-padding-x, var(--size-lg));
 			margin-block: 0;
 			border-block-end: var(--border-width) solid var(--border-subtle);
+
+			> div:has(> h1) {
+				h1 { @include typography(heading-sm); }
+				p { @include typography(body-sm); }
+			}
 		}
 
 		// Joined edge-to-edge section cards
@@ -193,6 +205,48 @@
 			border-inline: none;
 			border-block-end: none;
 			border-radius: 0;
+		}
+	}
+
+	// Two-panel split layouts (e.g., editor + list/table) at desktop split width:
+	// Flush columns joined by a 1px vertical divider, each independently scrollable.
+	$split-layout: ':is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card)';
+
+	@include cq-up(medium, content) {
+		.app-main > section:has(> .app-content-wrapper > #{$split-layout}) {
+			overflow: hidden;
+
+			> .app-content-wrapper {
+				flex: 1;
+				min-height: 0;
+
+				> #{$split-layout} {
+					flex: 1;
+					min-height: 0;
+					gap: 0 !important;
+					align-items: stretch !important;
+					grid-template-rows: minmax(0, 1fr);
+
+					> * {
+						min-height: 0;
+						overflow-y: auto;
+						overscroll-behavior: contain;
+
+						> .section-card:only-child {
+							min-height: 100%;
+							border-block-end: none;
+						}
+					}
+
+					> :first-child {
+						border-inline-end: var(--border-width) solid var(--border-subtle);
+					}
+
+					> .section-card {
+						border-block-end: none;
+					}
+				}
+			}
 		}
 	}
 }

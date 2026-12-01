@@ -1,0 +1,107 @@
+<!-- ln-page: title="Split Layout — ln-ashlar" h1="Split Layout" -->
+
+<header class="page-header">
+	<div>
+		<h1>Metadata Fields</h1>
+		<p>Two-panel editor &amp; register layout. Switch to <strong>Enterprise Edge</strong> skin to see flush split panes with a 1px divider and independent scrolling.</p>
+	</div>
+</header>
+
+<section id="demo-split-layout">
+	<div id="demo-split-editor">
+		<form class="section-card">
+			<header>
+				<h2>New Field</h2>
+			</header>
+			<main>
+				<div class="form-group">
+					<label for="split-name">Name <abbr title="Required">*</abbr></label>
+					<input id="split-name" type="text" required placeholder="e.g. Department">
+				</div>
+				<div class="form-group">
+					<label for="split-code">Code</label>
+					<input id="split-code" type="text" placeholder="e.g. department">
+				</div>
+				<fieldset>
+					<legend>Field Type</legend>
+					<label><input type="radio" name="split-type" value="text" checked> Text</label>
+					<label><input type="radio" name="split-type" value="number"> Number</label>
+					<label><input type="radio" name="split-type" value="date"> Date</label>
+					<label><input type="radio" name="split-type" value="select"> Single Select</label>
+					<label><input type="radio" name="split-type" value="multiselect"> Multi Select</label>
+				</fieldset>
+				<div class="form-group">
+					<label for="split-order">Display Order</label>
+					<input id="split-order" type="number" value="10" min="0">
+				</div>
+				<div class="form-group">
+					<label for="split-hint">Helper Text</label>
+					<textarea id="split-hint" rows="3" placeholder="Optional guidance shown below the field"></textarea>
+				</div>
+				<fieldset>
+					<legend>Options</legend>
+					<label><input type="checkbox"> Required on upload</label>
+					<label><input type="checkbox" checked> Translatable (text fields only)</label>
+					<label><input type="checkbox"> Show as table column</label>
+					<label><input type="checkbox" checked> Active in forms &amp; filters</label>
+					<label><input type="checkbox"> Index for full-text search</label>
+					<label><input type="checkbox"> Include in CSV export</label>
+				</fieldset>
+				<div class="form-group">
+					<label for="split-default">Default Value</label>
+					<input id="split-default" type="text" placeholder="Optional default">
+				</div>
+				<div class="form-group">
+					<label for="split-pattern">Validation Pattern</label>
+					<input id="split-pattern" type="text" placeholder="^[A-Z0-9-]+$">
+				</div>
+				<div class="form-group">
+					<label for="split-notes">Internal Notes</label>
+					<textarea id="split-notes" rows="4" placeholder="Administrative notes for reviewers"></textarea>
+				</div>
+			</main>
+			<footer>
+				<button type="submit" class="btn btn-primary">Add Field</button>
+			</footer>
+		</form>
+	</div>
+
+	<section id="demo-split-list" class="section-card">
+		<header>
+			<h2>Defined Fields (18)</h2>
+		</header>
+		<main>
+			<table>
+				<thead>
+					<tr>
+						<th>Name</th>
+						<th>Type</th>
+						<th>Flags</th>
+						<th>Documents</th>
+						<th>Actions</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr><td>Department</td><td>Multi Select</td><td>required, in list</td><td>5</td><td><a href="#demo-split-editor">Edit</a></td></tr>
+					<tr><td>Document Type</td><td>Single Select</td><td>required, in list</td><td>142</td><td><a href="#demo-split-editor">Edit</a></td></tr>
+					<tr><td>Effective Date</td><td>Date</td><td>required, in list</td><td>138</td><td><a href="#demo-split-editor">Edit</a></td></tr>
+					<tr><td>Reference Number</td><td>Text</td><td>required, in list</td><td>142</td><td><a href="#demo-split-editor">Edit</a></td></tr>
+					<tr><td>Retention Years</td><td>Number</td><td>in list</td><td>96</td><td><a href="#demo-split-editor">Edit</a></td></tr>
+					<tr><td>Classification</td><td>Single Select</td><td>required</td><td>142</td><td><a href="#demo-split-editor">Edit</a></td></tr>
+					<tr><td>Author Unit</td><td>Single Select</td><td>in list</td><td>118</td><td><a href="#demo-split-editor">Edit</a></td></tr>
+					<tr><td>Approval Status</td><td>Single Select</td><td>in list</td><td>142</td><td><a href="#demo-split-editor">Edit</a></td></tr>
+					<tr><td>Review Cycle</td><td>Number</td><td>active</td><td>64</td><td><a href="#demo-split-editor">Edit</a></td></tr>
+					<tr><td>Keywords</td><td>Multi Select</td><td>active</td><td>87</td><td><a href="#demo-split-editor">Edit</a></td></tr>
+					<tr><td>External Link</td><td>Text</td><td>active</td><td>23</td><td><a href="#demo-split-editor">Edit</a></td></tr>
+					<tr><td>Supersedes</td><td>Text</td><td>active</td><td>19</td><td><a href="#demo-split-editor">Edit</a></td></tr>
+					<tr><td>Jurisdiction</td><td>Single Select</td><td>active</td><td>74</td><td><a href="#demo-split-editor">Edit</a></td></tr>
+					<tr><td>Archive Box</td><td>Text</td><td>active</td><td>31</td><td><a href="#demo-split-editor">Edit</a></td></tr>
+					<tr><td>Signatory</td><td>Text</td><td>in list</td><td>109</td><td><a href="#demo-split-editor">Edit</a></td></tr>
+					<tr><td>Language</td><td>Single Select</td><td>required</td><td>142</td><td><a href="#demo-split-editor">Edit</a></td></tr>
+					<tr><td>Contract Value</td><td>Number</td><td>active</td><td>41</td><td><a href="#demo-split-editor">Edit</a></td></tr>
+					<tr><td>Expiration Date</td><td>Date</td><td>in list</td><td>58</td><td><a href="#demo-split-editor">Edit</a></td></tr>
+				</tbody>
+			</table>
+		</main>
+	</section>
+</section>

@@ -7,6 +7,24 @@ For GitHub releases and individual release pages, see [GitHub Releases](https://
 
 ---
 
+## [v2.5.3](https://github.com/livenetworks/ln-ashlar/blob/main/releases/v2.5.3.md) — December 1, 2026
+
+> **Summary:** Add flush two-panel split-layout panes and a compact enterprise heading scale to `[data-skin="enterprise-edge"]`, plus a new `split-layout.html` admin demo and selector documentation.
+
+### Overview
+
+**1. Two-Panel Split Layout in `theme/components/_enterprise-edge.scss`.**
+- At `@include cq-up(medium, content)` (`>= 880px`), any two-panel container inside `.app-content-wrapper` matched by `:is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card)` automatically renders as flush, independently scrollable panes (`min-height: 0; overflow-y: auto; overscroll-behavior: contain`) separated by a `1px` `var(--border-subtle)` vertical divider (`border-inline-end` on `:first-child`), with zero markup changes and without affecting other skins.
+
+**2. Compact Heading Scale in `theme/components/_enterprise-edge.scss`.**
+- Tightened heading roles inside `.app-content-wrapper` (`h1` -> `heading-md`, `h2` -> `heading-sm`, `h3` -> `title-md`) and `.page-header` (`h1` -> `heading-sm`, `p` -> `body-sm`) via `@include typography(...)` so `data-density` remains an independent axis.
+
+**3. Demo & Documentation.**
+- Added `demo/admin/src/pages/split-layout.html` (and built `demo/admin/split-layout.html`) replicating the two-panel editor + register pattern.
+- Documented the `enterprise-edge` two-panel split-layout selector contract and consumer grid CSS in `docs-mcp/css/theming.md`.
+
+---
+
 ## [v2.5.2](https://github.com/livenetworks/ln-ashlar/blob/main/releases/v2.5.2.md) — December 1, 2026
 
 > **Summary:** Promote `[data-skin="enterprise-edge"]` from demo-only CSS into the published `theme/` SCSS system and `dist/` bundles so consumers can activate `data-skin="enterprise-edge"` directly from `@livenetworks/ashlar`.

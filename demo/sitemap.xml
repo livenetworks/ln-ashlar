@@ -269,6 +269,11 @@
 		<priority>0.6</priority>
 	</url>
 	<url>
+		<loc>https://demo.ashlar.software/admin/split-layout.html</loc>
+		<changefreq>monthly</changefreq>
+		<priority>0.6</priority>
+	</url>
+	<url>
 		<loc>https://demo.ashlar.software/admin/stat-card.html</loc>
 		<changefreq>monthly</changefreq>
 		<priority>0.6</priority>
