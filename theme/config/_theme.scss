@@ -16,6 +16,7 @@
 //   :root:not([data-mode="light"])          ← opt-out of auto
 //   <html data-skin="glass">                ← structural preset (flat, borderless)
 //   <html data-skin="hairline">             ← structural preset (flat, quiet borders, fast motion)
+//   <html data-skin="enterprise-edge">      ← structural preset (full-bleed, flat resting, crisp radii)
 //   <html data-theme="ocean">               ← brand palette preset
 //   <aside data-mode="dark" data-theme="navy"> ← dark navy brand region
 //
@@ -309,4 +310,52 @@
 	// Re-declared: var() resolves where declared, so :root's copy would keep 0.25s.
 	--transition: var(--transition-base);
 	--easing-spring: var(--easing-standard);
+}
+
+[data-skin="enterprise-edge"] {
+	// Enterprise Edge — full-bleed geometry, crisp radii, flat resting
+	// surfaces & inputs, preserved floating/overlay shadows, subtle buttons,
+	// and fast motion. Polarity- and palette-agnostic.
+
+	// Content geometry
+	--max-w-container: 100%;
+	--max-w-container-expanded: 100%;
+
+	// Shape
+	--radius-xs: 0.1875rem;   // 3px
+	--radius-sm: 0.3125rem;   // 5px
+	--radius-md: 0.4375rem;   // 7px
+	--radius-lg: 0.625rem;    // 10px
+	--radius-xl: 0.875rem;    // 14px
+	--radius-2xl: 1rem;       // 16px
+	--radius-full: 9999px;
+	--radius: var(--radius-md);
+	--panel-radius: var(--radius-lg);
+
+	// Elevation — flat resting & inputs; popovers/modals keep shadow-md/xl
+	--shadow-xs: none;
+	--shadow-sm: none;
+	--shadow-resting: none;
+	--shadow-floating: var(--shadow-md);
+	--shadow-overlay: var(--shadow-xl);
+	--shadow: var(--shadow-resting);
+	--surface-highlight: inset 0 0 0 0 transparent;
+
+	// Subtle neutral secondary button chrome & sunken panel headers
+	--btn-bg: var(--bg-base);
+	--btn-border: var(--border-subtle);
+	--btn-border-hover: var(--border-strong);
+	--panel-header-bg: var(--bg-sunken);
+
+	// Motion (rebind --transition so :root consumers unfreeze)
+	--transition-fast: 0.1s cubic-bezier(0.2, 0, 0, 1);
+	--transition-base: 0.16s cubic-bezier(0.2, 0, 0, 1);
+	--transition-slow: 0.22s cubic-bezier(0.2, 0, 0, 1);
+	--transition: var(--transition-base);
+	--easing-spring: var(--easing-standard);
+
+	// Interaction tint strengths
+	--tint-hover: 5%;
+	--tint-selected: 9%;
+	--tint-active: 12%;
 }

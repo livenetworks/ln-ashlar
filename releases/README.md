@@ -4,6 +4,10 @@ A chronological index of releases for the Ashlar UI framework. Each release incl
 
 ---
 
+### [v2.5.2](./v2.5.2.md) — December 1, 2026
+Promoted `[data-skin="enterprise-edge"]` from demo-only CSS into `theme/config/_theme.scss`, `theme/components/_enterprise-edge.scss`, and the compiled `dist/` CSS bundles.  
+👉 [Read full v2.5.2 release notes](./v2.5.2.md)
+
 ### [v2.5.1](./v2.5.1.md) — December 1, 2026
 Restored `@livenetworks/ashlar` npm package manifest (`publishConfig`, `exports`, `files`, framework scripts, zero runtime dependencies) and aligned `scripts/sync-css-tokens.mjs` with `enterprise-edge` documentation.  
 👉 [Read full v2.5.1 release notes](./v2.5.1.md)

@@ -7,6 +7,21 @@ For GitHub releases and individual release pages, see [GitHub Releases](https://
 
 ---
 
+## [v2.5.2](https://github.com/livenetworks/ln-ashlar/blob/main/releases/v2.5.2.md) — December 1, 2026
+
+> **Summary:** Promote `[data-skin="enterprise-edge"]` from demo-only CSS into the published `theme/` SCSS system and `dist/` bundles so consumers can activate `data-skin="enterprise-edge"` directly from `@livenetworks/ashlar`.
+
+### Overview
+
+**1. `enterprise-edge` Skin Tokens in `theme/config/_theme.scss`.**
+- Added `[data-skin="enterprise-edge"]` token overrides (`--max-w-container: 100%`, `--radius-*`, `--shadow-*`, `--btn-*`, `--panel-header-bg: var(--bg-sunken)`, `--transition-*`, `--tint-*`) alongside `glass`, `outline`, and `hairline`.
+
+**2. Edge-to-Edge App Shell & Flush Tables in `theme/components/_enterprise-edge.scss`.**
+- Extracted the generic `[data-skin="enterprise-edge"]` structural rules for `.app-wrapper`, `.app-main > section`, `.app-content-wrapper`, `.page-header`, `.section-card`, and flush sticky-header tables (`table`, `.table-container`, `[data-ln-table]`, `.ln-table__toolbar`, `.ln-table__footer`).
+- Imported `components/enterprise-edge` in `theme/ln-ashlar-theme.scss` and `theme/ln-ashlar-relaxed.scss` so it is included in both direct SCSS imports (`@livenetworks/ashlar/theme/ln-ashlar`) and prebuilt `dist/` CSS bundles.
+
+---
+
 ## [v2.5.1](https://github.com/livenetworks/ln-ashlar/blob/main/releases/v2.5.1.md) — December 1, 2026
 
 > **Summary:** Restore `@livenetworks/ashlar` npm package manifest (`package.json`) for public registry publishing, add `enterprise-edge` skin rows to `scripts/sync-css-tokens.mjs`, and preserve zero runtime dependencies.
