@@ -15,7 +15,7 @@
 		background: var(--tabs-nav-bg, var(--bg-recessed));
 	}
 
-	[data-ln-tab][data-active] {
+	:is([data-ln-tab][data-active], a[aria-current="page"]) {
 		color: var(--color-accent);
 		border-bottom-color: var(--color-accent);
 		background: none;

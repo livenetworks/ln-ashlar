@@ -290,89 +290,105 @@
 	border-block-end: none;
 }
 
-/* Two-panel split layouts (e.g., editor + list/table) at desktop split width */
-[data-skin="enterprise-edge"] .app-content-wrapper:has(> :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card)) {
+/* Two-panel split layout (.split-layout): only this skin upgrades it to
+   viewport-bound, independently scrollable panes; flush geometry via tokens. */
+[data-skin="enterprise-edge"] {
 	--split-layout-gap: 0px;
-	--split-layout-height: calc(100dvh - var(--app-header-height) - var(--app-footer-height, 2.5rem));
+	--split-layout-inset: 0px;
 }
 
-[data-skin="enterprise-edge"] .app-content-wrapper:has(> nav.sticky-top):not(:has(> .page-header.sticky-top)):has(> :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card)) {
-	--split-layout-height: calc(100dvh - var(--app-header-height) - var(--app-footer-height, 2.5rem) - (2 * var(--size-sm) + 1.25rem + 2 * var(--border-width)));
+[data-skin="enterprise-edge"] .app-main > section > .app-content-wrapper:has(> nav.sticky-top):not(:has(> .page-header.sticky-top)):has(> .split-layout) {
+	--split-layout-height: calc(100dvh - var(--app-header-height, 3.5rem) - var(--app-footer-height, 2.5rem) - var(--split-layout-inset, 0px) - (2 * var(--size-sm) + 1.25rem + 2 * var(--border-width)));
 }
 
 @container shell (min-width: 880px) {
-	[data-skin="enterprise-edge"] .app-main > section > .app-content-wrapper:has(> .page-header.sticky-top):has(> :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card)) {
+	[data-skin="enterprise-edge"] .app-main > section > .app-content-wrapper:has(> .page-header.sticky-top):has(> .split-layout) {
 		flex: 1 1 0%;
 		min-height: 0;
 		--split-layout-flex: 1 1 0%;
 		--split-layout-height: auto;
 	}
 
-	[data-skin="enterprise-edge"] .app-main > section > .app-content-wrapper:has(> .page-header.sticky-top):has(> :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card)) > * {
+	[data-skin="enterprise-edge"] .app-main > section > .app-content-wrapper:has(> .page-header.sticky-top):has(> .split-layout) > * {
 		flex-shrink: 0;
 	}
 }
 
 @container content (min-width: 880px) {
-	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) {
-		flex: var(--split-layout-flex, 0 0 auto);
-		block-size: var(--split-layout-height, calc(100dvh - var(--app-header-height) - var(--app-footer-height, 2.5rem)));
-		min-block-size: 20rem;
-		min-height: 0;
-		gap: var(--split-layout-gap, 0px);
-		align-items: stretch;
+	[data-skin="enterprise-edge"] .split-layout {
 		grid-template-rows: minmax(0, 1fr);
+		align-items: stretch;
+		flex: var(--split-layout-flex, 0 0 auto);
+		block-size: var(--split-layout-height, calc(100dvh - var(--app-header-height, 3.5rem) - var(--app-footer-height, 2.5rem) - var(--split-layout-inset, 0px)));
+		min-block-size: 20rem;
+		min-inline-size: 0;
 	}
 
-	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > *,
-	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > .section-card {
-		min-height: 0;
+	[data-skin="enterprise-edge"] .split-layout > *,
+	[data-skin="enterprise-edge"] .split-layout > .section-card {
+		min-block-size: 0;
 		min-inline-size: 0;
 		overflow: auto;
 		overscroll-behavior: contain;
+		--sticky-offset: 0px;
 	}
 
-	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > * > .section-card:only-child {
+	[data-skin="enterprise-edge"] .split-layout > * > .section-card:only-child {
 		display: flex;
 		flex-direction: column;
-		min-height: 100%;
-		border-block-end: none;
+		min-block-size: 100%;
 	}
 
-	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > * > .section-card:only-child > main {
+	[data-skin="enterprise-edge"] .split-layout > * > .section-card:only-child > main {
 		flex: 1;
 	}
 
-	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > .section-card:has(> header.sticky-top):has(> main > table),
-	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child {
+	[data-skin="enterprise-edge"] .split-layout > .section-card > main:has(> table) {
+		overflow: clip;
+		max-block-size: none;
+	}
+
+	[data-skin="enterprise-edge"] .split-layout > .section-card:has(> header.sticky-top),
+	[data-skin="enterprise-edge"] .split-layout > :has(> .section-card:only-child > header.sticky-top) > .section-card:only-child {
 		display: flex;
 		flex-direction: column;
 		block-size: 100%;
 		overflow: hidden;
 	}
 
-	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > .section-card:has(> header.sticky-top):has(> main > table) > header,
-	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > .section-card:has(> header.sticky-top):has(> main > table) > footer,
-	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child > header,
-	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child > footer {
+	[data-skin="enterprise-edge"] .split-layout > .section-card:has(> header.sticky-top) > header,
+	[data-skin="enterprise-edge"] .split-layout > .section-card:has(> header.sticky-top) > footer,
+	[data-skin="enterprise-edge"] .split-layout > :has(> .section-card:only-child > header.sticky-top) > .section-card:only-child > header,
+	[data-skin="enterprise-edge"] .split-layout > :has(> .section-card:only-child > header.sticky-top) > .section-card:only-child > footer {
 		flex-shrink: 0;
 	}
 
-	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > .section-card:has(> header.sticky-top):has(> main > table) > main,
-	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child > main {
-		--_sticky-section-header-h: 0px;
+	[data-skin="enterprise-edge"] .split-layout > .section-card:has(> header.sticky-top) > main,
+	[data-skin="enterprise-edge"] .split-layout > :has(> .section-card:only-child > header.sticky-top) > .section-card:only-child > main {
 		flex: 1;
-		min-height: 0;
+		min-block-size: 0;
 		overflow: auto;
+		max-block-size: none;
 	}
 
-	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > :first-child {
+	[data-skin="enterprise-edge"] .split-layout > :first-child {
 		border-inline-end: var(--border-width) solid var(--border-subtle);
 	}
 
-	[data-skin="enterprise-edge"] .app-content-wrapper > :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card) > .section-card {
+	[data-skin="enterprise-edge"] .split-layout > .section-card,
+	[data-skin="enterprise-edge"] .split-layout > * > .section-card:only-child {
 		border-block-end: none;
 	}
+
+	[data-skin="enterprise-edge"] .split-layout > .section-card:has(> header.sticky-top):has(> main > table) > main,
+	[data-skin="enterprise-edge"] .split-layout > :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child > main {
+		--_sticky-section-header-h: 0px;
+	}
+}
+
+/* Dashboard: flush register + side column joined by a hairline */
+[data-skin="enterprise-edge"] #dashboard-main {
+	gap: 0;
 }
 
 /* Demo Appearance Picker swatch & active checkmark (engine-agnostic) */

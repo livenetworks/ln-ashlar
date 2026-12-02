@@ -2,19 +2,17 @@
 <template data-ln-route="/packages" data-ln-route-title="Packages — DocuFlow">
 	<section id="packages-view" data-packages-coordinator>
 		<header class="page-header">
-			<div class="page-title">
+			<hgroup>
 				<h1>Packages</h1>
 				<p><span data-ln-stat="packages">—</span> packages defined</p>
-			</div>
-			<div class="page-actions">
-				<a href="#package-modal" id="new-package" class="btn"
-					data-ln-modal-for="package-modal"
-					data-ln-modal-mode="new"
-					data-ln-fill-form="package-form">
-					<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-plus"></use></svg>
-					New package
-				</a>
-			</div>
+			</hgroup>
+			<a href="#package-modal" id="new-package" class="btn"
+				data-ln-modal-for="package-modal"
+				data-ln-modal-mode="new"
+				data-ln-fill-form="package-form">
+				<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-plus"></use></svg>
+				New package
+			</a>
 		</header>
 
 		<section data-ln-table-coordinator>

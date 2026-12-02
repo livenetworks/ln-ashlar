@@ -315,24 +315,20 @@
 		}
 	}
 
-	// Two-panel split layouts (e.g., editor + list/table) at desktop split width:
-	// Flush columns joined by a 1px vertical divider, each independently scrollable.
-	// When .page-header has .sticky-top, lock the wrapper so header/subnav stay
-	// pinned and the split fills the remaining height; otherwise .page-header scrolls
-	// naturally with .app-main > section while the split panes retain independent scroll.
-	$split-layout: ':is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card)';
+	// Two-panel split layout: only this skin upgrades .split-layout to
+	// viewport-bound, independently scrollable panes (@mixin split-layout-panes).
+	// Other skins keep the auto-height grid. Flush geometry comes from
+	// --split-layout-gap / --split-layout-inset in config/_theme.scss.
+	.split-layout {
+		@include split-layout-panes;
+	}
 
-	.app-main > section > .app-content-wrapper:has(> #{$split-layout}) {
-		--split-layout-gap: 0px;
-		--split-layout-height: calc(100dvh - var(--app-header-height) - var(--app-footer-height, 2.5rem));
-
-		&:has(> nav.sticky-top):not(:has(> .page-header.sticky-top)) {
-			--split-layout-height: calc(100dvh - var(--app-header-height) - var(--app-footer-height, 2.5rem) - (2 * var(--size-sm) + 1.25rem + 2 * var(--border-width)));
-		}
+	.app-main > section > .app-content-wrapper:has(> nav.sticky-top):not(:has(> .page-header.sticky-top)):has(> .split-layout) {
+		--split-layout-height: calc(100dvh - var(--app-header-height) - var(--app-footer-height, 2.5rem) - var(--split-layout-inset, calc(2 * var(--size-lg))) - (2 * var(--size-sm) + 1.25rem + 2 * var(--border-width)));
 	}
 
 	@include cq-up(medium, shell) {
-		.app-main > section > .app-content-wrapper:has(> .page-header.sticky-top):has(> #{$split-layout}) {
+		.app-main > section > .app-content-wrapper:has(> .page-header.sticky-top):has(> .split-layout) {
 			flex: 1 1 0%;
 			min-height: 0;
 			--split-layout-flex: 1 1 0%;
@@ -345,60 +341,21 @@
 	}
 
 	@include cq-up(medium, content) {
-		.app-content-wrapper > #{$split-layout} {
-			flex: var(--split-layout-flex, 0 0 auto);
-			block-size: var(--split-layout-height, calc(100dvh - var(--app-header-height) - var(--app-footer-height, 2.5rem)));
-			min-block-size: 20rem;
-			min-height: 0;
-			gap: var(--split-layout-gap, 0px);
-			align-items: stretch;
-			grid-template-rows: minmax(0, 1fr);
-
-			> *,
-			> .section-card {
-				min-height: 0;
-				min-inline-size: 0;
-				overflow: auto;
-				overscroll-behavior: contain;
-
-				> .section-card:only-child {
-					display: flex;
-					flex-direction: column;
-					min-height: 100%;
-					border-block-end: none;
-
-					> main {
-						flex: 1;
-					}
-				}
-			}
-
-			> .section-card:has(> header.sticky-top):has(> main > table),
-			> :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child {
-				display: flex;
-				flex-direction: column;
-				block-size: 100%;
-				overflow: hidden;
-
-				> header,
-				> footer {
-					flex-shrink: 0;
-				}
-
-				> main {
-					--_sticky-section-header-h: 0px;
-					flex: 1;
-					min-height: 0;
-					overflow: auto;
-				}
-			}
-
+		.split-layout {
 			> :first-child {
 				border-inline-end: var(--border-width) solid var(--border-subtle);
 			}
 
-			> .section-card {
+			> .section-card,
+			> * > .section-card:only-child {
 				border-block-end: none;
+			}
+
+			// Pane-owned scrollport: <thead> pins to the top of <main>, so drop
+			// the page-scroll section-header offset declared above.
+			> .section-card:has(> header.sticky-top):has(> main > table) > main,
+			> :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child > main {
+				--_sticky-section-header-h: 0px;
 			}
 		}
 	}

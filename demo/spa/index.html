@@ -353,10 +353,10 @@
 		<template data-ln-route="/" data-ln-route-title="Dashboard — DocuFlow">
 	<section id="dashboard" class="is-loading" data-docuflow-dashboard>
 		<header class="page-header">
-			<div class="page-title">
+			<hgroup>
 				<h1>Dashboard</h1>
 				<p>Packages and tenants at a glance</p>
-			</div>
+			</hgroup>
 		</header>
 		<ul class="stat-grid">
 			<li>
@@ -424,19 +424,17 @@
 		<template data-ln-route="/packages" data-ln-route-title="Packages — DocuFlow">
 	<section id="packages-view" data-packages-coordinator>
 		<header class="page-header">
-			<div class="page-title">
+			<hgroup>
 				<h1>Packages</h1>
 				<p><span data-ln-stat="packages">—</span> packages defined</p>
-			</div>
-			<div class="page-actions">
-				<a href="#package-modal" id="new-package" class="btn"
-					data-ln-modal-for="package-modal"
-					data-ln-modal-mode="new"
-					data-ln-fill-form="package-form">
-					<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-plus"></use></svg>
-					New package
-				</a>
-			</div>
+			</hgroup>
+			<a href="#package-modal" id="new-package" class="btn"
+				data-ln-modal-for="package-modal"
+				data-ln-modal-mode="new"
+				data-ln-fill-form="package-form">
+				<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-plus"></use></svg>
+				New package
+			</a>
 		</header>
 
 		<section data-ln-table-coordinator>
@@ -587,9 +585,7 @@
 					<li aria-current="page" data-ln-field="name">Tenant</li>
 				</ol>
 			</nav>
-			<div class="page-title">
-				<h1>Edit tenant — <span data-ln-field="name"></span></h1>
-			</div>
+			<h1>Edit tenant — <span data-ln-field="name"></span></h1>
 		</header>
 		<section class="section-card">
 			<main>
@@ -702,16 +698,14 @@
 		<template data-ln-route="/tenants" data-ln-route-title="Tenants — DocuFlow">
 	<section id="tenants-view">
 		<header class="page-header">
-			<div class="page-title">
+			<hgroup>
 				<h1>Tenants</h1>
 				<p><span data-ln-stat="tenants">—</span> tenants registered</p>
-			</div>
-			<div class="page-actions">
-				<a href="#tenant-modal" id="new-tenant" class="btn" data-ln-fill-form="tenant-create-form">
-					<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-plus"></use></svg>
-					New tenant
-				</a>
-			</div>
+			</hgroup>
+			<a href="#tenant-modal" id="new-tenant" class="btn" data-ln-fill-form="tenant-create-form">
+				<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-plus"></use></svg>
+				New tenant
+			</a>
 		</header>
 
 		<section data-ln-table-coordinator>

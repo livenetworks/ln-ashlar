@@ -118,6 +118,7 @@ The `ln-ashlar` mixin architecture powers the **Visual Theme Layer** (`ln-ashlar
 | `stack` | mixin | `$gap: var(--gap)` | Vertical flex column with gap |
 | `grid-auto` | mixin | `$min: var(--grid-item-min-width)` | Auto-fit grid: columns of at least `$min`, stretching items to fill the row (KPI/banner rows) |
 | `grid-fill` | mixin | `$min: var(--grid-item-min-width)` | Auto-fill grid: columns of at least `$min`, preserving empty slot width so sparse card collections do not stretch |
+| `tabs-nav`, `tabs-tab` | mixin | — | Underline tab bar (`[data-ln-tab][data-active]` and multi-page subnav `a[aria-current="page"]`; supports `.sticky-top` with `--tabs-nav-bg`) and individual tab trigger styling |
 | `tabs-nav-segmented` | mixin | — | Pill-track variant of the tabs nav for compact panel-header switches |
 | `stat-card-tone` | mixin | — | Leading accent strip and icon tint from the semantic-color cascade |
 | `section-card`, `panel-header` | mixin | `$group: false` | `$group: true` renders a transparent titled group: no surface, border, shadow, or radius, and a title row without divider or inline padding |
@@ -130,7 +131,8 @@ The `ln-ashlar` mixin architecture powers the **Visual Theme Layer** (`ln-ashlar
 | `items-center`, `items-start`, `items-end` | mixin | — | Cross-axis alignment (`align-items`) |
 | `justify-center`, `justify-between`, `justify-end` | mixin | — | Main-axis alignment (`justify-content`) |
 | `grid`, `grid-2`, `grid-4` | mixin | `$container: null` | Responsive CSS Grid column presets (1→2→3, 1→2, 1→2→4); pass a container name or `true` for `@container` queries |
-| `split-layout` | mixin | `$columns: minmax(0, 1fr) minmax(0, 1fr), $gap: var(--size-lg)` | Two-column split at `cq-up(medium, content)` with independent pane scrolling |
+| `split-layout` | mixin | `$columns: minmax(0, 1fr) minmax(0, 1fr), $gap: var(--size-lg)` | Responsive two-column grid at `cq-up(medium, content)` with automatic height (panes stack below); tokens: `--split-columns`, `--split-layout-gap`; table cards drop the inner scroll so `<thead>` sticks to the page scroller below a sticky subnav (`--sticky-offset`) |
+| `split-layout-panes` | mixin | — | Opt-in upgrade (applied by `enterprise-edge`): viewport-bound split with independently scrollable panes; pane cards with `<header class="sticky-top">` keep header/footer pinned while `<main>` scrolls inside the rounded card; tokens: `--split-layout-inset`, `--split-layout-height`, `--split-layout-flex` |
 | `sticky-top` | mixin | `$top: var(--sticky-top, 0)` | Pins an element to `inset-block-start` inside its nearest scroll container (`z-index: var(--sticky-z, var(--z-sticky))`); also exposed as `.sticky-top` |
 | `container` | mixin | `$name: null` | Declares container query context (`container-type: inline-size`) |
 | `size` | mixin | `$width, $height: $width` | Equal width and height dimension shorthand |
@@ -164,7 +166,7 @@ The `ln-ashlar` mixin architecture powers the **Visual Theme Layer** (`ln-ashlar
 | `toast-container`, `toast-card` | mixin | — | Fixed toast notification stack and toast item card |
 | `app-wrapper`, `app-header`, `app-main`, `app-scrim`, `app-footer` | mixin | — | Full viewport application shell scaffolding |
 | `sidebar`, `sidebar-drawer` | mixin | — | Desktop sidebar and responsive mobile drawer |
-| `breadcrumbs`, `stepper`, `timeline` | mixin | — | Navigation trails and sequential step indicators |
+| `breadcrumbs`, `page-header`, `stepper`, `timeline` | mixin | — | Navigation trails, semantic `:has()` page headers (`<h1>`/`<hgroup>`/`<menu>`), and sequential step indicators |
 | `stat-card` | mixin | — | Key performance indicator (KPI) metric card |
 | `icon-tile` | mixin | — | Icon on a tinted square (accent tint background, accent colour); apply on any `svg.ln-icon`, tone follows the semantic-color cascade |
 | `prose` | mixin | — | Editorial typography rhythm with styled lists and quotes |

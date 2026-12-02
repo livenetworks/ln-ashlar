@@ -44,9 +44,9 @@
 	(function () {
 		var KEY = 'ln-demo-engine';
 		var HREF = {
-			ashlar: 'dist/admin.css?v=2.5.4',
-			tailwind: 'dist/admin-tailwind.css?v=2.5.4',
-			relaxed: 'dist/admin-relaxed.css?v=2.5.4'
+			ashlar: 'dist/admin.css?v=2.5.6',
+			tailwind: 'dist/admin-tailwind.css?v=2.5.6',
+			relaxed: 'dist/admin-relaxed.css?v=2.5.6'
 		};
 		var root = document.documentElement;
 		var engine = 'ashlar';
@@ -99,8 +99,8 @@
 		document.addEventListener('DOMContentLoaded', markActive);
 	})();
 	</script>
-	<link rel="stylesheet" href="../themes/enterprise-edge.css?v=2.5.4">
-	<link rel="stylesheet" href="../dist/ln-ashlar-dev.css?v=2.5.4">
+	<link rel="stylesheet" href="../themes/enterprise-edge.css?v=2.5.6">
+	<link rel="stylesheet" href="../dist/ln-ashlar-dev.css?v=2.5.6">
 		<script src="../dist/ln-ashlar.iife.js" defer></script>
 	<script src="dist/demo.js" defer></script>
 </head>
@@ -308,7 +308,7 @@
 			</main>
 
 			<footer>
-				<small>ashlar-gui v2.5.4</small>
+				<small>ashlar-gui v2.5.6</small>
 			</footer>
 		</aside>
 		<script>
@@ -765,7 +765,7 @@ table {
 							</thead>
 							<tbody>
 								<tr><td><code>@include relative</code>, <code>absolute</code>, <code>fixed</code>, <code>sticky</code></td><td>Position values</td></tr>
-								<tr><td><code>@include sticky-top($top: 0)</code></td><td><code>position: sticky; top: $top; z-index: var(--z-sticky)</code></td></tr>
+								<tr><td><code>@include sticky-top($top: var(--sticky-top, 0))</code></td><td><code>position: sticky; inset-block-start: $top; z-index: var(--sticky-z, var(--z-sticky))</code></td></tr>
 								<tr><td><code>@include inset-0</code></td><td><code>top: 0; right: 0; bottom: 0; left: 0</code></td></tr>
 								<tr><td><code>@include overflow-hidden</code></td><td><code>overflow: hidden</code></td></tr>
 								<tr><td><code>@include overflow-auto</code></td><td><code>overflow: auto</code></td></tr>
@@ -1221,7 +1221,7 @@ aside nav { @include nav; }
 		<!-- Footer -->
 		<footer class="app-footer">
 			<span>ashlar-gui &copy; 2026 LiveNetworks</span>
-			<span>ln-ashlar v2.5.4</span>
+			<span>ln-ashlar v2.5.6</span>
 		</footer>
 		</main>
 	</div><!-- /.app-wrapper -->

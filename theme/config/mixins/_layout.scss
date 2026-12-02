@@ -155,11 +155,11 @@
 	}
 }
 
-// ─── Split layout (two independently scrollable panes) ──────────────────
-// Responsive two-column split at @cq-up(medium, content). Below medium,
-// panes stack vertically and scroll with the outer page. At medium+,
-// the split container takes a bounded viewport height so each pane owns
-// its own independent scrollport.
+// ─── Split layout (responsive two-column grid) ──────────────────────────
+// Auto-height two-column grid at @cq-up(medium, content); panes stack below.
+// Token API:
+//   --split-columns     medium+ grid tracks (default: $columns)
+//   --split-layout-gap  gutter between panes (default: $gap)
 @mixin split-layout($columns: minmax(0, 1fr) minmax(0, 1fr), $gap: var(--size-lg)) {
 	display: grid;
 	gap: var(--split-layout-gap, #{$gap});
@@ -167,10 +167,39 @@
 
 	@include cq-up(medium, content) {
 		grid-template-columns: var(--split-columns, #{$columns});
+	}
+
+	// Table cards drop panel-body's bounded inner scroll so <thead> binds to
+	// the page scroller and pins below any sticky subnav (--sticky-offset).
+	> .section-card > main:has(> table),
+	> * > .section-card:only-child > main:has(> table) {
+		overflow: clip;
+		max-block-size: none;
+	}
+
+	table > thead {
+		inset-block-start: calc(var(--sticky-offset, 0px) + var(--table-toolbar-block-size, 0px));
+	}
+}
+
+// ─── Split layout panes (viewport-bound, independently scrollable) ──────
+// Opt-in upgrade layered on top of @mixin split-layout (applied by the
+// enterprise-edge skin). At @cq-up(medium, content) the split takes a bounded
+// viewport height and each pane owns its own scrollport; pane cards with a
+// sticky header keep header/footer pinned while > main scrolls inside the
+// rounded card. Ancestor wrapper height bookkeeping lives with the consumer
+// (see components/_enterprise-edge.scss).
+// Token API:
+//   --split-layout-inset   vertical breathing room subtracted from viewport height
+//                          (default: calc(2 * var(--size-lg)); edge-to-edge skins set 0px)
+//   --split-layout-height  explicit block-size override
+//   --split-layout-flex    flex behavior inside sticky-header wrappers
+@mixin split-layout-panes {
+	@include cq-up(medium, content) {
 		grid-template-rows: minmax(0, 1fr);
 		align-items: stretch;
 		flex: var(--split-layout-flex, 0 0 auto);
-		block-size: var(--split-layout-height, calc(100dvh - var(--app-header-height) - var(--app-footer-height, 2.5rem) - 2 * var(--size-lg)));
+		block-size: var(--split-layout-height, calc(100dvh - var(--app-header-height) - var(--app-footer-height, 2.5rem) - var(--split-layout-inset, calc(2 * var(--size-lg)))));
 		min-block-size: 20rem;
 		min-inline-size: 0;
 
@@ -180,6 +209,8 @@
 			min-inline-size: 0;
 			overflow: auto;
 			overscroll-behavior: contain;
+			// Each pane is its own scroll container — no page-level pinned bar above it.
+			--sticky-offset: 0px;
 
 			> .section-card:only-child {
 				display: flex;
@@ -192,18 +223,11 @@
 			}
 		}
 
-		// Un-trap nested table scrollports inside split panes so the pane
-		// itself is the single scrollport (unless a sticky header pins above main).
-		> .section-card > main:has(> table) {
-			overflow: clip;
-			max-block-size: none;
-		}
-
-		// When a table pane's .section-card has a sticky header, keep header/footer
-		// pinned and let > main own the scrollport so <thead> sticks cleanly
-		// right below <header> without overlap.
-		> .section-card:has(> header.sticky-top):has(> main > table),
-		> :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child {
+		// Any pane card with a sticky header owns its scroll: header/footer stay
+		// pinned, > main scrolls inside the rounded card, so corners never scroll
+		// away (forms and tables alike).
+		> .section-card:has(> header.sticky-top),
+		> :has(> .section-card:only-child > header.sticky-top) > .section-card:only-child {
 			display: flex;
 			flex-direction: column;
 			block-size: 100%;
@@ -218,6 +242,7 @@
 				flex: 1;
 				min-block-size: 0;
 				overflow: auto;
+				max-block-size: none;
 			}
 		}
 	}

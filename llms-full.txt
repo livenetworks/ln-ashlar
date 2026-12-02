@@ -184,6 +184,7 @@ Before writing or editing HTML, SCSS, or JS code, verify:
 | Spacing scales, density modes (`compact`, `spacious`) | `css/density`, `css/tokens` | Hardcoding pixel/rem spacings in component styles |
 | Breakpoints, media queries, responsive containers | `css/breakpoints`, `css/layout` | Ad-hoc media queries outside defined breakpoint scale |
 | Layout primitives (grid, stack, row, flex) | `css/layout`, `css/mixins` | Adding presentational layout wrapper classes to HTML |
+| 3-column full-height split workspace, `enterprise-edge` skin | `patterns/workspace-shell`, `css/theming` | Expecting `data-skin` alone to convert 2-column `app-shell` into 3 panes |
 
 *Styling rule: Never invent a token or mixin name — call `search_docs` / `get_doctrine` first.*
 

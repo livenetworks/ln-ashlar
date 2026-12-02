@@ -44,9 +44,9 @@
 	(function () {
 		var KEY = 'ln-demo-engine';
 		var HREF = {
-			ashlar: 'dist/admin.css?v=2.5.4',
-			tailwind: 'dist/admin-tailwind.css?v=2.5.4',
-			relaxed: 'dist/admin-relaxed.css?v=2.5.4'
+			ashlar: 'dist/admin.css?v=2.5.6',
+			tailwind: 'dist/admin-tailwind.css?v=2.5.6',
+			relaxed: 'dist/admin-relaxed.css?v=2.5.6'
 		};
 		var root = document.documentElement;
 		var engine = 'ashlar';
@@ -99,8 +99,8 @@
 		document.addEventListener('DOMContentLoaded', markActive);
 	})();
 	</script>
-	<link rel="stylesheet" href="../themes/enterprise-edge.css?v=2.5.4">
-	<link rel="stylesheet" href="../dist/ln-ashlar-dev.css?v=2.5.4">
+	<link rel="stylesheet" href="../themes/enterprise-edge.css?v=2.5.6">
+	<link rel="stylesheet" href="../dist/ln-ashlar-dev.css?v=2.5.6">
 		<script src="../dist/ln-ashlar.iife.js" defer></script>
 	<script src="dist/demo.js" defer></script>
 </head>
@@ -308,7 +308,7 @@
 			</main>
 
 			<footer>
-				<small>ashlar-gui v2.5.4</small>
+				<small>ashlar-gui v2.5.6</small>
 			</footer>
 		</aside>
 		<script>
@@ -350,14 +350,14 @@
 										<li aria-current="page">Quality Manual</li>
 									</ol>
 								</nav>
-								<div>
+								<hgroup>
 									<h1>Quality Manual</h1>
 									<p>Version 2.3 — Approved 2026-03-15</p>
-								</div>
-								<div>
-									<button type="button">Edit</button>
-									<button type="submit">Publish</button>
-								</div>
+								</hgroup>
+								<menu>
+									<li><button type="button">Edit</button></li>
+									<li><button type="submit">Publish</button></li>
+								</menu>
 							</header>
 						</div>
 					</main>
@@ -382,14 +382,14 @@
 										<li aria-current="page">Quality Manual</li>
 									</ol>
 								</nav>
-								<div>
+								<hgroup>
 									<h1>Quality Manual</h1>
 									<p>Version 2.3 — Approved 2026-03-15</p>
-								</div>
-								<div>
-									<button type="button">Edit</button>
-									<button type="submit">Publish</button>
-								</div>
+								</hgroup>
+								<menu>
+									<li><button type="button">Edit</button></li>
+									<li><button type="submit">Publish</button></li>
+								</menu>
 							</header>
 						</div>
 					</main>
@@ -409,15 +409,32 @@
 					<main>
 						<div class="ph-wrap">
 							<header>
-								<div>
-									<h1>Dashboard</h1>
-								</div>
+								<h1>Dashboard</h1>
 							</header>
 						</div>
 					</main>
 					<script type="text/plain" data-demo-scss>
 // Minimal header with title only:
 .page-header-simple {
+    @include page-header;
+}
+					</script>
+				</section>
+
+				<!-- Title + single action — no wrapper elements -->
+				<section class="section-card" data-demo-html>
+					<header><h3>Title + Single Action — No Wrappers</h3></header>
+					<main>
+						<div class="ph-wrap">
+							<header>
+								<h1>Documents</h1>
+								<button type="button" class="btn">New Document</button>
+							</header>
+						</div>
+					</main>
+					<script type="text/plain" data-demo-scss>
+// Direct <h1> and single <button>/<a> need no wrapper <div>:
+.page-header {
     @include page-header;
 }
 					</script>
@@ -435,10 +452,10 @@
 										<li aria-current="page">Notifications</li>
 									</ol>
 								</nav>
-								<div>
+								<hgroup>
 									<h1>Notification Settings</h1>
 									<p>Manage how and when you receive system notifications.</p>
-								</div>
+								</hgroup>
 							</header>
 						</div>
 					</main>
@@ -455,7 +472,7 @@
 		<!-- Footer -->
 		<footer class="app-footer">
 			<span>ashlar-gui &copy; 2026 LiveNetworks</span>
-			<span>ln-ashlar v2.5.4</span>
+			<span>ln-ashlar v2.5.6</span>
 		</footer>
 		</main>
 	</div><!-- /.app-wrapper -->

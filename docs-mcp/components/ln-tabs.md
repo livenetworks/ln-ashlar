@@ -145,7 +145,7 @@ Visual styling relies on SCSS mixins in the visual layer:
 }
 ```
 
-*   **Active Tab Hooks:** Active triggers receive `[data-active]` attribute and `aria-selected="true"`.
+*   **Active Tab Hooks:** Active triggers receive `[data-active]` attribute and `aria-selected="true"`. `@include tabs-nav` also styles `a[aria-current="page"]` for JS-free multi-page subnavigation bars, and supports `.sticky-top` (`--tabs-nav-bg`).
 *   **Inactive Panel Hooks:** Hidden panels receive `.hidden` class and `aria-hidden="true"`.
 
 ---

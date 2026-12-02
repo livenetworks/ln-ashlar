@@ -53,6 +53,15 @@
 	@include cq-up(wide) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 }
 
+// Enterprise Edge: flush register + side column joined by a hairline divider
+[data-skin="enterprise-edge"] #dashboard-main {
+	@include gap(0);
+
+	@include cq-up(wide) {
+		> #register { border-inline-end: var(--border-width) solid var(--border-subtle); }
+	}
+}
+
 #dashboard-side {
 	display: grid;
 	@include gap(var(--size-lg));

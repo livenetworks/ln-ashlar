@@ -44,9 +44,9 @@
 	(function () {
 		var KEY = 'ln-demo-engine';
 		var HREF = {
-			ashlar: 'dist/admin.css?v=2.5.4',
-			tailwind: 'dist/admin-tailwind.css?v=2.5.4',
-			relaxed: 'dist/admin-relaxed.css?v=2.5.4'
+			ashlar: 'dist/admin.css?v=2.5.6',
+			tailwind: 'dist/admin-tailwind.css?v=2.5.6',
+			relaxed: 'dist/admin-relaxed.css?v=2.5.6'
 		};
 		var root = document.documentElement;
 		var engine = 'ashlar';
@@ -99,8 +99,8 @@
 		document.addEventListener('DOMContentLoaded', markActive);
 	})();
 	</script>
-	<link rel="stylesheet" href="../themes/enterprise-edge.css?v=2.5.4">
-	<link rel="stylesheet" href="../dist/ln-ashlar-dev.css?v=2.5.4">
+	<link rel="stylesheet" href="../themes/enterprise-edge.css?v=2.5.6">
+	<link rel="stylesheet" href="../dist/ln-ashlar-dev.css?v=2.5.6">
 		<script src="../dist/ln-ashlar.iife.js" defer></script>
 	<script src="dist/demo.js" defer></script>
 </head>
@@ -308,7 +308,7 @@
 			</main>
 
 			<footer>
-				<small>ashlar-gui v2.5.4</small>
+				<small>ashlar-gui v2.5.6</small>
 			</footer>
 		</aside>
 		<script>
@@ -498,7 +498,14 @@
 &lt;!-- Row (horizontal) --&gt;
 &lt;div class="row"&gt;...&lt;/div&gt;
 &lt;div class="row-between"&gt;...&lt;/div&gt;
-&lt;div class="row-center"&gt;...&lt;/div&gt;</code></pre>
+&lt;div class="row-center"&gt;...&lt;/div&gt;
+
+&lt;!-- Two-panel split layout (auto-height grid; scrollable panes in Enterprise Edge) --&gt;
+&lt;section id="my-split" class="split-layout"&gt;
+    &lt;div&gt;...&lt;/div&gt;
+    &lt;section class="section-card"&gt;...&lt;/section&gt;
+&lt;/section&gt;</code></pre>
+				<p>See the live <a href="split-layout.html">Split Layout</a> page for a full two-panel editor &amp; register example using <code>--split-columns</code> and <code>.sticky-top</code>.</p>
 			</main>
 		</section>
 			</div>
@@ -507,7 +514,7 @@
 		<!-- Footer -->
 		<footer class="app-footer">
 			<span>ashlar-gui &copy; 2026 LiveNetworks</span>
-			<span>ln-ashlar v2.5.4</span>
+			<span>ln-ashlar v2.5.6</span>
 		</footer>
 		</main>
 	</div><!-- /.app-wrapper -->

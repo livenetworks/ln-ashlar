@@ -47,7 +47,7 @@ The `breadcrumbs` module (`theme/config/mixins/_breadcrumbs.scss` and `theme/com
             <li aria-current="page">Audit Log</li>
         </ol>
     </nav>
-    <div><h1>Audit Log</h1></div>
+    <h1>Audit Log</h1>
 </header>
 ```
 

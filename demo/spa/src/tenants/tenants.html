@@ -2,16 +2,14 @@
 <template data-ln-route="/tenants" data-ln-route-title="Tenants — DocuFlow">
 	<section id="tenants-view">
 		<header class="page-header">
-			<div class="page-title">
+			<hgroup>
 				<h1>Tenants</h1>
 				<p><span data-ln-stat="tenants">—</span> tenants registered</p>
-			</div>
-			<div class="page-actions">
-				<a href="#tenant-modal" id="new-tenant" class="btn" data-ln-fill-form="tenant-create-form">
-					<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-plus"></use></svg>
-					New tenant
-				</a>
-			</div>
+			</hgroup>
+			<a href="#tenant-modal" id="new-tenant" class="btn" data-ln-fill-form="tenant-create-form">
+				<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-plus"></use></svg>
+				New tenant
+			</a>
 		</header>
 
 		<section data-ln-table-coordinator>

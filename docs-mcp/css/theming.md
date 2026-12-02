@@ -102,31 +102,33 @@ Pairs flat resting surfaces and crisp radii with preserved floating shadows (`po
 
 ### Two-Panel Split Layout (`theme/components/_enterprise-edge.scss`)
 
-Inside a standard `app-shell`, `enterprise-edge` automatically upgrades any two-panel split container inside `.app-content-wrapper` into flush, independently scrollable panes separated by a `1px` vertical divider (`var(--border-subtle)`) at `@container content (min-width: 880px)` (`@include cq-up(medium, content)`), with zero markup changes and without affecting other skins.
+Inside a standard `app-shell`, `enterprise-edge` upgrades the canonical `split-layout` primitive (`.split-layout` class / `@include split-layout`) at `@container content (min-width: 880px)` (`@include cq-up(medium, content)`):
 
-**Selector contract (matched automatically in `_enterprise-edge.scss`):**
-- **Shell path:** `.app-main > section > .app-content-wrapper`
-- **Split container:** `> :is(section, div):not(.section-card):has(> :nth-child(2):last-child):has(.section-card)`
-  - Must be a direct `section` or `div` child of `.app-content-wrapper` (not a `.section-card` itself).
-  - Must have **exact 2 direct children** (e.g., left editor/form panel + right list/table panel).
-  - Must contain `.section-card` (either directly on the child or wrapped inside a `div`, e.g., `<div id="editor"><form class="section-card">...</form></div>` + `<section class="section-card">...</section>`).
+- **Default skins stay auto-height:** Other skins render `.split-layout` as an auto-height two-column grid (no viewport lock or inner pane scrollbars).
+- **Bounded scrollable panes (`enterprise-edge` only):** `theme/components/_enterprise-edge.scss` applies `@include split-layout-panes` to `.split-layout`, plus the wrapper height and sticky-header lock rules, making both panes viewport-bound and independently scrollable.
+- **Flush geometry & skin-only edges:** `[data-skin="enterprise-edge"]` in `theme/config/_theme.scss` sets `--split-layout-gap: 0px` and `--split-layout-inset: 0px` so the panes sit flush, while `theme/components/_enterprise-edge.scss` adds a `1px` vertical divider (`border-inline-end: var(--border-width) solid var(--border-subtle)`) on `.split-layout > :first-child` and removes `border-block-end` on direct or wrapped `.section-card` panes.
 
-**Consumer layout CSS:**
-Define the responsive two-column grid on your split container; `enterprise-edge` overrides `gap` (`0`), `align-items` (`stretch`), `grid-template-rows` (`minmax(0, 1fr)`), adds `border-inline-end` on `:first-child`, and sets `min-height: 0; overflow-y: auto; overscroll-behavior: contain` on each pane:
+**Consumer markup & SCSS:**
+
+```html
+<section id="my-split" class="split-layout">
+	<div id="my-split-editor">
+		<form class="section-card">...</form>
+	</div>
+	<section id="my-split-list" class="section-card">...</section>
+</section>
+```
 
 ```scss
-#my-split-layout {
-	display: grid;
-	gap: var(--size-lg);
-	align-items: start;
-
-	@include cq-up(medium, content) {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-	}
+#my-split {
+	--split-columns: minmax(0, 1fr) minmax(0, 1.4fr);
 }
 ```
 
-See `demo/admin/src/pages/split-layout.html` for a live example.
+> [!CAUTION]
+> Never hardcode `gap` directly on a `.split-layout` container (e.g. `gap: 0`); override `--split-layout-gap` instead so skin defaults remain intact.
+
+See [split-layout.html](../../demo/admin/src/pages/split-layout.html) for a live example.
 
 ---
 

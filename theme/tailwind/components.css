@@ -2236,80 +2236,36 @@ nav.sticky-top {
 	--sticky-z: 11;
 }
 
+.app-content-wrapper > .page-header.sticky-top:has(~ nav.sticky-top) {
+	position: relative;
+}
+
+.app-content-wrapper:has(> nav.sticky-top) {
+	--sticky-offset: calc(2 * var(--size-sm, 0.5rem) + 1.25rem + 2 * var(--border-width, 1px));
+}
+
+.app-content-wrapper:has(> nav.sticky-top) .section-card > header.sticky-top {
+	--sticky-top: var(--sticky-offset);
+}
+
 .split-layout {
 	display: grid;
-	gap: 1.5rem;
+	gap: var(--split-layout-gap, 1.5rem);
 	align-items: start;
 }
 
-.app-main > section > .app-content-wrapper:has(> nav.sticky-top):not(:has(> .page-header.sticky-top)):has(> .split-layout) {
-	--split-layout-height: calc(100dvh - 3.5rem - 2.5rem - 3rem - 2.375rem);
+.split-layout > .section-card > main:has(> table),
+.split-layout > * > .section-card:only-child > main:has(> table) {
+	overflow: clip;
+	max-block-size: none;
 }
 
-@container shell (min-width: 880px) {
-	.app-main > section > .app-content-wrapper:has(> .page-header.sticky-top):has(> .split-layout) {
-		flex: 1 1 0%;
-		min-height: 0;
-		--split-layout-flex: 1 1 0%;
-		--split-layout-height: auto;
-	}
-
-	.app-main > section > .app-content-wrapper:has(> .page-header.sticky-top):has(> .split-layout) > * {
-		flex-shrink: 0;
-	}
+.split-layout table > thead {
+	inset-block-start: calc(var(--sticky-offset, 0px) + var(--table-toolbar-block-size, 0px));
 }
 
 @container content (min-width: 880px) {
 	.split-layout {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		grid-template-rows: minmax(0, 1fr);
-		align-items: stretch;
-		flex: var(--split-layout-flex, 0 0 auto);
-		block-size: var(--split-layout-height, calc(100dvh - 3.5rem - 2.5rem - 3rem));
-		min-block-size: 20rem;
-		min-inline-size: 0;
-	}
-
-	.split-layout > *,
-	.split-layout > .section-card {
-		min-block-size: 0;
-		min-inline-size: 0;
-		overflow: auto;
-		overscroll-behavior: contain;
-	}
-
-	.split-layout > * > .section-card:only-child {
-		display: flex;
-		flex-direction: column;
-		min-block-size: 100%;
-	}
-
-	.split-layout > * > .section-card:only-child > main {
-		flex: 1;
-	}
-
-	.split-layout > .section-card > main:has(> table) {
-		overflow: clip;
-		max-block-size: none;
-	}
-
-	.split-layout > .section-card:has(> header.sticky-top):has(> main > table),
-	.split-layout > :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child {
-		display: flex;
-		flex-direction: column;
-		block-size: 100%;
-		overflow: hidden;
-	}
-
-	.split-layout > .section-card:has(> header.sticky-top):has(> main > table) > :is(header, footer),
-	.split-layout > :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child > :is(header, footer) {
-		flex-shrink: 0;
-	}
-
-	.split-layout > .section-card:has(> header.sticky-top):has(> main > table) > main,
-	.split-layout > :has(> .section-card:only-child > header.sticky-top):has(> .section-card:only-child > main > table) > .section-card:only-child > main {
-		flex: 1;
-		min-block-size: 0;
-		overflow: auto;
+		grid-template-columns: var(--split-columns, minmax(0, 1fr) minmax(0, 1fr));
 	}
 }

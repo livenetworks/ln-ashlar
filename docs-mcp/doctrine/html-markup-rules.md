@@ -25,7 +25,8 @@ This guide details the mandatory HTML conventions and structure doctrines within
 - **Form is the Content Root:** In modals ([`ln-modal`](../components/ln-modal.md)), panels, and sheets, the `<form>` element acts as the root container. Visual wrappers like `.modal-content` or `.modal-dialog` are prohibited. Structure is selected directly as `.ln-modal > form`.
 - **Semantic Compartments:** Use `<header>`, `<main>`, and `<footer>` tags inside layouts and components.
 - **Form controls:** Always associate labels with inputs using the `for` attribute and unique input `id`s.
-- **Lists for Repeating Siblings:** Whenever presenting multiple elements of the same logical "type" (such as navigation menus, action button clusters, tablists, or database/connector coordinator child configs), always structure them inside a `<ul>` / `<li>` (unordered list) or `<ol>` / `<li>` (ordered list) structure, depending on whether their sequential order is semantically relevant. Do not group them using adjacent divs or spans.
+- **Lists for Repeating Siblings:** Whenever presenting multiple elements of the same logical "type" (such as navigation menus, action button clusters, tablists, or database/connector coordinator child configs), always structure them inside a `<ul>` / `<li>` (unordered list), `<ol>` / `<li>` (ordered list), or `<menu>` / `<li>` (interactive action toolbar, e.g., inside `.page-header`), depending on semantic intent. Base reset strips bullets on `ul, ol, menu`. Do not group them using adjacent divs or spans.
+- **Heading + Subtitle Grouping (`<hgroup>`):** Inside `.page-header` (and similar titled regions), use a direct `<h1>` when there is no subtitle, and wrap `<h1>` + `<p>` in `<hgroup>` when a subtitle is present. Similarly, place a single `<button>`/`<a>` directly in `.page-header` without a wrapper `<div>`, and use `<menu>`/`<ul>` for 2+ actions.
 
 #### Correct Modal Markup:
 ```html

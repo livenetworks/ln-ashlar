@@ -7,6 +7,23 @@ For GitHub releases and individual release pages, see [GitHub Releases](https://
 
 ---
 
+## [v2.5.6](https://github.com/livenetworks/ln-ashlar/blob/main/releases/v2.5.6.md) — December 2, 2026
+
+> **Summary:** Refine layout and split-layout mixins, polish `.page-header` and `[data-skin="enterprise-edge"]` styling, update theme/reset tokens, and sync CSS/layout documentation and demo pages.
+
+### Overview
+
+**1. Layout & Split-Layout Refinements.**
+- Updated `theme/config/mixins/_layout.scss`, `theme/components/_layout.scss`, and `theme/components/_enterprise-edge.scss` (along with `demo/themes/enterprise-edge.css` and `theme/tailwind/components.css`) for cleaner layout structure and split-layout behavior.
+- Updated `theme/config/mixins/_page-header.scss` and `theme/config/mixins/_tabs.scss`.
+- Added theme configuration updates in `theme/config/_theme.scss` and `theme/base/_reset.scss`.
+
+**2. Documentation & Demo Updates.**
+- Updated `docs-mcp/css/layout.md`, `docs-mcp/css/page-header.md`, `docs-mcp/css/theming.md`, `docs-mcp/css/mixins.md`, `docs-mcp/css/breadcrumbs.md`, `docs-mcp/components/ln-tabs.md`, and `docs-mcp/doctrine/html-markup-rules.md`.
+- Updated `spa-starter/src/home/home.html`, `demo/spa/`, `demo/admin/`, and regenerated `llms.txt`, `llms-full.txt`, and `web-types.json`.
+
+---
+
 ## [v2.5.4](https://github.com/livenetworks/ln-ashlar/blob/main/releases/v2.5.4.md) — December 1, 2026
 
 > **Summary:** Fix `[data-skin="enterprise-edge"]` two-panel split-layout container-query scope, tighten `.page-header` and `.section-card > header` paddings, eliminate page-level horizontal overflow, and fill full-page `[data-ln-table]` views to the bottom of the viewport.

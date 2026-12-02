@@ -347,6 +347,11 @@
 	--btn-border-hover: var(--border-strong);
 	--panel-header-bg: var(--bg-sunken);
 
+	// Split layout — flush panes (read by @mixin split-layout; divider and
+	// flush card edges live in components/_enterprise-edge.scss)
+	--split-layout-gap: 0px;
+	--split-layout-inset: 0px;
+
 	// Motion (rebind --transition so :root consumers unfreeze)
 	--transition-fast: 0.1s cubic-bezier(0.2, 0, 0, 1);
 	--transition-base: 0.16s cubic-bezier(0.2, 0, 0, 1);
