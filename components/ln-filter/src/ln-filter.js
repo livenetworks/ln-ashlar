@@ -115,11 +115,12 @@ import { arraysDiffer, decodeFilterValues, deriveActiveFilters, encodeFilterValu
 		this._queueRender = queueRender;
 
 		const queueDomFilter = createBatcher(function () {
-			if (!self._destroyed) {
+			if (!self._destroyed && !self._delegated) {
 				self._applyDomFilter();
 			}
 		});
 
+		this._delegated = false;
 		this._queueDomFilter = queueDomFilter;
 
 		function _ensureTargetMarked() {
@@ -354,6 +355,7 @@ import { arraysDiffer, decodeFilterValues, deriveActiveFilters, encodeFilterValu
 			}
 		}
 
+		this._delegated = defaultPrevented;
 		if (defaultPrevented) return;
 		self._applyDomFilter(target);
 	};
@@ -557,7 +559,7 @@ import { arraysDiffer, decodeFilterValues, deriveActiveFilters, encodeFilterValu
 			const controls = document.querySelectorAll('[' + DOM_SELECTOR + '="' + targetId + '"]');
 			for (let i = 0; i < controls.length; i++) {
 				const inst = controls[i][DOM_ATTRIBUTE];
-				if (inst && !inst._destroyed) {
+				if (inst && !inst._destroyed && !inst._delegated) {
 					const active = _deriveActive(inst);
 					if (active.values.length > 0) {
 						inst._queueDomFilter();

@@ -9,7 +9,19 @@ const themeDir = resolve(__dirname, 'theme');
 const distDir = resolve(__dirname, 'dist');
 const demoDistDir = resolve(__dirname, 'demo/dist');
 
-// Ensure output directories exist
+// Ensure output directories exist (dist/ must be a real directory, not a symlink — npm pack ignores symlinks)
+try {
+	if (fs.lstatSync(distDir).isSymbolicLink()) {
+		try {
+			fs.unlinkSync(distDir);
+		} catch {
+			fs.rmdirSync(distDir);
+		}
+		console.warn('⚠ Removed symlink dist/ (npm pack ignores symlinks); recreating as a real directory.');
+	}
+} catch {
+	// dist/ does not exist yet
+}
 if (!fs.existsSync(distDir)) fs.mkdirSync(distDir, { recursive: true });
 if (!fs.existsSync(demoDistDir)) fs.mkdirSync(demoDistDir, { recursive: true });
 

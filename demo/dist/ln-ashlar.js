@@ -8,7 +8,7 @@ function pe() {
   }
   return !1;
 }
-function ze(t) {
+function Ke(t) {
   if (typeof window > "u") return !1;
   if (window.lnDebug === !0) return !0;
   if (window.lnCore && window.lnCore._debugIsContained)
@@ -30,7 +30,7 @@ if (typeof window < "u" && (window.lnCore = window.lnCore || {}, !window.lnCore.
           d = e[p];
           break;
         }
-      if (!ze(d))
+      if (!Ke(d))
         return;
     }
     t.apply(console, e);
@@ -59,7 +59,7 @@ function W(t, e, n) {
   });
   return t.dispatchEvent(p), p;
 }
-function Dn(t, e, n) {
+function On(t, e, n) {
   t._applyFilterAndSort(), t._vStart = -1, t._vEnd = -1, t._render(), t._updateFooter();
   const d = {
     sort: t.currentSort,
@@ -77,7 +77,7 @@ function ft(t, e) {
   }
   t();
 }
-function Vt(t) {
+function $t(t) {
   return !!(t.offsetWidth || t.offsetHeight || t.getClientRects().length);
 }
 function xt(t) {
@@ -90,13 +90,13 @@ function Wi(t) {
   const e = String(t.tagName || "").toLowerCase();
   return e === "input" || e === "textarea" || e === "select" || !!t.isContentEditable;
 }
-function Ke(t) {
+function je(t) {
   return !!(!t || t.disabled || typeof t.getAttribute == "function" && t.getAttribute("aria-disabled") === "true" || typeof t.closest == "function" && t.closest("[inert]"));
 }
 function Vi(t, e) {
-  return !t || !document.contains(t) || Ke(t) || e && typeof t[e] != "function" ? !1 : Vt(t);
+  return !t || !document.contains(t) || je(t) || e && typeof t[e] != "function" ? !1 : $t(t);
 }
-function On(t, e) {
+function Nn(t, e) {
   if (t.ctrlKey || t.metaKey || t.shiftKey || t.altKey || t.button !== 0 || !e) return !1;
   const n = e.getAttribute("href");
   return !(!n || e.getAttribute("target") === "_blank" || e.hasAttribute("download") || n.startsWith("mailto:") || n.startsWith("tel:") || n === "#" || n.startsWith("#") || e.hostname && e.hostname !== window.location.hostname);
@@ -104,11 +104,11 @@ function On(t, e) {
 function yt(t) {
   return t.hasAttribute("value") ? t.getAttribute("value") : t.hasAttribute("data-ln-value") ? t.getAttribute("data-ln-value") : t.tagName === "TIME" && t.hasAttribute("datetime") ? t.getAttribute("datetime") : t.textContent.trim();
 }
-function Nn(t) {
+function Mn(t) {
   const e = t.querySelector('input[name="_method"]');
   return ((e && e.value !== "" ? e.value : t.method) || "").toUpperCase();
 }
-function je(t, e) {
+function We(t, e) {
   const n = !!(e && e.typed), d = e && e.exclude, p = {}, m = t.elements, c = {};
   if (n)
     for (let u = 0; u < m.length; u++) {
@@ -141,7 +141,7 @@ function le(t) {
   const e = t.trim().toLowerCase();
   return e !== "false" && e !== "0" && e !== "" && e !== "off" && e !== "no";
 }
-function We(t, e) {
+function Ve(t, e) {
   const n = t.elements, d = [], p = {};
   for (let m = 0; m < n.length; m++) {
     const c = n[m];
@@ -176,7 +176,7 @@ function We(t, e) {
   }
   return d;
 }
-function Ve(t, e, { get: n, set: d }) {
+function $e(t, e, { get: n, set: d }) {
   Object.defineProperty(t, "value", {
     get: function() {
       return n ? n.call(this) : e.get.call(this);
@@ -187,7 +187,7 @@ function Ve(t, e, { get: n, set: d }) {
     configurable: !0
   });
 }
-typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.coerceBool = le, window.lnCore.populateForm = We, window.lnCore.serializeForm = je, window.lnCore.resolveFormMethod = Nn);
+typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.coerceBool = le, window.lnCore.populateForm = Ve, window.lnCore.serializeForm = We, window.lnCore.resolveFormMethod = Mn);
 function wt(...t) {
   return t.filter((e) => e != null && e !== "").map((e, n) => n === 0 ? e.replace(/\/+$/, "") : e.replace(/^\/+/, "").replace(/\/+$/, "")).filter(Boolean).join("/");
 }
@@ -197,19 +197,19 @@ function Kt(t, e) {
     Accept: "application/json"
   }, t, e ? { Authorization: e } : null);
 }
-function Mn(t, e = "ln-core") {
+function Fn(t, e = "ln-core") {
   try {
     return t ? JSON.parse(t) : {};
   } catch (n) {
     return console.error(`[${e}] Invalid headers JSON:`, n), {};
   }
 }
-const Fn = {};
+const Pn = {};
 function $i(t, e) {
-  Fn[t] = e;
+  Pn[t] = e;
 }
 function Gi(t) {
-  return Fn[t] || { ingress: (e) => e, egress: (e) => e };
+  return Pn[t] || { ingress: (e) => e, egress: (e) => e };
 }
 typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.registerDataMapper = $i, window.lnCore.getDataMapper = Gi);
 function J(t) {
@@ -227,18 +227,18 @@ function me() {
     });
   }, "ln-core")));
 }
-const Pn = {};
-function Bn(t, e) {
+const Bn = {};
+function Hn(t, e) {
   if (!t || typeof e != "object") return;
   const n = t.toLowerCase().split("-")[0];
-  Pn[n] = e;
+  Bn[n] = e;
 }
 function Tt(t) {
   if (!t) return null;
   const e = t.toLowerCase().split("-")[0];
-  return Pn[e] || null;
+  return Bn[e] || null;
 }
-typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.registerLocaleFallback = Bn, window.lnCore.getLocaleFallback = Tt, window.lnCore.ensureLocaleObserver = me);
+typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.registerLocaleFallback = Hn, window.lnCore.getLocaleFallback = Tt, window.lnCore.ensureLocaleObserver = me);
 const ye = {};
 function ce(t, e) {
   ye[t] || (ye[t] = document.querySelector('[data-ln-template="' + t + '"]'));
@@ -303,7 +303,7 @@ typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore._fill
         e[n].textContent = "";
     }
 })));
-function Yt(t, e) {
+function Jt(t, e) {
   if (!t || !e) return t;
   const n = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
   for (; n.nextNode(); ) {
@@ -342,20 +342,20 @@ function Xi(t, e, n, d, p, m) {
       p(v, l, h);
     else {
       const b = ce(n, m);
-      if (!b || (Yt(b, l), v = b.firstElementChild, !v)) continue;
+      if (!b || (Jt(b, l), v = b.firstElementChild, !v)) continue;
       v.setAttribute("data-ln-render-key", _), p(v, l, h);
     }
     u.appendChild(v);
   }
   t.textContent = "", t.appendChild(u);
 }
-function $e(t, e) {
+function Ge(t, e) {
   const n = {}, d = t.querySelectorAll("[" + e + "]");
   for (let p = 0; p < d.length; p++)
     n[d[p].getAttribute(e)] = d[p].textContent, d[p].remove();
   return n;
 }
-typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.fillTemplate = Yt, window.lnCore.fill = dt, window.lnCore.lnFill = Qi, window.lnCore.renderList = Xi);
+typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.fillTemplate = Jt, window.lnCore.fill = dt, window.lnCore.lnFill = Qi, window.lnCore.renderList = Xi);
 function K(t, e, n) {
   const d = t.getAttribute(e);
   return d === null ? n : d;
@@ -370,11 +370,11 @@ function At(t, e, n = !1) {
   const p = d.trim().toLowerCase();
   return !(p === "false" || p === "0");
 }
-function Ge(t, e) {
+function Qe(t, e) {
   return (t.getAttribute(e) || "").split(",").map((n) => n.trim()).filter(Boolean);
 }
 const ve = /* @__PURE__ */ new Map();
-function Hn(t, e) {
+function Un(t, e) {
   const n = (t ? t.join("|") : "") + "::" + e;
   if (ve.has(n)) return ve.get(n);
   const d = new Set(t || []), p = function(m, c) {
@@ -383,11 +383,11 @@ function Hn(t, e) {
   };
   return ve.set(n, p), p;
 }
-function Un(t, e, n) {
+function zn(t, e, n) {
   const d = parseFloat(t.getAttribute(e));
   return isNaN(d) ? n : d;
 }
-function Qe(t, e, n) {
+function Xe(t, e, n) {
   const d = t.getAttribute(e);
   if (!d) return n;
   try {
@@ -396,7 +396,7 @@ function Qe(t, e, n) {
     return n;
   }
 }
-function zn(t, e, n, d, p) {
+function Kn(t, e, n, d, p) {
   if (!t || e === null) return !0;
   const m = d || "ln-component", c = t.type;
   if (c === "trigger" || c === "marker" || c === "string" || c === "list" || !c || e === "" && t.fallback !== void 0)
@@ -452,22 +452,22 @@ function Y(t) {
     if (!p && d.type)
       switch (d.type) {
         case "enum":
-          p = Hn(d.values, d.fallback);
+          p = Un(d.values, d.fallback);
           break;
         case "integer":
           p = Ht;
           break;
         case "float":
-          p = Un;
+          p = zn;
           break;
         case "boolean":
           p = At;
           break;
         case "list":
-          p = Ge;
+          p = Qe;
           break;
         case "json":
-          p = Qe;
+          p = Xe;
           break;
         case "string":
         default:
@@ -493,7 +493,7 @@ function Ji(t) {
   if (t.onAttrChange && t.declared) for (const n of t.declared) e.add(n);
   return e;
 }
-typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.defineAttrs = X, window.lnCore.attrSpec = Y, window.lnCore.attrStr = K, window.lnCore.attrInt = Ht, window.lnCore.attrBool = At, window.lnCore.attrList = Ge, window.lnCore.attrEnum = Hn, window.lnCore.attrFloat = Un, window.lnCore.attrJson = Qe);
+typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.defineAttrs = X, window.lnCore.attrSpec = Y, window.lnCore.attrStr = K, window.lnCore.attrInt = Ht, window.lnCore.attrBool = At, window.lnCore.attrList = Qe, window.lnCore.attrEnum = Un, window.lnCore.attrFloat = zn, window.lnCore.attrJson = Xe);
 function de(t, e) {
   if (!t[e.attribute]) {
     window.lnCore._persistSink && t.hasAttribute && t.hasAttribute("data-ln-persist") && window.lnCore._persistSink(t, e.selector);
@@ -504,7 +504,7 @@ function de(t, e) {
     }
   }
 }
-function Kn(t, e, n, d) {
+function jn(t, e, n, d) {
   if (t.nodeType !== 1) return;
   const m = e.indexOf("[") !== -1 || e.indexOf(".") !== -1 || e.indexOf("#") !== -1 ? e : "[" + e + "]", c = { selector: e, attribute: n, ComponentFn: d };
   if (t.matches && t.matches(m) && de(t, c), t.querySelectorAll) {
@@ -525,19 +525,19 @@ function we() {
       t[e]();
   }
 }
-function jn() {
+function Wn() {
   return typeof window < "u" && window.lnCore && window.lnCore._bootHolds || 0;
 }
 function ut(t) {
   typeof window < "u" ? (window.lnCore = window.lnCore || {}, window.lnCore._bootHolds = window.lnCore._bootHolds || 0, window.lnCore._bootQueue = window.lnCore._bootQueue || [], window.lnCore._bootHolds > 0 ? window.lnCore._bootQueue.push(t) : setTimeout(t, 0)) : t();
 }
-function Wn() {
+function Vn() {
   window.lnCore = window.lnCore || {};
   const t = window.lnCore._attrRegistry = window.lnCore._attrRegistry || { byAttr: /* @__PURE__ */ new Map(), reactive: [], persist: [] };
   return t.byReactive = t.byReactive || /* @__PURE__ */ new Map(), t.reactiveWildcard = t.reactiveWildcard || [], t;
 }
-function Vn(t) {
-  const e = Wn(), n = t.observed || [];
+function $n(t) {
+  const e = Vn(), n = t.observed || [];
   for (let d = 0; d < n.length; d++) {
     const p = n[d];
     e.byAttr.has(p) || e.byAttr.set(p, []), e.byAttr.get(p).push(t);
@@ -562,7 +562,7 @@ function Vn(t) {
   }
   t.persist && e.persist.push(t);
 }
-function sn(t, e, n, d) {
+function an(t, e, n, d) {
   for (let p = 0; p < t.length; p++) {
     const m = t[p];
     if (!e[m.attribute]) continue;
@@ -571,19 +571,19 @@ function sn(t, e, n, d) {
   }
 }
 function tr(t) {
-  const e = t.attributeName, n = e.indexOf("data-ln-") === 0, d = Wn(), p = d.byAttr.get(e), m = pe() && d.byDeclaredAttr && d.byDeclaredAttr.has(e);
+  const e = t.attributeName, n = e.indexOf("data-ln-") === 0, d = Vn(), p = d.byAttr.get(e), m = pe() && d.byDeclaredAttr && d.byDeclaredAttr.has(e);
   if (!n && !p && !m)
     return;
   const c = t.target;
   if (t.oldValue !== c.getAttribute(e)) {
-    if (m && ze(c)) {
+    if (m && Ke(c)) {
       const u = d.byDeclaredAttr.get(e), h = c.getAttribute(e);
       for (let l = 0; l < u.length; l++)
-        zn(u[l].spec, h, e, u[l].componentTag, c);
+        Kn(u[l].spec, h, e, u[l].componentTag, c);
     }
     if (window.lnCore._debugSink && (n || p) && window.lnCore._debugSink("attr", e, c, { oldValue: t.oldValue, newValue: c.getAttribute(e) }), n) {
       const u = d.byReactive.get(e);
-      u && sn(u, c, e, t.oldValue), d.reactiveWildcard.length && sn(d.reactiveWildcard, c, e, t.oldValue);
+      u && an(u, c, e, t.oldValue), d.reactiveWildcard.length && an(d.reactiveWildcard, c, e, t.oldValue);
     }
     if (p)
       for (let u = 0; u < p.length; u++) {
@@ -592,11 +592,11 @@ function tr(t) {
           h.handler(c, e, t.oldValue);
           continue;
         }
-        h.onAttributeChange && c[h.attribute] ? h.onAttributeChange(c, e) : (Kn(c, h.selector, h.attribute, h.ComponentFn), h.onInit && h.onInit(c));
+        h.onAttributeChange && c[h.attribute] ? h.onAttributeChange(c, e) : (jn(c, h.selector, h.attribute, h.ComponentFn), h.onInit && h.onInit(c));
       }
   }
 }
-function $n() {
+function Gn() {
   window.lnCore = window.lnCore || {}, !window.lnCore._attrObserverBound && (window.lnCore._attrObserverBound = !0, ft(function() {
     new MutationObserver(function(e) {
       for (let n = 0; n < e.length; n++)
@@ -612,13 +612,13 @@ function $n() {
     });
   }, "ln-core"));
 }
-function Xe() {
+function Ye() {
   return window.lnCore = window.lnCore || {}, window.lnCore._lifecycleRegistry = window.lnCore._lifecycleRegistry || [];
 }
-function Ye() {
+function Je() {
   return window.lnCore = window.lnCore || {}, window.lnCore._subtreeRegistry = window.lnCore._subtreeRegistry || [];
 }
-function an(t, e) {
+function ln(t, e) {
   if (!document.contains(t))
     if (e.attribute) {
       const n = t[e.attribute];
@@ -631,8 +631,8 @@ function an(t, e) {
       delete t[e.attribute];
     } else e.onDestroy && e.onDestroy(t);
 }
-function Gn(t) {
-  const e = Xe();
+function Qn(t) {
+  const e = Ye();
   if (!e.length) return;
   const n = t.target;
   if (n) {
@@ -640,7 +640,7 @@ function Gn(t) {
     if (p && (p.isContentEditable || p.closest && p.closest('[contenteditable]:not([contenteditable="false"])')))
       return;
   }
-  const d = Ye();
+  const d = Je();
   if (t.target && d.length)
     for (let p = 0; p < d.length; p++) {
       const m = d[p], c = m.query, u = t.target.nodeType === 1 ? t.target.matches && t.target.matches(c) ? t.target : t.target.closest ? t.target.closest(c) : null : t.target.parentElement && t.target.parentElement.closest ? t.target.parentElement.closest(c) : null;
@@ -665,21 +665,21 @@ function Gn(t) {
     const c = !!(m.firstElementChild || m.children && m.children.length);
     for (let u = 0; u < e.length; u++) {
       const h = e[u], l = h.query;
-      if (l && (m.matches && m.matches(l) && an(m, h), c && m.querySelectorAll)) {
+      if (l && (m.matches && m.matches(l) && ln(m, h), c && m.querySelectorAll)) {
         const _ = m.querySelectorAll(l);
-        for (let v = 0; v < _.length; v++) an(_[v], h);
+        for (let v = 0; v < _.length; v++) ln(_[v], h);
       }
     }
   }
 }
-function Qn() {
+function Xn() {
   window.lnCore = window.lnCore || {}, !window.lnCore._lifecycleObserverBound && (window.lnCore._lifecycleObserverBound = !0, ft(function() {
     const t = new MutationObserver(function(e) {
       for (let n = 0; n < e.length; n++) {
         const d = e[n];
         if (d.type === "childList")
           try {
-            Gn(d);
+            Qn(d);
           } catch (p) {
             console.error("[ln-core] lifecycle handler failed", d.target, p);
           }
@@ -691,7 +691,7 @@ function Qn() {
     });
   }, "ln-core"));
 }
-function Xn(t) {
+function Yn(t) {
   if (typeof window > "u") return t();
   window.lnCore = window.lnCore || {};
   const e = window.lnCore._lifecycleObserver;
@@ -701,7 +701,7 @@ function Xn(t) {
     const p = n[d];
     if (p.type === "childList")
       try {
-        Gn(p);
+        Qn(p);
       } catch (m) {
         console.error("[ln-core] lifecycle handler failed", p.target, m);
       }
@@ -717,22 +717,22 @@ function Xn(t) {
   }
 }
 function qt(t, e) {
-  Vn({ observed: t, handler: e }), $n();
+  $n({ observed: t, handler: e }), Gn();
 }
-function Jt(t) {
-  Xe().push(t), t.onSubtreeChange && t.query && Ye().push(t), Qn();
+function Zt(t) {
+  Ye().push(t), t.onSubtreeChange && t.query && Je().push(t), Xn();
 }
 function B(t, e, n, d, p = {}) {
   const m = p.extraAttributes || [], c = p.onAttributeChange || null, u = p.onSubtreeChange || null, h = p.onInit || null, l = p.onAttrChange || null, _ = p.effects || null, v = p.attributes || null, b = v ? Yi(v) : _, f = v ? new Set(Object.keys(v)) : null, o = p.persist || null;
   function s(w) {
     const E = w || document.body;
-    if (Kn(E, t, e, n), v && pe())
+    if (jn(E, t, e, n), v && pe())
       for (const S in v) {
         const A = v[S], C = Array.from(E.querySelectorAll("[" + S + "]"));
         E.matches && E.matches("[" + S + "]") && C.push(E);
         for (let T = 0; T < C.length; T++) {
           const x = C[T];
-          ze(x) && zn(A, x.getAttribute(S), S, d, x);
+          Ke(x) && Kn(A, x.getAttribute(S), S, d, x);
         }
       }
     h && h(E);
@@ -745,7 +745,7 @@ function B(t, e, n, d, p = {}) {
       i.push(E[1]);
   } else
     i.push(t);
-  Vn({
+  $n({
     selector: t,
     attribute: e,
     componentTag: d,
@@ -758,7 +758,7 @@ function B(t, e, n, d, p = {}) {
     effects: b,
     declared: f,
     persist: o
-  }), $n();
+  }), Gn();
   const g = t.indexOf("[") !== -1 || t.indexOf(".") !== -1 || t.indexOf("#") !== -1, r = p.subtreeQuery || (g ? t : "[" + t + "]"), y = {
     selector: t,
     attribute: e,
@@ -767,9 +767,9 @@ function B(t, e, n, d, p = {}) {
     onSubtreeChange: u,
     query: r
   };
-  Xe().push(y), u && r && Ye().push(y), Qn(), window[e] = s, typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.registerComponent = B, window.lnCore.observeLifecycle = Jt, window.lnCore.withoutLifecycle = Xn);
+  Ye().push(y), u && r && Je().push(y), Xn(), window[e] = s, typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.registerComponent = B, window.lnCore.observeLifecycle = Zt, window.lnCore.withoutLifecycle = Yn);
   function a() {
-    jn() > 0 ? ut(function() {
+    Wn() > 0 ? ut(function() {
       s(document.body);
     }) : s(document.body);
   }
@@ -800,7 +800,7 @@ function Ut(t, e) {
     }));
   };
 }
-function Yn(t) {
+function Jn(t) {
   t = t || {};
   let e = t.windowSize > 0 ? t.windowSize : 1e3, n = t.pageSize > 0 ? t.pageSize : 200, d = t.threshold != null ? t.threshold : 25, p = t.fetchDebounce != null ? t.fetchDebounce : 120;
   const m = typeof t.requestPage == "function" ? t.requestPage : function() {
@@ -859,14 +859,14 @@ function Yn(t) {
       let I = -1;
       for (let q = T; q <= x; q++) {
         const D = q * n, N = Math.min(n, _ - D);
-        let M = !1;
+        let F = !1;
         const H = Math.max(D, A), U = Math.min(D + N, C);
         for (let G = H; G < U; G++)
           if (!u.has(G)) {
-            M = !0;
+            F = !0;
             break;
           }
-        if (M && !l.has(D)) {
+        if (F && !l.has(D)) {
           I = D;
           break;
         }
@@ -932,11 +932,11 @@ function Yn(t) {
     }
   };
 }
-function Jn(t) {
+function Zn(t) {
   return (t || "").replace(/^#/, "");
 }
-function Qt(t) {
-  const e = t === void 0 ? location.hash : t, n = {}, d = Jn(e);
+function Xt(t) {
+  const e = t === void 0 ? location.hash : t, n = {}, d = Zn(e);
   if (!d) return n;
   const p = d.split("&");
   for (let m = 0; m < p.length; m++) {
@@ -954,20 +954,20 @@ function Qt(t) {
 }
 function at(t) {
   if (!t) return null;
-  const e = Qt();
+  const e = Xt();
   return t in e ? e[t] : null;
 }
 function mt(t, e) {
   if (!t) return;
-  const n = Qt();
+  const n = Xt();
   e == null ? delete n[t] : n[t] = String(e);
   const p = Object.keys(n).map(function(m) {
     const c = n[m];
     return c === "" ? m : m + ":" + encodeURIComponent(c);
   }).join("&");
-  Jn(location.hash) !== p && (location.hash = p);
+  Zn(location.hash) !== p && (location.hash = p);
 }
-function Je(t) {
+function Ze(t) {
   return t.button === 1 || t.ctrlKey || t.metaKey || t.shiftKey ? !1 : (t.preventDefault(), !0);
 }
 function vt(t, e) {
@@ -977,13 +977,13 @@ function vt(t, e) {
   const d = t.getAttribute("data-ln-sort") || t.getAttribute("data-ln-search-for") || t.getAttribute("data-ln-search") || t.getAttribute("data-ln-filter") || t.id;
   return d ? e ? d + "-" + e : d : e || null;
 }
-function Zn(t, e) {
+function ti(t, e) {
   return !e || e === "none" || t === null || t === void 0 ? null : String(t) + "." + e;
 }
 function xe(t) {
   return !t || typeof t != "string" ? null : t.endsWith(".asc") ? { fieldOrColumn: t.slice(0, -4), direction: "asc" } : t.endsWith(".desc") ? { fieldOrColumn: t.slice(0, -5), direction: "desc" } : null;
 }
-function ti(t, e) {
+function ei(t, e) {
   return !t || !Array.isArray(e) || e.length === 0 ? null : t + ":" + e.map(encodeURIComponent).join(",");
 }
 function Ie(t) {
@@ -999,7 +999,7 @@ function Ie(t) {
   }).filter(Boolean) : [];
   return { key: n, values: p };
 }
-typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.hashParse = Qt, window.lnCore.hashGet = at, window.lnCore.hashSet = mt, window.lnCore.hashLinkClick = Je, window.lnCore.resolveHashNamespace = vt, window.lnCore.hashSortEncode = Zn, window.lnCore.hashSortDecode = xe, window.lnCore.hashFilterEncode = ti, window.lnCore.hashFilterDecode = Ie);
+typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.hashParse = Xt, window.lnCore.hashGet = at, window.lnCore.hashSet = mt, window.lnCore.hashLinkClick = Ze, window.lnCore.resolveHashNamespace = vt, window.lnCore.hashSortEncode = ti, window.lnCore.hashSortDecode = xe, window.lnCore.hashFilterEncode = ei, window.lnCore.hashFilterDecode = Ie);
 function er(t) {
   return (t || "").replace(/^\?/, "");
 }
@@ -1030,7 +1030,7 @@ function kt(t, e) {
   const d = t.getAttribute("data-ln-sort") || t.getAttribute("data-ln-search-for") || t.getAttribute("data-ln-search") || t.getAttribute("data-ln-filter") || t.id;
   return d ? e ? d + "_" + e : d : e || null;
 }
-function ei(t, e) {
+function ni(t, e) {
   return !e || e === "none" || t === null || t === void 0 ? null : String(t) + "." + e;
 }
 function Re(t, e) {
@@ -1049,7 +1049,7 @@ function Re(t, e) {
   }
   return null;
 }
-function ni(t) {
+function ii(t) {
   return !Array.isArray(t) || t.length === 0 ? null : t.map(encodeURIComponent).join(",");
 }
 function De(t) {
@@ -1061,7 +1061,7 @@ function De(t) {
     }
   }).filter(Boolean);
 }
-typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.queryParse = qe, window.lnCore.queryGet = It, window.lnCore.querySet = be, window.lnCore.resolveQueryParam = kt, window.lnCore.querySortEncode = ei, window.lnCore.querySortDecode = Re, window.lnCore.queryFilterEncode = ni, window.lnCore.queryFilterDecode = De);
+typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.queryParse = qe, window.lnCore.queryGet = It, window.lnCore.querySet = be, window.lnCore.resolveQueryParam = kt, window.lnCore.querySortEncode = ni, window.lnCore.querySortDecode = Re, window.lnCore.queryFilterEncode = ii, window.lnCore.queryFilterDecode = De);
 function ue(t, e, n, d) {
   const p = typeof d == "number" ? d : 4, m = window.innerWidth, c = window.innerHeight, u = e.width, h = e.height, l = (n || "bottom").split("-"), _ = l[0], v = l[1] === "start" || l[1] === "end" ? l[1] : "center", b = {
     top: ["top", "bottom", "right", "left"],
@@ -1095,26 +1095,26 @@ function Oe(t) {
   const m = t.offsetWidth, c = t.offsetHeight;
   return e.visibility = n, e.display = d, e.position = p, { width: m, height: c };
 }
-let $t = null;
-const nr = "ln-ashlar:storage-salt:v1", ln = 32768;
-function cn(t) {
+let Gt = null;
+const nr = "ln-ashlar:storage-salt:v1", cn = 32768;
+function dn(t) {
   let e = "";
   const n = t.byteLength;
-  for (let d = 0; d < n; d += ln)
+  for (let d = 0; d < n; d += cn)
     e += String.fromCharCode.apply(
       null,
-      t.subarray(d, Math.min(d + ln, n))
+      t.subarray(d, Math.min(d + cn, n))
     );
   return btoa(e);
 }
-function dn(t) {
+function un(t) {
   const e = atob(t), n = e.length, d = new Uint8Array(n);
   for (let p = 0; p < n; p++)
     d[p] = e.charCodeAt(p);
   return d;
 }
-function ii(t, e) {
-  let n = $t, d = {};
+function ri(t, e) {
+  let n = Gt, d = {};
   return typeof CryptoKey < "u" && t instanceof CryptoKey ? n = t : t && typeof t == "object" && (d = t, typeof CryptoKey < "u" && d.key instanceof CryptoKey && (n = d.key)), { key: n, options: d };
 }
 async function ir(t, e = {}) {
@@ -1151,23 +1151,23 @@ async function ir(t, e = {}) {
     ["encrypt", "decrypt"]
   );
 }
-async function un(t, e = {}) {
+async function fn(t, e = {}) {
   if (!t) {
-    $t = null;
+    Gt = null;
     return;
   }
   try {
     const n = e.method || "sha256";
-    $t = await ir(t, { ...e, method: n });
+    Gt = await ir(t, { ...e, method: n });
   } catch (n) {
-    throw console.error("[ln-core/crypto] Key derivation failed:", n), $t = null, n;
+    throw console.error("[ln-core/crypto] Key derivation failed:", n), Gt = null, n;
   }
 }
 function Mt() {
-  return $t;
+  return Gt;
 }
 async function rr(t, e, n) {
-  const { key: d } = ii(e);
+  const { key: d } = ri(e);
   if (t == null)
     return t;
   if (!d)
@@ -1182,15 +1182,15 @@ async function rr(t, e, n) {
       v: 1,
       alg: "AES-GCM",
       encrypted: !0,
-      iv: cn(m),
-      data: cn(new Uint8Array(u))
+      iv: dn(m),
+      data: dn(new Uint8Array(u))
     };
   } catch (p) {
     throw console.error("[ln-core/crypto] Encryption failed:", p), new Error("[ln-crypto] Encryption failed: " + (p && p.message ? p.message : String(p)));
   }
 }
 async function or(t, e, n) {
-  const { key: d, options: p } = ii(e), m = p.silent === !0;
+  const { key: d, options: p } = ri(e), m = p.silent === !0;
   if (!t || !t.encrypted)
     return t;
   if (!d) {
@@ -1204,7 +1204,7 @@ async function or(t, e, n) {
     throw new Error("[ln-crypto] Decryption failed: Malformed envelope (missing iv or data)");
   }
   try {
-    const c = new TextDecoder(), u = dn(t.iv), h = dn(t.data), l = await crypto.subtle.decrypt(
+    const c = new TextDecoder(), u = un(t.iv), h = un(t.data), l = await crypto.subtle.decrypt(
       { name: "AES-GCM", iv: u },
       d,
       h
@@ -1227,7 +1227,7 @@ function _t() {
   });
 }
 typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.uuid = _t);
-function ri(t, e = 100, n = 0) {
+function oi(t, e = 100, n = 0) {
   const d = parseFloat(String(t)) || 0, p = parseFloat(String(e)) || 100, m = parseFloat(String(n)) || 0, c = Math.max(m, Math.min(d, p)), u = p - m;
   let h = 0;
   return u > 0 && (h = (c - m) / u * 100), h = Math.max(0, Math.min(100, h)), {
@@ -1277,7 +1277,7 @@ function fe(t) {
   }
   return bt[e];
 }
-function oi(t, e, n) {
+function si(t, e, n) {
   if (t == null || typeof t != "string") return "";
   let d = t.trim();
   return d === "" ? "" : (d = d.replace(/[$€£¥]/g, ""), e && (d = d.split(e).join("")), d = d.replace(/\s/g, ""), n && n !== "." && (d = d.replace(n, ".")), d = d.replace(/[^\d.-]/g, ""), d);
@@ -1287,7 +1287,7 @@ function sr(t, e) {
   if (t == null || typeof t != "string") return NaN;
   const n = t.trim();
   if (n === "" || n === "-") return NaN;
-  const d = fe(e), p = oi(n, d.groupSep, d.decimalSep);
+  const d = fe(e), p = si(n, d.groupSep, d.decimalSep);
   if (p === "" || p === "-") return NaN;
   const m = parseFloat(p);
   return isNaN(m) ? NaN : m;
@@ -1313,11 +1313,11 @@ function rt(t, e, n = {}) {
   }
   return fe(e).fmt.format(t);
 }
-function ae(t) {
+function Wt(t) {
   return String(t || "").trim().toLowerCase();
 }
-function si(t) {
-  const e = ae(t);
+function Ne(t) {
+  const e = Wt(t);
   return e ? e.split(/\s+/).filter(Boolean) : [];
 }
 function ar(t) {
@@ -1336,7 +1336,7 @@ function ai(t, e) {
 function lr(t) {
   return !t || t.length === 0 ? "" : t.join(" ").replace(/\s+/g, " ").trim().toLowerCase();
 }
-function Ze(t, e) {
+function tn(t, e) {
   if (!e || e.length === 0) return !0;
   if (t == null) return !1;
   const n = String(t).trim().toLowerCase();
@@ -1502,7 +1502,7 @@ function fr(t) {
     }, m.addEventListener("ln-fill", this._onLnFill), m.addEventListener("reset", this._onReset), this;
   }
   p.prototype.fill = function(m) {
-    const c = We(this.dom, m);
+    const c = Ve(this.dom, m);
     for (let u = 0; u < c.length; u++) {
       const h = c[u], l = h.tagName === "SELECT" || h.type === "checkbox" || h.type === "radio";
       h.dispatchEvent(new Event(l ? "change" : "input", { bubbles: !0 }));
@@ -1531,7 +1531,7 @@ function fr(t) {
     attributes: n
   });
 })();
-const fn = {
+const hn = {
   required: "valueMissing",
   typeMismatch: "typeMismatch",
   tooShort: "tooShort",
@@ -1540,7 +1540,7 @@ const fn = {
   rangeUnderflow: "rangeUnderflow",
   rangeOverflow: "rangeOverflow"
 };
-function hn(t, e = 0) {
+function pn(t, e = 0) {
   return t ? !!(t.valid && e === 0) : e === 0;
 }
 function hr(t) {
@@ -1549,9 +1549,9 @@ function hr(t) {
 function pr(t, e) {
   const n = [];
   if (t) {
-    const d = Object.keys(fn);
+    const d = Object.keys(hn);
     for (let p = 0; p < d.length; p++) {
-      const m = d[p], c = fn[m];
+      const m = d[p], c = hn[m];
       t[c] && n.push(m);
     }
   }
@@ -1628,7 +1628,7 @@ function pr(t, e) {
     }
     return this._errorItems = null, null;
   }, u.prototype.validate = function() {
-    const h = this.dom, l = h.validity, _ = hn(l, this._customErrors.size), v = pr(l, this._customErrors), b = this._getErrorItems();
+    const h = this.dom, l = h.validity, _ = pn(l, this._customErrors.size), v = pr(l, this._customErrors), b = this._getErrorItems();
     if (b)
       for (let s = 0; s < b.length; s++) {
         const i = !v.includes(b[s].key);
@@ -1645,7 +1645,7 @@ function pr(t, e) {
         h[l].el.classList.contains("hidden") || h[l].el.classList.add("hidden");
   }, Object.defineProperty(u.prototype, "isValid", {
     get: function() {
-      return hn(this.dom.validity, this._customErrors.size);
+      return pn(this.dom.validity, this._customErrors.size);
     }
   }), u.prototype.destroy = function() {
     if (!this.dom[e]) return;
@@ -1672,7 +1672,7 @@ function pr(t, e) {
       const s = o.getAttribute("href");
       if (s && s.includes("#")) continue;
       const i = function(g) {
-        if (!On(g, o)) return;
+        if (!Nn(g, o)) return;
         const r = g.target.closest(d);
         if (r && r !== o && o.contains(r)) return;
         g.preventDefault();
@@ -1750,8 +1750,8 @@ function pr(t, e) {
         if (q && q.trim())
           try {
             D = JSON.parse(q);
-          } catch (M) {
-            N = M;
+          } catch (F) {
+            N = F;
           }
         return { ok: x, status: I, data: D, parseError: N };
       });
@@ -1788,7 +1788,7 @@ function pr(t, e) {
   }
   function v() {
     ft(function() {
-      Jt({
+      Zt({
         onInit: function(f) {
           if (m(f), !f.hasAttribute(t)) {
             for (const s of f.querySelectorAll("[" + t + "]"))
@@ -1828,19 +1828,19 @@ function mr(t, { isHydration: e = !1, hasPrimaryRegion: n = !1, primaryMatch: d 
   const h = c.find((l) => l.regionKey === "__primary__") || c[0] || null;
   return { notFound: p, clears: m, swaps: c, owner: h };
 }
-function Gt(t) {
+function Qt(t) {
   if (!t || typeof t != "string") return "";
   let e = t.trim().replace(/\/+$/, "");
   return !e || e === "/" ? "" : e.startsWith("/") ? e : "/" + e;
 }
 function gr(t, e) {
-  const n = Gt(e);
+  const n = Qt(e);
   if (!n) return t && t.replace(/\/+$/, "") || "/";
   const d = (t || "/").replace(/\/+$/, "") || "/";
   return d === n ? "/" : d.startsWith(n + "/") ? d.slice(n.length).replace(/\/+$/, "") || "/" : d;
 }
 function li(t, e) {
-  const n = Gt(e);
+  const n = Qt(e);
   if (!n) return t || "/";
   const d = t || "/", p = d.indexOf("#"), m = p !== -1 ? d.slice(0, p) : d, c = p !== -1 ? d.slice(p) : "", u = m.indexOf("?"), h = u !== -1 ? m.slice(0, u) : m, l = u !== -1 ? m.slice(u) : "";
   let _;
@@ -1854,33 +1854,33 @@ function li(t, e) {
   }
   return _ + l + c;
 }
-function Ne() {
+function Me() {
   if (typeof document > "u") return "";
   const t = document.querySelector("[data-ln-outlet]") || document.querySelector("[data-ln-router-base]");
   if (t && t.hasAttribute("data-ln-router-base"))
-    return Gt(t.getAttribute("data-ln-router-base"));
+    return Qt(t.getAttribute("data-ln-router-base"));
   const e = document.querySelector("base[href]");
   if (e)
     try {
       const n = new URL(e.getAttribute("href"), window.location.origin);
-      return Gt(n.pathname);
+      return Qt(n.pathname);
     } catch {
-      return Gt(e.getAttribute("href"));
+      return Qt(e.getAttribute("href"));
     }
   return "";
 }
 const ci = {
   navigate: function(t) {
-    Xt(t, { historyAction: "push" });
+    Yt(t, { historyAction: "push" });
   },
   replace: function(t) {
-    Xt(t, { historyAction: "replace" });
+    Yt(t, { historyAction: "replace" });
   },
   base: function() {
-    return Ne();
+    return Me();
   },
   toUrl: function(t) {
-    return li(t, Ne());
+    return li(t, Me());
   },
   current: function() {
     return he === null ? null : {
@@ -1893,7 +1893,7 @@ const ci = {
       regions: ui
     };
   }
-}, tn = "data-ln-route", di = "lnRoute";
+}, en = "data-ln-route", di = "lnRoute";
 typeof window < "u" && (window.lnRouter = ci);
 function Ee(t) {
   wi(t), vi(t), gt.size > 0 && yi();
@@ -1906,13 +1906,13 @@ const _r = {
   "data-ln-router-base": { type: "string", description: 'Base URL prefix for subdirectory routing (e.g. "/spa")' },
   "data-ln-router-hydrate": { type: "boolean", fallback: !1, description: "Hydrate existing DOM content on initial router boot" }
 }, gt = /* @__PURE__ */ new Map(), Ae = /* @__PURE__ */ new WeakMap();
-let ui = /* @__PURE__ */ new Map(), pn = !1, he = null, fi = null, hi = "", pi = {}, mi = {}, gi = null, Me = !1;
-function mn(t, e, n) {
-  Me ? queueMicrotask(function() {
+let ui = /* @__PURE__ */ new Map(), mn = !1, he = null, fi = null, hi = "", pi = {}, mi = {}, gi = null, Fe = !1;
+function gn(t, e, n) {
+  Fe ? queueMicrotask(function() {
     L(t, e, n);
   }) : L(t, e, n);
 }
-function en(t) {
+function nn(t) {
   try {
     const u = new URL(t, window.location.origin);
     t = u.pathname + u.search + u.hash;
@@ -1925,7 +1925,7 @@ function en(t) {
     for (const [h, l] of u.entries())
       p[h] = l;
   }
-  const m = Ne();
+  const m = Me();
   return { path: gr(n, m), query: p, base: m };
 }
 function _i(t, e) {
@@ -1978,7 +1978,7 @@ function bi(t, e) {
   }
   return null;
 }
-function Fe(t, e = {}) {
+function Pe(t, e = {}) {
   const n = e.warn !== !1;
   if (t !== "__primary__") {
     const p = document.getElementById(t);
@@ -1987,7 +1987,7 @@ function Fe(t, e = {}) {
   const d = document.querySelector("[data-ln-outlet]") || document.querySelector("main");
   return !d && n && console.warn("[ln-router] Default outlet (element with [data-ln-outlet] or <main>) not found in DOM"), d;
 }
-function gn(t) {
+function _n(t) {
   if (!t) return;
   const e = Array.from(t.querySelectorAll("*")), n = [t].concat(e);
   for (const p of n)
@@ -2009,13 +2009,13 @@ function gn(t) {
       }
   }
 }
-function Xt(t, e = {}) {
-  const { path: n, query: d, base: p } = en(t), m = li(t, p), c = /* @__PURE__ */ new Map();
+function Yt(t, e = {}) {
+  const { path: n, query: d, base: p } = nn(t), m = li(t, p), c = /* @__PURE__ */ new Map();
   for (const [o, s] of gt)
     c.set(o, bi(n, s.sorted));
-  const u = c.get("__primary__") || null, h = Fe("__primary__", { warn: !!u }), l = gt.has("__primary__"), _ = [];
+  const u = c.get("__primary__") || null, h = Pe("__primary__", { warn: !!u }), l = gt.has("__primary__"), _ = [];
   for (const [o, s] of c) {
-    const i = o === "__primary__" ? h : Fe(o, { warn: !1 }), g = !i && !!(u && u.route && u.route.templateNode && u.route.templateNode.content && u.route.templateNode.content.querySelector("#" + CSS.escape(o)));
+    const i = o === "__primary__" ? h : Pe(o, { warn: !1 }), g = !i && !!(u && u.route && u.route.templateNode && u.route.templateNode.content && u.route.templateNode.content.querySelector("#" + CSS.escape(o)));
     !i && !g && s && console.warn(`[ln-router] Explicit target element #${o} not found in DOM`), _.push({
       regionKey: o,
       match: s,
@@ -2033,7 +2033,7 @@ function Xt(t, e = {}) {
     primaryMatch: u
   });
   if (v.notFound) {
-    mn(document.body, "ln-router:not-found", { path: n });
+    gn(document.body, "ln-router:not-found", { path: n });
     return;
   }
   if (W(h || document.body, "ln-router:before-navigate", {
@@ -2046,13 +2046,13 @@ function Xt(t, e = {}) {
   e.historyAction === "push" ? window.history.pushState(null, "", m) : e.historyAction === "replace" && window.history.replaceState(null, "", m);
   const f = function() {
     for (const o of v.clears)
-      gn(o.targetEl), o.targetEl.replaceChildren(), Ae.delete(o.targetEl);
+      _n(o.targetEl), o.targetEl.replaceChildren(), Ae.delete(o.targetEl);
     for (const o of v.swaps) {
       if ((o.isPending || !o.targetEl || !document.contains(o.targetEl)) && (o.targetEl = o.regionKey === "__primary__" ? h : document.getElementById(o.regionKey)), !o.targetEl) {
         console.warn(`[ln-router] Target element #${o.regionKey} could not be resolved`);
         continue;
       }
-      if (o.skipMount || (gn(o.targetEl), o.targetEl.replaceChildren(o.match.route.templateNode.content.cloneNode(!0))), Ae.set(o.targetEl, o.match.route.templateNode), v.owner && o.regionKey === v.owner.regionKey) {
+      if (o.skipMount || (_n(o.targetEl), o.targetEl.replaceChildren(o.match.route.templateNode.content.cloneNode(!0))), Ae.set(o.targetEl, o.match.route.templateNode), v.owner && o.regionKey === v.owner.regionKey) {
         if (o.match.route.title) {
           let s = o.match.route.title;
           if (o.match.params)
@@ -2066,7 +2066,7 @@ function Xt(t, e = {}) {
           s ? (s.setAttribute("tabindex", "-1"), s.focus()) : o.targetEl.focus(), o.regionKey === "__primary__" && o.targetEl.scrollIntoView({ block: "start", behavior: "instant" });
         }
       }
-      mn(o.targetEl, "ln-router:navigated", {
+      gn(o.targetEl, "ln-router:navigated", {
         path: n,
         fullPath: m,
         base: p,
@@ -2085,11 +2085,11 @@ function Xt(t, e = {}) {
 }
 function br(t) {
   const e = t.target.closest("a");
-  if (!e || !On(t, e)) return;
-  const n = e.getAttribute("href"), { path: d } = en(n);
+  if (!e || !Nn(t, e)) return;
+  const n = e.getAttribute("href"), { path: d } = nn(n);
   for (const p of gt.values())
     if (bi(d, p.sorted)) {
-      t.preventDefault(), Xt(n, { historyAction: "push" });
+      t.preventDefault(), Yt(n, { historyAction: "push" });
       return;
     }
 }
@@ -2105,21 +2105,21 @@ function yr(t, e) {
 function vr() {
   const t = window.location.pathname + window.location.search, e = ci.current();
   if (e && e.path != null) {
-    const n = en(t);
+    const n = nn(t);
     if (e.path === n.path && yr(e.query, n.query))
       return;
   }
-  Xt(t, { historyAction: "skip" });
+  Yt(t, { historyAction: "skip" });
 }
 function yi() {
-  pn || (pn = !0, ft(function() {
-    document.addEventListener("click", br), window.addEventListener("popstate", vr), Me = !0;
+  mn || (mn = !0, ft(function() {
+    document.addEventListener("click", br), window.addEventListener("popstate", vr), Fe = !0;
     const t = window.location.pathname + window.location.search + window.location.hash;
-    Xt(t, { historyAction: "replace", isHydration: !0 }), Me = !1;
+    Yt(t, { historyAction: "replace", isHydration: !0 }), Fe = !1;
   }, "ln-router"));
 }
 function vi(t) {
-  const e = t.getAttribute(tn);
+  const e = t.getAttribute(en);
   if (!e) return;
   const n = t.getAttribute("data-ln-route-target") || null;
   if (n === "__primary__") {
@@ -2139,11 +2139,11 @@ function vi(t) {
     target: n,
     title: m,
     templateNode: t
-  }, h = Fe(d);
+  }, h = Pe(d);
   h && h.contains(t) && console.warn(`[ln-router] Route template with pattern "${e}" is declared inside its own outlet element:`, t), p.routes.set(e, u), p.sorted = Array.from(p.routes.values()).sort(_i);
 }
 function wi(t) {
-  const e = t.getAttribute(tn);
+  const e = t.getAttribute(en);
   if (!e) return;
   const d = t.getAttribute("data-ln-route-target") || null || "__primary__", p = gt.get(d);
   p && (p.routes.delete(e), p.sorted = Array.from(p.routes.values()).sort(_i), p.routes.size === 0 && gt.delete(d));
@@ -2154,7 +2154,7 @@ function Ei(t) {
 Ei.prototype.destroy = function() {
   wi(this.dom), delete this.dom[di];
 };
-B(tn, di, Ei, "ln-router", {
+B(en, di, Ei, "ln-router", {
   attributes: _r,
   onInit: function() {
     gt.size > 0 && yi();
@@ -2191,7 +2191,7 @@ B(tn, di, Ei, "ln-router", {
     c || (c = function(v) {
       if (xt(v)) return;
       const b = v.target.closest("[" + n + "]");
-      if (!b || Ke(b)) return;
+      if (!b || je(b)) return;
       const f = b.getAttribute(n);
       if (!f) return;
       const o = document.getElementById(f);
@@ -2255,13 +2255,13 @@ B(tn, di, Ei, "ln-router", {
       }
       b.isOpen = !0, document.body.classList.add("ln-modal-open"), typeof v.showModal == "function" && v.showModal();
       const g = v.querySelector("[autofocus]");
-      if (g && Vt(g))
+      if (g && $t(g))
         g.focus();
       else {
-        const r = v.querySelectorAll('input:not([disabled]):not([type="hidden"]), textarea:not([disabled]), select:not([disabled])'), y = Array.prototype.find.call(r, Vt);
+        const r = v.querySelectorAll('input:not([disabled]):not([type="hidden"]), textarea:not([disabled]), select:not([disabled])'), y = Array.prototype.find.call(r, $t);
         if (y) y.focus();
         else {
-          const a = v.querySelectorAll("a[href], button:not([disabled])"), w = Array.prototype.find.call(a, Vt);
+          const a = v.querySelectorAll("a[href], button:not([disabled])"), w = Array.prototype.find.call(a, $t);
           w && w.focus();
         }
       }
@@ -2291,11 +2291,11 @@ B(tn, di, Ei, "ln-router", {
     if (m.ctrlKey || m.metaKey || m.button === 1) return;
     const c = m.target.closest('a[href^="#"]');
     if (!c) return;
-    const u = c.getAttribute("href"), h = Qt(u);
+    const u = c.getAttribute("href"), h = Xt(u);
     for (const l in h) {
       const _ = document.getElementById(l);
       if (_ && _.lnModal) {
-        if (!Je(m)) return;
+        if (!Ze(m)) return;
         mt(l, h[l]), _.lnModal.isOpen || L(_, "ln-modal:request-open", {});
         return;
       }
@@ -2304,7 +2304,7 @@ B(tn, di, Ei, "ln-router", {
   function d() {
     const m = location.hash;
     if (!m) return;
-    const c = Qt(m);
+    const c = Xt(m);
     for (const u in c) {
       const h = document.getElementById(u);
       h && h.lnModal && !h.lnModal.isOpen && L(h, "ln-modal:request-open", {});
@@ -2402,7 +2402,7 @@ function wr(t, e) {
           v._setDisplayRaw("");
         v.dom.dispatchEvent(new Event("input", { bubbles: !0 }));
       }
-    }), Ve(_, p, {
+    }), $e(_, p, {
       get: function() {
         return p.get.call(_);
       },
@@ -2487,7 +2487,7 @@ function wr(t, e) {
     for (let C = 0; C < b; C++)
       /[0-9]/.test(v[C]) && f++;
     const o = J(_), s = fe(o);
-    let i = v, g = oi(v, s.groupSep, s.decimalSep), r = parseFloat(g);
+    let i = v, g = si(v, s.groupSep, s.decimalSep), r = parseFloat(g);
     if (isNaN(r)) {
       this._setHiddenRaw(""), L(_, "ln-number:input", { value: NaN, formatted: v });
       return;
@@ -2578,7 +2578,7 @@ function wr(t, e) {
     onSubtreeChange: l
   });
 })();
-const Pe = /^(short|medium|long)(\s+datetime)?$/, Er = {
+const Be = /^(short|medium|long)(\s+datetime)?$/, Er = {
   short: { dateStyle: "short" },
   medium: { dateStyle: "medium" },
   long: { dateStyle: "long" },
@@ -2587,7 +2587,7 @@ const Pe = /^(short|medium|long)(\s+datetime)?$/, Er = {
   "long datetime": { dateStyle: "long", timeStyle: "short" }
 };
 function Ar(t) {
-  return !t || t === "" ? { dateStyle: "medium" } : String(t).trim().match(Pe) ? Er[t.trim()] : null;
+  return !t || t === "" ? { dateStyle: "medium" } : String(t).trim().match(Be) ? Er[t.trim()] : null;
 }
 function jt(t) {
   if (!t || typeof t != "string") return null;
@@ -2658,7 +2658,7 @@ function Se(t, e, n, d) {
     return f[o] !== void 0 ? f[o] : o;
   });
 }
-function ne(t, e, n, d) {
+function ie(t, e, n, d) {
   if (!t || !(t instanceof Date) || isNaN(t.getTime())) return "";
   const p = Ar(e);
   if (p)
@@ -2734,8 +2734,8 @@ function ne(t, e, n, d) {
       for (let A = 0; A < S.length; A++) {
         const C = S[A].getAttribute("data-ln-date-dict");
         if (C) {
-          const T = $e(S[A], "data-ln-date-dict-key");
-          T["months-long"] && (T.monthsLong = T["months-long"].split(",").map((x) => x.trim())), T["months-short"] && (T.monthsShort = T["months-short"].split(",").map((x) => x.trim())), Bn(C, T);
+          const T = Ge(S[A], "data-ln-date-dict-key");
+          T["months-long"] && (T.monthsLong = T["months-long"].split(",").map((x) => x.trim())), T["months-short"] && (T.monthsShort = T["months-short"].split(",").map((x) => x.trim())), Hn(C, T);
         }
       }
     }
@@ -2756,7 +2756,7 @@ function ne(t, e, n, d) {
           A && c(o, S, A);
         } else S === "" && u(o);
       }
-    }), Ve(f, p, {
+    }), $e(f, p, {
       get: function() {
         return p.get.call(f);
       },
@@ -2771,7 +2771,7 @@ function ne(t, e, n, d) {
         }
         const C = it(S) || jt(S);
         if (C) {
-          const T = Ft(C), x = f.getAttribute(t) || "", I = J(f), q = Tt(I), D = ne(C, x, I, q);
+          const T = Ft(C), x = f.getAttribute(t) || "", I = J(f), q = Tt(I), D = ie(C, x, I, q);
           A(D), c(o, T, C, D);
         } else
           A(String(S)), u(o);
@@ -2793,7 +2793,7 @@ function ne(t, e, n, d) {
         const C = it(o._lastISO);
         if (C) {
           const T = o.dom.getAttribute(t) || "", x = J(o.dom), I = Tt(x);
-          if (S === ne(C, T, x, I)) return;
+          if (S === ie(C, T, x, I)) return;
         }
       }
       const A = jt(S);
@@ -2831,7 +2831,7 @@ function ne(t, e, n, d) {
   v.prototype._initTextElement = function() {
     const f = this.dom, o = f.getAttribute("data-ln-value"), s = f.getAttribute("data-ln-date"), i = f.getAttribute("datetime");
     let g = null;
-    f.tagName === "TIME" && i !== null && i !== "" ? g = i : o !== null && o !== "" ? g = o : i !== null && i !== "" ? g = i : s !== null && s !== "" && s !== "true" && !Pe.test(s) ? g = s : g = f.textContent.trim();
+    f.tagName === "TIME" && i !== null && i !== "" ? g = i : o !== null && o !== "" ? g = o : i !== null && i !== "" ? g = i : s !== null && s !== "" && s !== "true" && !Be.test(s) ? g = s : g = f.textContent.trim();
     const r = it(g) || jt(g);
     if (r && !isNaN(r.getTime())) {
       const y = Ft(r);
@@ -2845,9 +2845,9 @@ function ne(t, e, n, d) {
         let s = this.dom.getAttribute("data-ln-date-format");
         if (!s) {
           const y = this.dom.getAttribute("data-ln-date");
-          y && Pe.test(y) && (s = y);
+          y && Be.test(y) && (s = y);
         }
-        const i = J(this.dom), g = Tt(i), r = ne(f, s || "medium", i, g);
+        const i = J(this.dom), g = Tt(i), r = ie(f, s || "medium", i, g);
         this._formattedText = r, this.dom.textContent !== r && (this.dom.textContent = r);
       }
     }
@@ -2864,7 +2864,7 @@ function ne(t, e, n, d) {
     p.set.call(this._hidden, f);
   }, v.prototype._displayFormatted = function(f) {
     const o = this.dom.getAttribute(t) || "", s = J(this.dom), i = Tt(s);
-    this._isFormatting = !0, this.dom.value = ne(f, o, s, i), this._isFormatting = !1;
+    this._isFormatting = !0, this.dom.value = ie(f, o, s, i), this._isFormatting = !1;
   }, Object.defineProperty(v.prototype, "value", {
     get: function() {
       return this.isTextElement ? this._rawValue || "" : p.get.call(this._hidden);
@@ -3054,7 +3054,7 @@ function ne(t, e, n, d) {
   }
   ji(m);
 })();
-function _n(t, e, n, d) {
+function bn(t, e, n, d) {
   const p = (t || "").toLowerCase().trim();
   if (p) return p;
   if ((e || "").toUpperCase() !== "A") return "";
@@ -3072,7 +3072,7 @@ function _n(t, e, n, d) {
   const l = u[u.length - 1] || "", _ = l.indexOf(":");
   return (_ > 0 ? l.slice(_ + 1) : l).toLowerCase().trim();
 }
-function bn(t, e) {
+function yn(t, e) {
   if (!Array.isArray(t) || t.length === 0)
     return { hashEnabled: !1, warning: null };
   const n = t.filter(
@@ -3083,7 +3083,7 @@ function bn(t, e) {
     warning: null
   };
 }
-function yn(t, e, n) {
+function vn(t, e, n) {
   const d = (t || "").toLowerCase().trim();
   return d && Array.isArray(e) && e.includes(d) ? d : (n || "").toLowerCase().trim();
 }
@@ -3114,10 +3114,10 @@ function yn(t, e, n) {
     const h = this.tabs.map((v) => ({
       tagName: v.tagName,
       href: v.getAttribute("href")
-    })), l = bn(h, this.nsKey);
+    })), l = yn(h, this.nsKey);
     this.hashEnabled = l.hashEnabled, l.warning === "mixed" ? console.warn('[ln-tabs] Mixed <a href="#…"> and <button> triggers in one group — using persist mode. Pick one: anchors for URL hash, buttons for localStorage persist.', this.dom) : l.warning === "missing-namespace" && console.warn("[ln-tabs] Anchor triggers need a hash namespace — add id or data-ln-tabs-key to the wrapper. Falling back to non-hash mode.", this.dom), this.mapTabs = {}, this.mapPanels = {};
     for (const v of this.tabs) {
-      const b = _n(v.getAttribute("data-ln-tab"), v.tagName, v.getAttribute("href"), this.nsKey);
+      const b = bn(v.getAttribute("data-ln-tab"), v.tagName, v.getAttribute("href"), this.nsKey);
       b ? this.mapTabs[b] = v : console.warn('[ln-tabs] Trigger has no resolvable key — needs `data-ln-tab="key"` or `<a href="#…">`.', v);
     }
     for (const v of this.panels) {
@@ -3132,8 +3132,8 @@ function yn(t, e, n) {
       const b = function(f) {
         const o = v.tagName === "A";
         if (!o && (f.ctrlKey || f.metaKey || f.button === 1)) return;
-        const s = _n(v.getAttribute("data-ln-tab"), v.tagName, v.getAttribute("href"), _.nsKey);
-        s && (o && !Je(f) || (_.hashEnabled ? at(_.nsKey) === s ? _.dom.setAttribute("data-ln-tabs-active", s) : mt(_.nsKey, s) : _.dom.setAttribute("data-ln-tabs-active", s)));
+        const s = bn(v.getAttribute("data-ln-tab"), v.tagName, v.getAttribute("href"), _.nsKey);
+        s && (o && !Ze(f) || (_.hashEnabled ? at(_.nsKey) === s ? _.dom.setAttribute("data-ln-tabs-active", s) : mt(_.nsKey, s) : _.dom.setAttribute("data-ln-tabs-active", s)));
       };
       v.addEventListener("click", b), v[e + "Trigger"] = b, _._clickHandlers.push({ el: v, handler: b });
     }
@@ -3147,7 +3147,7 @@ function yn(t, e, n) {
     }, this.hashEnabled)
       window.addEventListener("hashchange", this._hashHandler), this._hashHandler();
     else {
-      const v = yn(this.dom.getAttribute("data-ln-tabs-active"), Object.keys(this.mapPanels), this.defaultKey);
+      const v = vn(this.dom.getAttribute("data-ln-tabs-active"), Object.keys(this.mapPanels), this.defaultKey);
       this.dom.setAttribute("data-ln-tabs-active", v);
     }
   }
@@ -3156,7 +3156,7 @@ function yn(t, e, n) {
     l && (this.hashEnabled ? at(this.nsKey) === l ? this.dom.setAttribute("data-ln-tabs-active", l) : mt(this.nsKey, l) : this.dom.setAttribute("data-ln-tabs-active", l));
   }, c.prototype._applyActive = function(h) {
     var _;
-    if (h = yn(h, Object.keys(this.mapPanels), this.defaultKey), h === this.activeKey) return;
+    if (h = vn(h, Object.keys(this.mapPanels), this.defaultKey), h === this.activeKey) return;
     const l = this.activeKey;
     if (l !== null && W(this.dom, "ln-tabs:before-change", {
       key: h,
@@ -3205,7 +3205,7 @@ function yn(t, e, n) {
         const l = Array.from(h.querySelectorAll("[data-ln-tab]")).map(function(v) {
           return { tagName: v.tagName, href: v.getAttribute("href") };
         }), _ = (h.getAttribute("data-ln-tabs-key") || h.id || "").toLowerCase().trim();
-        return bn(l, _).hashEnabled;
+        return yn(l, _).hashEnabled;
       }
     }
   });
@@ -3226,7 +3226,7 @@ function yn(t, e, n) {
     c || (c = function(f) {
       if (xt(f)) return;
       const o = f.target.closest("[" + n + "]");
-      if (!o || Ke(o)) return;
+      if (!o || je(o)) return;
       const s = o.getAttribute(n);
       if (!s) return;
       const i = document.getElementById(s);
@@ -3467,7 +3467,7 @@ function yn(t, e, n) {
       const g = this.trigger.getBoundingClientRect(), r = this.dom.getAttribute(d) || "bottom", y = ue(g, f, r, 8);
       this.dom.style.top = y.top + "px", this.dom.style.left = y.left + "px", this.dom.setAttribute("data-ln-popover-placement", y.placement), this.trigger.setAttribute("aria-expanded", "true");
     }
-    const o = this.dom.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'), s = Array.prototype.find.call(o, Vt);
+    const o = this.dom.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'), s = Array.prototype.find.call(o, $t);
     s ? s.focus() : this.dom.focus();
     const i = this;
     this._boundDocClick = function(g) {
@@ -3826,7 +3826,7 @@ function Tr(t, e = "en", n = {}) {
     return l ? l.getAttribute("content") : "";
   }
   function h(l) {
-    this.dom = l, X(this, l, m), this.dict = $e(l, "data-ln-upload-dict"), this.locale = J(l), this.zone = l.querySelector("[data-ln-upload-zone]") || l, this.list = l.querySelector("[data-ln-upload-list]"), this.input = l.querySelector('input[type="file"]'), this.input || console.warn('[ln-upload] Missing <input type="file"> in container:', l);
+    this.dom = l, X(this, l, m), this.dict = Ge(l, "data-ln-upload-dict"), this.locale = J(l), this.zone = l.querySelector("[data-ln-upload-zone]") || l, this.list = l.querySelector("[data-ln-upload-list]"), this.input = l.querySelector('input[type="file"]'), this.input || console.warn('[ln-upload] Missing <input type="file"> in container:', l);
     const _ = l.getAttribute("data-ln-upload-accept") || (this.input ? this.input.getAttribute("accept") : "");
     return this.allowedExts = Sr(_), this.uploadedFiles = /* @__PURE__ */ new Map(), this.fileIdCounter = 0, this._dragDepth = 0, this._hydrate(), this._bindEvents(), this;
   }
@@ -4344,7 +4344,7 @@ function Ce(t, e = 13) {
   }
   function m() {
     ft(function() {
-      Jt({
+      Zt({
         onInit: function(u) {
           if (u.matches && (u.matches("a") || u.matches("area")) && n(u), u.querySelectorAll)
             for (const h of u.querySelectorAll("a, area"))
@@ -4438,7 +4438,7 @@ function Ce(t, e = 13) {
   }
   function o() {
     ft(function() {
-      Jt({
+      Zt({
         query: "[" + t + "]",
         onInit: function(g) {
           f(g);
@@ -4551,7 +4551,7 @@ function Ce(t, e = 13) {
     attributes: n
   });
 })();
-const Wt = ["Ctrl", "Alt", "Shift", "Meta"], Lr = {
+const Vt = ["Ctrl", "Alt", "Shift", "Meta"], Lr = {
   alt: "Alt",
   control: "Ctrl",
   ctrl: "Ctrl",
@@ -4599,7 +4599,7 @@ function Ri(t) {
   for (let c = 0; c < n.length; c++) {
     const u = qi(n[c]);
     if (!u) return "";
-    if (Wt.indexOf(u) !== -1) {
+    if (Vt.indexOf(u) !== -1) {
       d.add(u);
       continue;
     }
@@ -4608,8 +4608,8 @@ function Ri(t) {
   }
   if (!p) return "";
   const m = [];
-  for (let c = 0; c < Wt.length; c++)
-    d.has(Wt[c]) && m.push(Wt[c]);
+  for (let c = 0; c < Vt.length; c++)
+    d.has(Vt[c]) && m.push(Vt[c]);
   return m.push(p), m.join("+");
 }
 function xr(t) {
@@ -4631,7 +4631,7 @@ function Ir(t, e) {
 function qr(t) {
   if (!t) return "";
   const e = qi(t.key);
-  if (!e || Wt.indexOf(e) !== -1) return "";
+  if (!e || Vt.indexOf(e) !== -1) return "";
   const n = [];
   return t.ctrlKey && n.push("Ctrl"), t.altKey && n.push("Alt"), t.shiftKey && n.push("Shift"), t.metaKey && n.push("Meta"), n.push(e), n.join("+");
 }
@@ -4791,7 +4791,7 @@ function Or(t, e, n = 100) {
     this.dom[e] && (this._parentObserver && this._parentObserver.disconnect(), delete this.dom[e]);
   };
   function m() {
-    const c = this.dom.getAttribute("data-ln-progress"), u = this.dom.parentElement, h = u ? u.getAttribute("data-ln-progress-max") : null, l = this.dom.getAttribute("data-ln-progress-max"), _ = Or(l, h, 100), v = ri(c, _);
+    const c = this.dom.getAttribute("data-ln-progress"), u = this.dom.parentElement, h = u ? u.getAttribute("data-ln-progress-max") : null, l = this.dom.getAttribute("data-ln-progress-max"), _ = Or(l, h, 100), v = oi(c, _);
     this.dom.style.width = v.percentage + "%", this.dom.setAttribute("role", "progressbar"), this.dom.setAttribute("aria-valuemin", String(v.min)), this.dom.setAttribute("aria-valuemax", String(v.max)), this.dom.setAttribute("aria-valuenow", String(v.clampedValue)), L(this.dom, "ln-progress:change", {
       target: this.dom,
       value: v.value,
@@ -4829,12 +4829,12 @@ function Mr(t, e, n) {
   for (let p = 0; p < d.length; p++) {
     const m = e[d[p]];
     let c = "";
-    if (m.col !== null && m.col !== void 0 ? c = t[m.col] || "" : m.attr && n && typeof n.getAttribute == "function" && (c = n.getAttribute(m.attr) || ""), !Ze(c, m.values))
+    if (m.col !== null && m.col !== void 0 ? c = t[m.col] || "" : m.attr && n && typeof n.getAttribute == "function" && (c = n.getAttribute(m.attr) || ""), !tn(c, m.values))
       return !1;
   }
   return !0;
 }
-function vn(t, e, n, d) {
+function wn(t, e, n, d) {
   if (d != null && !isNaN(d))
     return parseInt(d, 10);
   if (e && typeof e.getAttribute == "function") {
@@ -4896,7 +4896,7 @@ function Fr(t) {
 function Pr(t) {
   return !Array.isArray(t) || t.length === 0 ? null : t.map(encodeURIComponent).join(",");
 }
-function wn(t) {
+function En(t) {
   return t ? t.split(",").map(function(e) {
     try {
       return decodeURIComponent(e);
@@ -4966,9 +4966,9 @@ function wn(t) {
     });
     this._queueRender = C;
     const T = Ut(function() {
-      A._destroyed || A._applyDomFilter();
+      !A._destroyed && !A._delegated && A._applyDomFilter();
     });
-    this._queueDomFilter = T;
+    this._delegated = !1, this._queueDomFilter = T;
     function x() {
       if (!A.targetId) return;
       const q = document.getElementById(A.targetId);
@@ -4982,8 +4982,8 @@ function wn(t) {
       D && D.key && D.values.length > 0 ? g(A.dom, D.key, D.values) : g(A.dom, null, []), A._render();
     }, this._onPopState = function() {
       if (A._destroyed || !A.queryEnabled) return;
-      const q = It(A.queryParam), D = De(q), N = A.dom.querySelector("[" + n + "]"), M = N ? N.getAttribute(n) : A.queryParam;
-      g(A.dom, M, D), A._render();
+      const q = It(A.queryParam), D = De(q), N = A.dom.querySelector("[" + n + "]"), F = N ? N.getAttribute(n) : A.queryParam;
+      g(A.dom, F, D), A._render();
     }, this.hashEnabled && window.addEventListener("hashchange", this._onHashChange), this.queryEnabled && window.addEventListener("popstate", this._onPopState);
     let I = !1;
     if (this.hashEnabled) {
@@ -4994,14 +4994,14 @@ function wn(t) {
     } else if (this.queryEnabled) {
       const q = It(this.queryParam), D = De(q);
       if (D.length > 0) {
-        const N = E.querySelector("[" + n + "]"), M = N ? N.getAttribute(n) : A.queryParam;
-        g(E, M, D), ut(function() {
+        const N = E.querySelector("[" + n + "]"), F = N ? N.getAttribute(n) : A.queryParam;
+        g(E, F, D), ut(function() {
           A._destroyed || A._render();
         }), I = !0;
       }
     }
     if (!I) {
-      const q = wn(E.getAttribute(l));
+      const q = En(E.getAttribute(l));
       if (q.length > 0) {
         const D = E.querySelector("[" + n + "]"), N = D ? D.getAttribute(n) : null;
         N && (g(E, N, q), ut(function() {
@@ -5080,19 +5080,19 @@ function wn(t) {
     T && T !== E.dom && W(T, "ln-filter:change", x).defaultPrevented && (I = !0);
     const q = A && A.values.length > 0, D = S.values.length === 0;
     if (q && D) {
-      const M = { targetId: E.targetId };
-      L(E.dom, "ln-filter:reset", M), T && T !== E.dom && L(T, "ln-filter:reset", M);
+      const F = { targetId: E.targetId };
+      L(E.dom, "ln-filter:reset", F), T && T !== E.dom && L(T, "ln-filter:reset", F);
     }
     this._lastSnapshot = { key: S.key, values: S.values.slice() };
     const N = Pr(S.values);
     if (N ? this.dom.setAttribute(l, N) : this.dom.removeAttribute(l), this.hashEnabled) {
-      const M = ti(S.key, S.values);
-      mt(this.nsKey, M);
+      const F = ei(S.key, S.values);
+      mt(this.nsKey, F);
     } else if (this.queryEnabled) {
-      const M = ni(S.values), H = this.queryParam || S.key;
-      H && be(H, M);
+      const F = ii(S.values), H = this.queryParam || S.key;
+      H && be(H, F);
     }
-    I || E._applyDomFilter(T);
+    this._delegated = I, !I && E._applyDomFilter(T);
   }, r.prototype._applyDomFilter = function(E) {
     const S = E || document.getElementById(this.targetId);
     if (!S) return;
@@ -5102,8 +5102,8 @@ function wn(t) {
     else {
       const x = S.children;
       for (let I = 0; I < x.length; I++) {
-        const q = x[I], D = C ? null : q.getAttribute("data-" + A.key), N = !C && D !== null && !Ze(D, A.values), M = q.hasAttribute(p);
-        N && !M ? q.setAttribute(p, "true") : !N && M && q.removeAttribute(p);
+        const q = x[I], D = C ? null : q.getAttribute("data-" + A.key), N = !C && D !== null && !tn(D, A.values), F = q.hasAttribute(p);
+        N && !F ? q.setAttribute(p, "true") : !N && F && q.removeAttribute(p);
       }
     }
   };
@@ -5120,7 +5120,7 @@ function wn(t) {
       const q = document.getElementById(this.targetId);
       if (!q || (S = q.tagName === "TABLE" ? q : q.querySelector ? q.querySelector("table") : null, !S)) return;
     }
-    const A = vn(S, this.dom, E.key, this.colIndex), C = E.key || this.dom.getAttribute("data-ln-filter-key") || (A !== null ? "col" + A : "attr-filter"), T = E.values;
+    const A = wn(S, this.dom, E.key, this.colIndex), C = E.key || this.dom.getAttribute("data-ln-filter-key") || (A !== null ? "col" + A : "attr-filter"), T = E.values;
     v.has(S) || v.set(S, {});
     const x = v.get(S);
     C && T.length > 0 ? x[C] = {
@@ -5132,13 +5132,13 @@ function wn(t) {
     for (let q = 0; q < I.length; q++) {
       const D = I[q].rows;
       for (let N = 0; N < D.length; N++) {
-        const M = D[N];
-        if (a(M)) continue;
+        const F = D[N];
+        if (a(F)) continue;
         const H = {};
-        for (let Z = 0; Z < M.cells.length; Z++)
-          H[Z] = y(M.cells[Z]);
-        const U = !Mr(H, x, M), G = M.hasAttribute(p);
-        U && !G ? M.setAttribute(p, "true") : !U && G && M.removeAttribute(p);
+        for (let Z = 0; Z < F.cells.length; Z++)
+          H[Z] = y(F.cells[Z]);
+        const U = !Mr(H, x, F), G = F.hasAttribute(p);
+        U && !G ? F.setAttribute(p, "true") : !U && G && F.removeAttribute(p);
       }
     }
   }, r.prototype.destroy = function() {
@@ -5148,7 +5148,7 @@ function wn(t) {
     if (E) {
       const S = E.tagName === "TABLE" ? E : E.querySelector ? E.querySelector("table") : null;
       if (S && v.has(S)) {
-        const A = v.get(S), C = vn(S, this.dom, this.dom.getAttribute("data-ln-filter-key"), this.colIndex), T = this.dom.getAttribute("data-ln-filter-key") || (C !== null ? "col" + C : this.colIndex !== null ? "col" + this.colIndex : null);
+        const A = v.get(S), C = wn(S, this.dom, this.dom.getAttribute("data-ln-filter-key"), this.colIndex), T = this.dom.getAttribute("data-ln-filter-key") || (C !== null ? "col" + C : this.colIndex !== null ? "col" + this.colIndex : null);
         T && A[T] && (delete A[T], this._filterTableRows({ key: null, values: [] }, S)), Object.keys(A).length === 0 && v.delete(S);
       }
       this.targetId && document.querySelectorAll("[" + t + '="' + this.targetId + '"]').length <= 1 && E.removeAttribute(_);
@@ -5163,7 +5163,7 @@ function wn(t) {
       else if (S === h)
         A.queryEnabled && A._onPopState && window.removeEventListener("popstate", A._onPopState), A.queryParam = o(E), A.queryEnabled = !!A.queryParam, A.queryEnabled && window.addEventListener("popstate", A._onPopState);
       else if (S === l) {
-        const C = wn(E.getAttribute(l)), T = E.querySelector("[" + n + "]"), x = T ? T.getAttribute(n) : null;
+        const C = En(E.getAttribute(l)), T = E.querySelector("[" + n + "]"), x = T ? T.getAttribute(n) : null;
         x && (g(E, x, C), A._render());
       } else S === t && (A.targetId = E.getAttribute(t) || null, A._ensureTargetMarked(), A._render());
   }
@@ -5177,7 +5177,7 @@ function wn(t) {
       const T = document.querySelectorAll("[" + t + '="' + A + '"]');
       for (let x = 0; x < T.length; x++) {
         const I = T[x][e];
-        I && !I._destroyed && i(I).values.length > 0 && I._queueDomFilter();
+        I && !I._destroyed && !I._delegated && i(I).values.length > 0 && I._queueDomFilter();
       }
     },
     persist: {
@@ -5256,10 +5256,10 @@ function wn(t) {
     }
   }
   function r(E) {
-    this.dom = E, this.term = E.getAttribute(t) || "", this._destroyed = !1;
+    this.dom = E, this.term = E.getAttribute(t) || "", this._destroyed = !1, this._delegated = !1;
     const S = this;
-    return this.nsKey = b(E), this.hashEnabled = !!this.nsKey, this.queryParam = f(E), this.queryEnabled = !!this.queryParam, this._queueApply = Ut(function() {
-      S._destroyed || S._apply();
+    return this.nsKey = b(E), this.hashEnabled = !!this.nsKey, this.queryParam = f(E), this.queryEnabled = !!this.queryParam, this._queueDomFilter = Ut(function() {
+      !S._destroyed && !S._delegated && S._applyDomFilter();
     }), this._onHashChange = function() {
       if (S._destroyed || !S.hashEnabled) return;
       const A = at(S.nsKey), C = S.dom.getAttribute(t) || "";
@@ -5283,29 +5283,30 @@ function wn(t) {
             return;
           }
         }
-        ae(S.term) && (g(S.dom, S.term), S._apply());
+        Wt(S.term) && (g(S.dom, S.term), S._apply());
       }
     }), this;
   }
   r.prototype._apply = function() {
-    const E = this.dom, S = ae(this.term), A = si(S);
+    const E = this.dom, S = Wt(this.term), A = Ne(S);
     this.hashEnabled ? mt(this.nsKey, this.term ? this.term : null) : this.queryEnabled && be(this.queryParam, this.term ? this.term : null);
-    const C = ar(E.getAttribute(m));
-    if (W(E, "ln-search:change", {
+    const C = ar(E.getAttribute(m)), T = W(E, "ln-search:change", {
       term: S,
       tokens: A,
       targetId: E.id,
       fields: C
-    }).defaultPrevented) return;
-    const x = E.getAttribute(p), I = x ? E.querySelectorAll(x) : E.children;
-    for (let q = 0; q < I.length; q++) {
-      const D = I[q];
-      if (D.hasAttribute(c)) {
-        D.hasAttribute(u) && D.removeAttribute(u);
+    });
+    this._delegated = T.defaultPrevented, !T.defaultPrevented && this._applyDomFilter(A);
+  }, r.prototype._applyDomFilter = function(E) {
+    const S = this.dom, A = E !== void 0 ? E : Ne(Wt(this.term)), C = S.getAttribute(p), T = C ? S.querySelectorAll(C) : S.children;
+    for (let x = 0; x < T.length; x++) {
+      const I = T[x];
+      if (I.hasAttribute(c)) {
+        I.hasAttribute(u) && I.removeAttribute(u);
         continue;
       }
-      const N = A.length > 0 && !ai(i(D), A), M = D.hasAttribute(u);
-      N && !M ? D.setAttribute(u, "true") : !N && M && D.removeAttribute(u);
+      const q = A.length > 0 && !ai(i(I), A), D = I.hasAttribute(u);
+      q && !D ? I.setAttribute(u, "true") : !q && D && I.removeAttribute(u);
     }
   }, r.prototype.destroy = function() {
     this.dom[e] && (this._destroyed = !0, this.hashEnabled && this._onHashChange && window.removeEventListener("hashchange", this._onHashChange), this.queryEnabled && this._onPopState && window.removeEventListener("popstate", this._onPopState), delete this.dom[e]);
@@ -5392,12 +5393,12 @@ function wn(t) {
       const A = S.target;
       A && A._lnSearchText !== void 0 && delete A._lnSearchText, A && A.parentElement && A.parentElement._lnSearchText !== void 0 && delete A.parentElement._lnSearchText;
       const C = E[e];
-      if (C && !C._destroyed && ae(C.term) && (S.addedNodes.length > 0 || S.removedNodes.length > 0)) {
+      if (C && !C._destroyed && !C._delegated && Wt(C.term) && (S.addedNodes.length > 0 || S.removedNodes.length > 0)) {
         for (let T = 0; T < S.addedNodes.length; T++) {
           const x = S.addedNodes[T];
           x._lnSearchText !== void 0 && delete x._lnSearchText;
         }
-        C._queueApply();
+        C._queueDomFilter();
       }
     },
     persist: {
@@ -5564,10 +5565,10 @@ function zr(t, e) {
     };
     if (!s) {
       if (this.hashEnabled) {
-        const a = Zn(this.field !== null ? this.field : this.column, i);
+        const a = ti(this.field !== null ? this.field : this.column, i);
         mt(this.nsKey, a);
       } else if (this.queryEnabled) {
-        const a = ei(this.field !== null ? this.field : this.column, i);
+        const a = ni(this.field !== null ? this.field : this.column, i);
         be(this.queryParam, a);
       }
     }
@@ -5598,7 +5599,7 @@ function zr(t, e) {
         return T.el;
       });
     }
-    Xn(function() {
+    Yn(function() {
       const a = document.createDocumentFragment();
       let w = 0;
       for (let E = 0; E < i.length; E++) {
@@ -5631,7 +5632,7 @@ function zr(t, e) {
     }
   });
 })();
-function En(t, e, n, d, p = 15) {
+function An(t, e, n, d, p = 15) {
   if (d <= 0 || n <= 0)
     return { start: 0, end: 0, topPadding: 0, bottomPadding: 0 };
   const m = Math.max(0, t || 0), c = Math.max(0, e || 0), u = Math.floor(m / n), h = Math.ceil(c / n), l = Math.max(0, u - p), _ = Math.min(d, u + h + p), v = l * n, b = Math.max(0, (d - _) * n);
@@ -5648,11 +5649,11 @@ function Kr(t, e) {
   const m = n > 0 && p === n, c = p > 0 && p < n;
   return { totalCount: n, selectedCount: p, isAllSelected: m, isIndeterminate: c };
 }
-function An(t, e, n) {
+function Sn(t, e, n) {
   const d = new Set(t);
   return e == null || ((n !== void 0 ? n : !d.has(e)) ? d.add(e) : d.delete(e)), d;
 }
-function Sn(t, e, n) {
+function Cn(t, e, n) {
   const d = new Set(t);
   if (!Array.isArray(e)) return d;
   if (n)
@@ -5726,14 +5727,20 @@ function Sn(t, e, n) {
     const a = this;
     return this._onSetSearch = function(w) {
       const E = (w.detail && w.detail.query != null ? w.detail.query : w.detail && w.detail.term != null ? w.detail.term : "").trim();
-      a.isDataDriven ? (a.currentSearch = E, L(r, "ln-table:search", {
-        table: a.name,
-        query: a.currentSearch
-      }), a._requestData()) : (a._searchTerm = E.toLowerCase(), a._applyFilterAndSort(), a._vStart = -1, a._vEnd = -1, a._render(), a._updateFooter(), L(r, "ln-table:filter", {
-        term: a._searchTerm,
-        matched: a._filteredData.length,
-        total: a._data.length
-      }));
+      if (a.isDataDriven)
+        a.currentSearch = E, L(r, "ln-table:search", {
+          table: a.name,
+          query: a.currentSearch
+        }), a._requestData();
+      else {
+        const S = E.toLowerCase();
+        if (S === a._searchTerm) return;
+        a._searchTerm = S, a._applyFilterAndSort(), a._vStart = -1, a._vEnd = -1, a._render(), a._updateFooter(), L(r, "ln-table:filter", {
+          term: a._searchTerm,
+          matched: a._filteredData.length,
+          total: a._data.length
+        });
+      }
     }, r.addEventListener("ln-table:set-search", this._onSetSearch), this._onSearchChange = function(w) {
       w.preventDefault(), a._onSetSearch(w);
     }, r.addEventListener("ln-search:change", this._onSearchChange), this._onRequestClearFilters = function() {
@@ -5918,8 +5925,8 @@ function Sn(t, e, n) {
           const q = A[x];
           let D = !1;
           if (q !== -1) {
-            const N = C.rawTexts && C.rawTexts[q] != null ? C.rawTexts[q] : "", M = C.values && C.values[q] != null ? String(C.values[q]).toLowerCase() : "";
-            (I.indexOf(N) !== -1 || I.indexOf(M) !== -1) && (D = !0);
+            const N = C.rawTexts && C.rawTexts[q] != null ? C.rawTexts[q] : "", F = C.values && C.values[q] != null ? String(C.values[q]).toLowerCase() : "";
+            (I.indexOf(N) !== -1 || I.indexOf(F) !== -1) && (D = !0);
           }
           if (!D && C.attrs && C.attrs[x] !== void 0 && I.indexOf(C.attrs[x]) !== -1 && (D = !0), !D) return !1;
         }
@@ -5929,8 +5936,8 @@ function Sn(t, e, n) {
         return q.values ? q.values[C] : void 0;
       }), I = ge(x);
       this._filteredData.sort(function(q, D) {
-        const N = q.values ? q.values[C] : void 0, M = D.values ? D.values[C] : void 0;
-        return _e(N, M, I, o) * T;
+        const N = q.values ? q.values[C] : void 0, F = D.values ? D.values[C] : void 0;
+        return _e(N, F, I, o) * T;
       });
     }
     this.visibleCount = this._filteredData.length;
@@ -6137,30 +6144,30 @@ function Sn(t, e, n) {
     let A = E;
     if (this._vResized) {
       this._vResized = !1;
-      const N = this._vEnd - this._vStart, M = this._rowPool && this._rowPool[N - 1], H = M ? (M.getBoundingClientRect().bottom - this._rowPool[0].getBoundingClientRect().top) / N : 0;
+      const N = this._vEnd - this._vStart, F = this._rowPool && this._rowPool[N - 1], H = F ? (F.getBoundingClientRect().bottom - this._rowPool[0].getBoundingClientRect().top) / N : 0;
       H && H !== this._rowHeight && (this._rowHeight = H, this._vStart = -1, this._vTop > 0 && (A = this._vTop * H));
     }
     const C = this._rowHeight;
     this._vTop = A / C;
-    const T = En(A, S, C, y, 15), x = T.start, I = T.end;
+    const T = An(A, S, C, y, 15), x = T.start, I = T.end;
     if (x === this._vStart && I === this._vEnd) return;
     this._vStart = x, this._vEnd = I;
     const q = this.ths.length || 1, D = I - x;
     this._ensureRowPool(D, q), T.topPadding > 0 ? (this._topTd.style.height = T.topPadding + "px", this._topSpacer.style.display = "") : (this._topTd.style.height = "0px", this._topSpacer.style.display = "none"), T.bottomPadding > 0 ? (this._bottomTd.style.height = T.bottomPadding + "px", this._bottomSpacer.style.display = "") : (this._bottomTd.style.height = "0px", this._bottomSpacer.style.display = "none");
     for (let N = 0; N < this._rowPool.length; N++) {
-      const M = this._rowPool[N], H = x + N;
+      const F = this._rowPool[N], H = x + N;
       if (N < D && H < y) {
-        M.style.display = "";
+        F.style.display = "";
         const U = r[H];
         if (U && U.html) {
           const G = document.createElement("tbody");
           G.innerHTML = U.html;
           const Z = G.firstElementChild;
-          Z && (M.innerHTML = Z.innerHTML, M.className = Z.className, M._lnRecord = U, U.id != null && M.setAttribute("data-ln-table-row-id", U.id));
+          Z && (F.innerHTML = Z.innerHTML, F.className = Z.className, F._lnRecord = U, U.id != null && F.setAttribute("data-ln-table-row-id", U.id));
         } else
-          this._updateRow(M, U);
+          this._updateRow(F, U);
       } else
-        M.style.display = "none";
+        F.style.display = "none";
     }
     this._selectable && this._updateSelectAll(), A !== E && (a ? a.scrollTop += A - E : window.scrollTo(window.scrollX, window.scrollY + A - E));
   }, g.prototype._showLoadingState = function() {
@@ -6212,7 +6219,7 @@ function Sn(t, e, n) {
       total: this.isDataDriven ? this._lastTotal != null ? this._lastTotal : this._data.length : this._data.length
     });
   }, g.prototype._fillRow = function(r, y) {
-    Yt(r, y);
+    Jt(r, y);
     const a = r.querySelectorAll("[data-ln-table-cell-attr]");
     for (let w = 0; w < a.length; w++) {
       const E = a[w], S = E.getAttribute("data-ln-table-cell-attr").split(",");
@@ -6252,7 +6259,7 @@ function Sn(t, e, n) {
       });
       return;
     }
-    Dn(this, "ln-table:request-data", "table");
+    On(this, "ln-table:request-data", "table");
   }, g.prototype._enterWindowedMode = function() {
     const r = this, y = this.dom;
     this._onCacheChange = function() {
@@ -6261,7 +6268,7 @@ function Sn(t, e, n) {
         total: r.totalCount,
         visible: r.visibleCount
       }));
-    }, this._renderBatch = Ut(this._onCacheChange), this._cache = Yn({
+    }, this._renderBatch = Ut(this._onCacheChange), this._cache = Jn({
       windowSize: this._windowSize,
       pageSize: this._windowPage,
       threshold: this._windowThreshold,
@@ -6322,7 +6329,7 @@ function Sn(t, e, n) {
     }
     const y = r.logicalTotal;
     if (!this._rowHeight || !y) return;
-    const a = this._scrollMetrics(), w = En(a.scrollIntoData, a.viewportH, this._rowHeight, y, 15);
+    const a = this._scrollMetrics(), w = An(a.scrollIntoData, a.viewportH, this._rowHeight, y, 15);
     if (w.start === this._vStart && w.end === this._vEnd) return;
     this._vStart = w.start, this._vEnd = w.end;
     const E = this.ths.length || 1, S = document.createDocumentFragment();
@@ -6367,7 +6374,7 @@ function Sn(t, e, n) {
       const w = a.closest("[data-ln-table-row]");
       if (!w) return;
       const E = w.getAttribute("data-ln-table-row-id");
-      E != null && (r.selectedIds = An(r.selectedIds, E, a.checked), w.classList.toggle("ln-row-selected", a.checked), r.selectedCount = r.selectedIds.size, r._updateSelectAll(), r._updateFooter(), L(r.dom, "ln-table:select", {
+      E != null && (r.selectedIds = Sn(r.selectedIds, E, a.checked), w.classList.toggle("ln-row-selected", a.checked), r.selectedCount = r.selectedIds.size, r._updateSelectAll(), r._updateFooter(), L(r.dom, "ln-table:select", {
         table: r.name,
         selectedIds: r.selectedIds,
         count: r.selectedCount
@@ -6384,7 +6391,7 @@ function Sn(t, e, n) {
         const S = a[E].getAttribute("data-ln-table-row-id"), A = a[E].querySelector("[data-ln-table-row-select]");
         S != null && (w.push(S), a[E].classList.toggle("ln-row-selected", y), A && (A.checked = y));
       }
-      r.selectedIds = Sn(r.selectedIds, w, y), r.selectedCount = r.selectedIds.size, L(r.dom, "ln-table:select-all", {
+      r.selectedIds = Cn(r.selectedIds, w, y), r.selectedCount = r.selectedIds.size, L(r.dom, "ln-table:select-all", {
         table: r.name,
         selected: y
       }), L(r.dom, "ln-table:select", {
@@ -6396,7 +6403,7 @@ function Sn(t, e, n) {
       const y = this.tbody.querySelectorAll("[data-ln-table-row]");
       for (let a = 0; a < y.length; a++) {
         const w = y[a].querySelector("[data-ln-table-row-select]"), E = y[a].getAttribute("data-ln-table-row-id");
-        w && w.checked && E != null && (r.selectedIds = An(r.selectedIds, E, !0), y[a].classList.add("ln-row-selected"));
+        w && w.checked && E != null && (r.selectedIds = Sn(r.selectedIds, E, !0), y[a].classList.add("ln-row-selected"));
       }
       this.selectedCount = this.selectedIds.size, this.selectedCount > 0 && this._updateSelectAll();
     }
@@ -6408,7 +6415,7 @@ function Sn(t, e, n) {
       const y = r.querySelector('input[type="checkbox"]');
       y && y.remove();
     }
-    if (this._selectAllCheckbox = null, this.selectedIds = Sn(this.selectedIds, Array.from(this.selectedIds), !1), this.selectedCount = 0, this.tbody) {
+    if (this._selectAllCheckbox = null, this.selectedIds = Cn(this.selectedIds, Array.from(this.selectedIds), !1), this.selectedCount = 0, this.tbody) {
       const y = this.tbody.querySelectorAll("[data-ln-table-row]");
       for (let a = 0; a < y.length; a++) {
         y[a].classList.remove("ln-row-selected");
@@ -6640,14 +6647,20 @@ function Sn(t, e, n) {
     const w = this;
     return this._onSetSearch = function(E) {
       const S = (E.detail && E.detail.query != null ? E.detail.query : E.detail && E.detail.term != null ? E.detail.term : "").trim();
-      w.isDataDriven ? (w.currentSearch = S, L(a, "ln-list:search", {
-        list: w.name,
-        query: w.currentSearch
-      }), w._requestData()) : (w._searchTerm = S.toLowerCase(), w._applyFilterAndSort(), w._vStart = -1, w._vEnd = -1, w._render(), w._updateFooter(), L(a, "ln-list:filter", {
-        term: w._searchTerm,
-        matched: w._filteredData.length,
-        total: w._data.length
-      }));
+      if (w.isDataDriven)
+        w.currentSearch = S, L(a, "ln-list:search", {
+          list: w.name,
+          query: w.currentSearch
+        }), w._requestData();
+      else {
+        const A = S.toLowerCase();
+        if (A === w._searchTerm) return;
+        w._searchTerm = A, w._applyFilterAndSort(), w._vStart = -1, w._vEnd = -1, w._render(), w._updateFooter(), L(a, "ln-list:filter", {
+          term: w._searchTerm,
+          matched: w._filteredData.length,
+          total: w._data.length
+        });
+      }
     }, a.addEventListener("ln-list:set-search", this._onSetSearch), this._onSearchChange = function(E) {
       E.preventDefault(), w._onSetSearch(E);
     }, a.addEventListener("ln-search:change", this._onSearchChange), this._onRequestClearFilters = function() {
@@ -6800,8 +6813,8 @@ function Sn(t, e, n) {
           return q.fields && q.fields[A] !== void 0 ? q.fields[A] : q[A];
         }), I = ge(x);
         this._filteredData.sort(function(q, D) {
-          const N = q.fields && q.fields[A] !== void 0 ? q.fields[A] : q[A], M = D.fields && D.fields[A] !== void 0 ? D.fields[A] : D[A];
-          return _e(N, M, I, T) * C;
+          const N = q.fields && q.fields[A] !== void 0 ? q.fields[A] : q[A], F = D.fields && D.fields[A] !== void 0 ? D.fields[A] : D[A];
+          return _e(N, F, I, T) * C;
         });
       }
     }
@@ -6891,7 +6904,7 @@ function Sn(t, e, n) {
     const T = this._readGridLayout(), x = T.columns, I = T.rowGap, q = E + I, D = Math.ceil(w / x);
     let N = Math.max(0, Math.floor(A / q) - 15);
     N = Math.min(N, D);
-    const M = Math.ceil(C / q) + 30, H = Math.min(N + M, D), U = Math.min(N * x, w), G = Math.min(H * x, w);
+    const F = Math.ceil(C / q) + 30, H = Math.min(N + F, D), U = Math.min(N * x, w), G = Math.min(H * x, w);
     if (U === this._vStart && G === this._vEnd) return;
     this._vStart = U, this._vEnd = G;
     const Z = N * q, lt = (D - H) * q;
@@ -6943,7 +6956,7 @@ function Sn(t, e, n) {
     const A = this._readGridLayout(), C = A.columns, T = A.rowGap, x = a + T, I = this._cache.logicalTotal, q = Math.ceil(I / C);
     let D = Math.max(0, Math.floor(E / x) - 15);
     D = Math.min(D, q);
-    const N = Math.ceil(S / x) + 30, M = Math.min(D + N, q), H = Math.min(D * C, I), U = Math.min(M * C, I), G = D * x, Z = (q - M) * x, lt = document.createDocumentFragment();
+    const N = Math.ceil(S / x) + 30, F = Math.min(D + N, q), H = Math.min(D * C, I), U = Math.min(F * C, I), G = D * x, Z = (q - F) * x, lt = document.createDocumentFragment();
     if (G > 0) {
       const V = document.createElement(this.isUl ? "li" : "div");
       V.className = "ln-list__spacer", V.setAttribute("aria-hidden", "true"), V.style.height = G + "px", lt.appendChild(V);
@@ -6999,7 +7012,7 @@ function Sn(t, e, n) {
     }
     let E = w ? w.querySelector("[data-ln-item]") || w.firstElementChild : null;
     if (E)
-      Yt(E, a), dt(E, a);
+      Jt(E, a), dt(E, a);
     else if (a && a.html) {
       const S = document.createElement(this.isUl ? "ul" : "div");
       S.innerHTML = a.html, E = S.firstElementChild;
@@ -7074,7 +7087,7 @@ function Sn(t, e, n) {
       });
       return;
     }
-    Dn(this, "ln-list:request-data", "list");
+    On(this, "ln-list:request-data", "list");
   }, y.prototype._enterWindowedMode = function() {
     const a = this, w = this.dom, E = parseInt(w.getAttribute("data-ln-list-window"), 10), S = parseInt(w.getAttribute("data-ln-list-window-page"), 10), A = parseInt(w.getAttribute("data-ln-list-window-threshold"), 10);
     this._onCacheChange = function() {
@@ -7083,7 +7096,7 @@ function Sn(t, e, n) {
         total: a.totalCount,
         visible: a.visibleCount
       }));
-    }, this._renderBatch = Ut(this._onCacheChange), this._cache = Yn({
+    }, this._renderBatch = Ut(this._onCacheChange), this._cache = Jn({
       windowSize: E > 0 ? E : 1e3,
       pageSize: S > 0 ? S : 200,
       threshold: A >= 0 ? A : 25,
@@ -7180,7 +7193,7 @@ function Sn(t, e, n) {
     }), this.progressCircle.classList.add("ln-circular-progress__fill"), this.svg.appendChild(this.trackCircle), this.svg.appendChild(this.progressCircle), this.labelEl = document.createElement("strong"), this.labelEl.classList.add("ln-circular-progress__label"), this.dom.appendChild(this.svg), this.dom.appendChild(this.labelEl);
   }
   function v() {
-    const b = this.dom.getAttribute("data-ln-circular-progress"), f = this.dom.getAttribute("data-ln-circular-progress-max"), o = ri(b, f || 100), s = u - o.percentage / 100 * u;
+    const b = this.dom.getAttribute("data-ln-circular-progress"), f = this.dom.getAttribute("data-ln-circular-progress-max"), o = oi(b, f || 100), s = u - o.percentage / 100 * u;
     this.progressCircle.setAttribute("stroke-dashoffset", s);
     const i = this.dom.getAttribute("data-ln-circular-progress-label"), g = i !== null ? i : Math.round(o.percentage) + "%";
     this.labelEl.textContent = g, this.dom.setAttribute("role", "progressbar"), this.dom.setAttribute("aria-valuemin", String(o.min)), this.dom.setAttribute("aria-valuemax", String(o.max)), this.dom.setAttribute("aria-valuenow", String(o.clampedValue)), this.dom.setAttribute("aria-valuetext", g), L(this.dom, "ln-circular-progress:change", {
@@ -7469,10 +7482,10 @@ function Sn(t, e, n) {
     attributes: h
   });
 })();
-function Cn(t) {
+function Tn(t) {
   return typeof t == "string" && (t.indexOf("{index}") !== -1 || t.indexOf("{index1}") !== -1);
 }
-function ie(t, e) {
+function re(t, e) {
   if (typeof t != "string") return "";
   const n = Math.max(0, Math.floor(Number(e) || 0));
   return t.replaceAll("{index1}", String(n + 1)).replaceAll("{index}", String(n));
@@ -7482,10 +7495,10 @@ function jr(t, e) {
   let d = typeof e == "number" && Number.isFinite(e) && e >= 1 ? Math.floor(e) : 1 / 0;
   return Number.isFinite(d) && d < n && (d = n), { min: n, max: d };
 }
-function Tn(t, e) {
+function kn(t, e) {
   return t < e;
 }
-function kn(t, e) {
+function Ln(t, e) {
   return t > e;
 }
 function Wr(t, e = 0) {
@@ -7654,7 +7667,7 @@ function Gr(t, e, n) {
       let r = null;
       for (let y = 0; y < g.length; y++) {
         const a = g[y];
-        Cn(a.value) && (r || (r = /* @__PURE__ */ new Map()), r.set(a.name, a.value), i.setAttribute(a.name, ie(a.value, f)));
+        Tn(a.value) && (r || (r = /* @__PURE__ */ new Map()), r.set(a.name, a.value), i.setAttribute(a.name, re(a.value, f)));
       }
       r && this._attrTemplates.set(i, r), i.id && (!r || !r.has("id")) && document.getElementById(i.id) && i.removeAttribute("id");
     }
@@ -7662,7 +7675,7 @@ function Gr(t, e, n) {
       const s = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
       for (; s.nextNode(); ) {
         const i = s.currentNode;
-        Cn(i.textContent) && (this._textTemplates.set(i, i.textContent), i.textContent = ie(i.textContent, f));
+        Tn(i.textContent) && (this._textTemplates.set(i, i.textContent), i.textContent = re(i.textContent, f));
       }
     }
     this._itemIndices.set(b, f);
@@ -7714,7 +7727,7 @@ function Gr(t, e, n) {
         const r = i[g], y = this._attrTemplates.get(r);
         if (y)
           y.forEach(function(a, w) {
-            r.setAttribute(w, ie(a, f));
+            r.setAttribute(w, re(a, f));
           });
         else if (s !== f) {
           const a = r.getAttribute("name");
@@ -7725,7 +7738,7 @@ function Gr(t, e, n) {
         const g = document.createTreeWalker(o, NodeFilter.SHOW_TEXT);
         for (; g.nextNode(); ) {
           const r = g.currentNode, y = this._textTemplates.get(r);
-          y !== void 0 && (r.textContent = ie(y, f));
+          y !== void 0 && (r.textContent = re(y, f));
         }
       }
       this._itemIndices.set(o, f);
@@ -7753,7 +7766,7 @@ function Gr(t, e, n) {
     const f = this._triggerSnapshots.get(b);
     f && (b.disabled = f.disabled, f.ariaDisabled !== null ? b.setAttribute("aria-disabled", f.ariaDisabled) : b.removeAttribute("aria-disabled"), this._triggerSnapshots.delete(b));
   }, _.prototype._syncControls = function() {
-    const b = this._getBounds(), f = this._getItems(), o = f.length, s = Tn(o, b.max), i = kn(o, b.min), g = this._getAddTriggers();
+    const b = this._getBounds(), f = this._getItems(), o = f.length, s = kn(o, b.max), i = Ln(o, b.min), g = this._getAddTriggers();
     for (let r = 0; r < g.length; r++) {
       const y = g[r];
       this._snapshotTrigger(y), y.disabled = !s, s ? y.removeAttribute("aria-disabled") : y.setAttribute("aria-disabled", "true");
@@ -7806,7 +7819,7 @@ function Gr(t, e, n) {
   }, _.prototype.add = function(b, f) {
     if (this._destroyed) return null;
     const o = f || {}, s = this._getBounds(), i = this._getItems().length;
-    if (!Tn(i, s.max))
+    if (!kn(i, s.max))
       return L(this.dom, "ln-repeater:max-reached", {
         target: this.dom,
         max: s.max,
@@ -7833,7 +7846,7 @@ function Gr(t, e, n) {
     const o = f || {}, s = this._getBounds(), i = this._getItems();
     let g = null, r = -1;
     if (typeof b == "number" ? (r = b, g = i[r] || null) : (g = b, r = i.indexOf(g)), !g || r === -1) return !1;
-    if (!o.force && !kn(i.length, s.min))
+    if (!o.force && !Ln(i.length, s.min))
       return L(this.dom, "ln-repeater:min-reached", {
         target: this.dom,
         min: s.min,
@@ -7897,7 +7910,7 @@ function Xr(t, e) {
 function Yr(t, e) {
   return (t || "Remove {lang}").replaceAll("{lang}", e || "");
 }
-function Ln(t, e = {}) {
+function xn(t, e = {}) {
   if (!t) return { ...e };
   if (typeof t == "object" && t !== null && !Array.isArray(t))
     return { ...t };
@@ -7964,7 +7977,7 @@ function Zr(t, e, n = "") {
     "data-ln-translations-default": { prop: "defaultLang", read: K, type: "string", fallback: "", description: "Default primary language code (e.g. en)" },
     "data-ln-translations-placeholder": { prop: "placeholderLabel", read: K, type: "string", fallback: "{lang} translation", description: "Placeholder label pattern for cloned translation inputs" },
     "data-ln-translations-remove-label": { prop: "removeLabel", read: K, type: "string", fallback: "Remove {lang}", description: "Accessible label template for translation removal buttons" },
-    "data-ln-translations-locales": { prop: "_localesRaw", read: Qe, type: "json", fallback: null, description: "JSON dictionary of supported locale codes and display labels" },
+    "data-ln-translations-locales": { prop: "_localesRaw", read: Xe, type: "json", fallback: null, description: "JSON dictionary of supported locale codes and display labels" },
     "data-ln-translations-dict": { type: "string", description: "Dictionary key prefix mapping for translatable labels" },
     "data-ln-translations-menu": { type: "marker", description: "Menu container holding available language items" },
     "data-ln-translations-active": { type: "marker", description: "Container holding active language badge tags" },
@@ -7975,7 +7988,7 @@ function Zr(t, e, n = "") {
     "data-ln-translatable-lang": { type: "string", description: "Language code assigned to specific translatable input instance" }
   }, d = Y(n);
   function p(m) {
-    this.dom = m, X(this, m, d), this.dict = $e(m, "data-ln-translations-dict"), this.locale = J(m), this.activeLanguages = /* @__PURE__ */ new Set(), this._clonedFields = /* @__PURE__ */ new Set(), this._flaggedOriginals = /* @__PURE__ */ new Set(), this._triggerHiddenSnapshots = /* @__PURE__ */ new WeakMap(), this.badgesEl = m.querySelector("[data-ln-translations-active]"), this.menuEl = m.querySelector("[data-ln-translations-menu]") || m.querySelector("[data-ln-dropdown] > [data-ln-toggle]"), this.locales = Ln(this._localesRaw, {}), this._applyDefaultLang();
+    this.dom = m, X(this, m, d), this.dict = Ge(m, "data-ln-translations-dict"), this.locale = J(m), this.activeLanguages = /* @__PURE__ */ new Set(), this._clonedFields = /* @__PURE__ */ new Set(), this._flaggedOriginals = /* @__PURE__ */ new Set(), this._triggerHiddenSnapshots = /* @__PURE__ */ new WeakMap(), this.badgesEl = m.querySelector("[data-ln-translations-active]"), this.menuEl = m.querySelector("[data-ln-translations-menu]") || m.querySelector("[data-ln-dropdown] > [data-ln-toggle]"), this.locales = xn(this._localesRaw, {}), this._applyDefaultLang();
     const c = this;
     return this.menuEl && (this._boundMenuClick = function(u) {
       if (xt(u)) return;
@@ -7996,7 +8009,7 @@ function Zr(t, e, n = "") {
       u.detail && u.detail.lang && c.removeLanguage(u.detail.lang);
     }, m.addEventListener("ln-translations:request-add", this._onRequestAdd), m.addEventListener("ln-translations:request-remove", this._onRequestRemove), this._onFill = function(u) {
       if (u.target !== c.dom || (c._clearLanguages(), !u.detail)) return;
-      const h = Ln(u.detail.trans);
+      const h = xn(u.detail.trans);
       for (const l of Object.keys(h))
         c.addLanguage(l, h[l]);
     }, m.addEventListener("ln-fill", this._onFill), this._detectExisting(), this;
@@ -8160,7 +8173,7 @@ function io(t, e = eo) {
     this.dom = h, this.key = v;
     let b = null;
     function f() {
-      const g = je(h, { exclude: p });
+      const g = We(h, { exclude: p });
       try {
         localStorage.setItem(v, JSON.stringify(g));
       } catch {
@@ -8183,7 +8196,7 @@ function io(t, e = eo) {
         return;
       }
       if (W(h, "ln-autosave:before-restore", { target: h, data: r }).defaultPrevented) return;
-      const a = We(h, r);
+      const a = Ve(h, r);
       for (let w = 0; w < a.length; w++)
         a[w].dispatchEvent(new Event("input", { bubbles: !0 })), a[w].dispatchEvent(new Event("change", { bubbles: !0 }));
       L(h, "ln-autosave:restored", { target: h, data: r });
@@ -8521,7 +8534,7 @@ function io(t, e = eo) {
       H.removeAllRanges(), H.addRange(a);
     }
     function I() {
-      document.removeEventListener("mousedown", M), g._closeLinkPopover = null, E.remove();
+      document.removeEventListener("mousedown", F), g._closeLinkPopover = null, E.remove();
     }
     function q() {
       const H = S.value.trim();
@@ -8547,13 +8560,13 @@ function io(t, e = eo) {
     function N() {
       I();
     }
-    function M(H) {
+    function F(H) {
       const U = g.dom.contains(H.target) && H.target.closest('[data-ln-editor-action="link"]');
       !E.contains(H.target) && !U && N();
     }
     g._closeLinkPopover = I, A.addEventListener("click", q), C.addEventListener("click", D), S.addEventListener("keydown", function(H) {
       H.key === "Enter" ? (H.preventDefault(), q()) : H.key === "Escape" && (H.preventDefault(), D());
-    }), document.addEventListener("mousedown", M);
+    }), document.addEventListener("mousedown", F);
   }
   B(t, e, l, "ln-editor", {
     attributes: n
@@ -8631,7 +8644,7 @@ function ro(t, e = "-") {
       return console.warn('[ln-slug] Source field "' + this.sourceName + '" is a RadioNodeList (same-name group) — single source field required:', c), this;
     this.dom = c, this.form = u, this.source = h, this._pristine = c.value === "", this._mirroring = !1;
     const l = this;
-    return Ve(c, p, {
+    return $e(c, p, {
       get: function() {
         return p.get.call(c);
       },
@@ -8662,7 +8675,7 @@ function oo(t, e = Date.now()) {
   const n = typeof e == "number" ? e : e.getTime(), d = t.getTime(), p = Math.floor((d - n) / 1e3), m = Math.abs(p);
   return m < 10 ? { value: 0, unit: "second", isOlderThanMonth: !1 } : m < 60 ? { value: p, unit: "second", isOlderThanMonth: !1 } : m < 3600 ? { value: Math.round(p / 60), unit: "minute", isOlderThanMonth: !1 } : m < 86400 ? { value: Math.round(p / 3600), unit: "hour", isOlderThanMonth: !1 } : m < 604800 ? { value: Math.round(p / 86400), unit: "day", isOlderThanMonth: !1 } : m < 2592e3 ? { value: Math.round(p / 604800), unit: "week", isOlderThanMonth: !1 } : { value: Math.round(p / 2592e3), unit: "month", isOlderThanMonth: !0 };
 }
-function re(t, e, n = /* @__PURE__ */ new Date()) {
+function oe(t, e, n = /* @__PURE__ */ new Date()) {
   switch (t) {
     case "full":
       return { dateStyle: "long", timeStyle: "short" };
@@ -8714,26 +8727,26 @@ function re(t, e, n = /* @__PURE__ */ new Date()) {
     h.size === 0 && v();
   }
   function f(T, x) {
-    const I = Tt(x), q = (x || "").toLowerCase().split("-")[0], D = c(x, re("full", T)), N = D.resolvedOptions().locale.toLowerCase().split("-")[0];
+    const I = Tt(x), q = (x || "").toLowerCase().split("-")[0], D = c(x, oe("full", T)), N = D.resolvedOptions().locale.toLowerCase().split("-")[0];
     if (I && N !== q && I.monthsLong) {
-      const M = I.monthsLong[T.getMonth()], H = T.getDate(), U = T.getFullYear(), G = String(T.getHours()).padStart(2, "0"), Z = String(T.getMinutes()).padStart(2, "0");
-      return `${H} ${M} ${U}, ${G}:${Z}`;
+      const F = I.monthsLong[T.getMonth()], H = T.getDate(), U = T.getFullYear(), G = String(T.getHours()).padStart(2, "0"), Z = String(T.getMinutes()).padStart(2, "0");
+      return `${H} ${F} ${U}, ${G}:${Z}`;
     }
     return D.format(T);
   }
   function o(T, x) {
-    const I = re("short", T), q = Tt(x), D = (x || "").toLowerCase().split("-")[0], N = c(x, I), M = N.resolvedOptions().locale.toLowerCase().split("-")[0];
-    if (q && M !== D && q.monthsShort) {
+    const I = oe("short", T), q = Tt(x), D = (x || "").toLowerCase().split("-")[0], N = c(x, I), F = N.resolvedOptions().locale.toLowerCase().split("-")[0];
+    if (q && F !== D && q.monthsShort) {
       const H = q.monthsShort[T.getMonth()], U = T.getDate(), G = I.year ? " " + T.getFullYear() : "";
       return `${U} ${H}${G}`;
     }
     return N.format(T);
   }
   function s(T, x) {
-    return c(x, re("date", T)).format(T);
+    return c(x, oe("date", T)).format(T);
   }
   function i(T, x) {
-    return c(x, re("time", T)).format(T);
+    return c(x, oe("time", T)).format(T);
   }
   function g(T, x) {
     const I = oo(T);
@@ -8810,14 +8823,14 @@ function so(t, e, n) {
     return m ? -b : b;
   });
 }
-function Be(t, e) {
+function He(t, e) {
   if (!Array.isArray(t) || !e || typeof e != "object") return t;
   const n = Object.keys(e).filter((d) => Array.isArray(e[d]) && e[d].length > 0);
-  return n.length ? t.filter((d) => d ? n.every((p) => Ze(d[p], e[p])) : !1) : t;
+  return n.length ? t.filter((d) => d ? n.every((p) => tn(d[p], e[p])) : !1) : t;
 }
 function ao(t, e, n) {
   if (!Array.isArray(t) || !e || !n || !n.length) return t;
-  const d = si(e);
+  const d = Ne(e);
   return d.length ? t.filter((p) => p ? d.every(
     (m) => n.some((c) => {
       const u = p[c];
@@ -8836,7 +8849,7 @@ function co(t, e = {}, n = [], d) {
     return { records: [], total: 0, filtered: 0 };
   const p = t.length;
   let m = t;
-  e.filters && (m = Be(m, e.filters)), e.search && (m = ao(m, e.search, n));
+  e.filters && (m = He(m, e.filters)), e.search && (m = ao(m, e.search, n));
   const c = m.length;
   if (e.sort && (m = so(m, e.sort, d)), e.offset || e.limit) {
     const u = e.offset || 0, h = e.limit || m.length;
@@ -8887,15 +8900,15 @@ function po(t) {
   function n(k, R, O) {
     const P = k.getAttribute(R);
     if (P === "never" || P === "-1") return -1;
-    const F = parseInt(P, 10);
-    return isNaN(F) ? O : F;
+    const M = parseInt(P, 10);
+    return isNaN(M) ? O : M;
   }
   const d = {
-    "data-ln-data-store": { type: "marker", effect: on, description: "Identifies the element as a data-store definition container" },
-    "data-ln-data-store-indexes": { type: "list", effect: on, description: "Comma-separated index field names for the IndexedDB store" },
+    "data-ln-data-store": { type: "marker", effect: sn, description: "Identifies the element as a data-store definition container" },
+    "data-ln-data-store-indexes": { type: "list", effect: sn, description: "Comma-separated index field names for the IndexedDB store" },
     "data-ln-data-store-seed": { type: "string", description: "Selector or element ID of an external seed script block" },
     "data-ln-data-store-stale": { prop: "_staleThreshold", type: "integer", read: n, fallback: 300, description: "Cache staleness threshold in seconds, or -1/never" },
-    "data-ln-data-store-search-fields": { prop: "_searchFields", type: "list", read: Ge, description: "Record fields to index for client-side search" },
+    "data-ln-data-store-search-fields": { prop: "_searchFields", type: "list", read: Qe, description: "Record fields to index for client-side search" },
     "data-ln-data-store-no-local-query": { prop: "noLocalQuery", type: "boolean", read: At, description: "Bypasses local IndexedDB query resolution, forcing remote fetching" },
     "data-ln-data-store-frozen": { type: "marker", description: "Applied at runtime to indicate store schema is locked in IndexedDB" }
   }, p = Y(d), m = "ln_app_cache", c = "_meta", u = "1.0";
@@ -8911,7 +8924,7 @@ function po(t) {
       if (O) {
         const P = R.getAttribute("data-ln-data-store-indexes") || "";
         k[O] = {
-          indexes: P.split(",").map((F) => F.trim()).filter(Boolean)
+          indexes: P.split(",").map((M) => M.trim()).filter(Boolean)
         };
       }
     }
@@ -8924,8 +8937,8 @@ function po(t) {
       const R = b(), O = Object.keys(R), P = indexedDB.open(m);
       P.onerror = () => {
         console.warn("[ln-data-store] IndexedDB open failed"), k(null);
-      }, P.onsuccess = (F) => {
-        const z = F.target.result, $ = Array.from(z.objectStoreNames), Q = O.filter((pt) => $.includes(pt));
+      }, P.onsuccess = (M) => {
+        const z = M.target.result, $ = Array.from(z.objectStoreNames), Q = O.filter((pt) => $.includes(pt));
         let ot = {};
         if (Q.length > 0) {
           const pt = z.transaction(Q, "readonly");
@@ -8936,28 +8949,28 @@ function po(t) {
           return o(z), h = z, k(z);
         const Ui = z.version;
         z.close();
-        const te = indexedDB.open(m, Ui + 1);
+        const ee = indexedDB.open(m, Ui + 1);
         let Dt = !1, Ot = null;
-        te.onblocked = () => {
+        ee.onblocked = () => {
           console.warn("[ln-data-store] Database upgrade blocked — waiting for other tabs to close connection"), L(document, "ln-data-store:blocked", { db: m }), Ot || (Ot = setTimeout(() => {
             Dt || (console.warn("[ln-data-store] Database upgrade timed out while blocked"), Dt = !0, l = null, k(null));
           }, 5e3));
-        }, te.onerror = () => {
+        }, ee.onerror = () => {
           Dt || (Ot && clearTimeout(Ot), Dt = !0, l = null, console.warn("[ln-data-store] Database upgrade failed"), k(null));
-        }, te.onupgradeneeded = (pt) => {
+        }, ee.onupgradeneeded = (pt) => {
           const ht = pt.target.result, zi = pt.target.transaction;
           ht.objectStoreNames.contains(c) || ht.createObjectStore(c, { keyPath: "key" });
           for (const zt of O)
             if (ht.objectStoreNames.contains(zt)) {
-              const ee = zi.objectStore(zt);
+              const ne = zi.objectStore(zt);
               for (const Nt of R[zt].indexes)
-                ee.indexNames.contains(Nt) || ee.createIndex(Nt, Nt, { unique: !1 });
+                ne.indexNames.contains(Nt) || ne.createIndex(Nt, Nt, { unique: !1 });
             } else {
-              const ee = ht.createObjectStore(zt, { keyPath: "id" });
+              const ne = ht.createObjectStore(zt, { keyPath: "id" });
               for (const Nt of R[zt].indexes)
-                ee.createIndex(Nt, Nt, { unique: !1 });
+                ne.createIndex(Nt, Nt, { unique: !1 });
             }
-        }, te.onsuccess = (pt) => {
+        }, ee.onsuccess = (pt) => {
           if (Dt) {
             pt.target.result && pt.target.result.close();
             return;
@@ -8996,7 +9009,7 @@ function po(t) {
       };
     });
   }
-  const a = (k) => r(k, "readonly").then((R) => R ? y(R.getAll()) : []).then((R) => Mt() ? Promise.all(R.map((O) => g(O))) : R), w = (k, R) => r(k, "readonly").then((O) => O ? y(O.get(R)).then((P) => P !== void 0 ? P : typeof R == "string" && R.trim() !== "" && !isNaN(Number(R)) ? y(O.get(Number(R))) : typeof R == "number" ? y(O.get(String(R))) : null) : null).then((O) => O ? g(O) : null), E = (k, R) => (Mt() ? i(R) : Promise.resolve(R)).then((P) => r(k, "readwrite").then((F) => F ? y(F.put(P)) : null)), S = (k, R) => r(k, "readwrite").then((O) => O ? y(O.delete(R)).then(() => {
+  const a = (k) => r(k, "readonly").then((R) => R ? y(R.getAll()) : []).then((R) => Mt() ? Promise.all(R.map((O) => g(O))) : R), w = (k, R) => r(k, "readonly").then((O) => O ? y(O.get(R)).then((P) => P !== void 0 ? P : typeof R == "string" && R.trim() !== "" && !isNaN(Number(R)) ? y(O.get(Number(R))) : typeof R == "number" ? y(O.get(String(R))) : null) : null).then((O) => O ? g(O) : null), E = (k, R) => (Mt() ? i(R) : Promise.resolve(R)).then((P) => r(k, "readwrite").then((M) => M ? y(M.put(P)) : null)), S = (k, R) => r(k, "readwrite").then((O) => O ? y(O.delete(R)).then(() => {
     if (typeof R == "string" && R.trim() !== "" && !isNaN(Number(R)))
       return y(O.delete(Number(R)));
     if (typeof R == "number")
@@ -9010,7 +9023,7 @@ function po(t) {
   }
   function q(k) {
     k._handlers = {
-      create: (R) => D(k, "create", R.detail, () => M(k, R.detail)),
+      create: (R) => D(k, "create", R.detail, () => F(k, R.detail)),
       update: (R) => D(k, "update", R.detail, () => H(k, R.detail)),
       delete: (R) => D(k, "delete", R.detail, () => U(k, R.detail)),
       "bulk-delete": (R) => D(k, "bulk-delete", R.detail, () => G(k, R.detail)),
@@ -9026,11 +9039,11 @@ function po(t) {
       k.dom.addEventListener(`ln-data-store:request-${R}`, O);
   }
   function D(k, R, O, P) {
-    const F = O && O.requestId;
+    const M = O && O.requestId;
     return k._mutationChain = k._mutationChain.then(() => k.ready).then(() => {
       if (k.initializationError) throw k.initializationError;
       return P();
-    }).catch((z) => Z(k, R, F, z)), k._mutationChain;
+    }).catch((z) => Z(k, R, M, z)), k._mutationChain;
   }
   function N(k) {
     return C(k._name).then((R) => (k.totalCount = R, k.hasCache = !0, k.isLoaded = !0, k.canServe = !0, x(k._name, {
@@ -9040,18 +9053,18 @@ function po(t) {
       record_count: k.totalCount
     })));
   }
-  function M(k, { tempId: R, data: O = {}, requestId: P } = {}) {
-    const F = { ...O, id: R };
-    return E(k._name, F).then(() => N(k)).then(() => {
-      L(k.dom, "ln-data-store:created", { store: k._name, record: F, tempId: R, requestId: P });
+  function F(k, { tempId: R, data: O = {}, requestId: P } = {}) {
+    const M = { ...O, id: R };
+    return E(k._name, M).then(() => N(k)).then(() => {
+      L(k.dom, "ln-data-store:created", { store: k._name, record: M, tempId: R, requestId: P });
     });
   }
   function H(k, { id: R, data: O = {}, requestId: P } = {}) {
-    return w(k._name, R).then((F) => {
-      if (!F) throw new Error(`Record not found: ${R}`);
-      const z = F.id, $ = { ...F, ...O, id: z }, Q = O.id, ot = Q !== void 0 && Q !== z;
+    return w(k._name, R).then((M) => {
+      if (!M) throw new Error(`Record not found: ${R}`);
+      const z = M.id, $ = { ...M, ...O, id: z }, Q = O.id, ot = Q !== void 0 && Q !== z;
       return (ot ? Mi(k._name, z, { ...$, id: Q }) : E(k._name, $)).then(() => N(k)).then(() => {
-        L(k.dom, "ln-data-store:updated", { store: k._name, record: ot ? { ...$, id: Q } : $, previous: F, requestId: P });
+        L(k.dom, "ln-data-store:updated", { store: k._name, record: ot ? { ...$, id: Q } : $, previous: M, requestId: P });
       });
     });
   }
@@ -9061,17 +9074,17 @@ function po(t) {
         L(k.dom, "ln-data-store:deleted", { store: k._name, id: R, requestId: O, missing: !0 });
         return;
       }
-      const F = P.id;
-      return S(k._name, F).then(() => N(k)).then(() => {
-        L(k.dom, "ln-data-store:deleted", { store: k._name, id: F, requestId: O });
+      const M = P.id;
+      return S(k._name, M).then(() => N(k)).then(() => {
+        L(k.dom, "ln-data-store:deleted", { store: k._name, id: M, requestId: O });
       });
     });
   }
   function G(k, { ids: R = [], requestId: O } = {}) {
     return R.length ? Promise.all(R.map((P) => w(k._name, P))).then((P) => {
-      const F = P.filter(Boolean).map((z) => z.id);
-      return St(k._name, F).then(() => N(k)).then(() => {
-        L(k.dom, "ln-data-store:deleted", { store: k._name, ids: F, requestId: O });
+      const M = P.filter(Boolean).map((z) => z.id);
+      return St(k._name, M).then(() => N(k)).then(() => {
+        L(k.dom, "ln-data-store:deleted", { store: k._name, ids: M, requestId: O });
       });
     }) : (L(k.dom, "ln-data-store:deleted", { store: k._name, ids: [], requestId: O }), Promise.resolve());
   }
@@ -9126,9 +9139,9 @@ function po(t) {
     k.isSyncing = !0, L(k.dom, "ln-data-store:request-remote-sync", { since: k.lastSyncedAt });
   }
   function j(k, R) {
-    return s().then((O) => O ? (Mt() ? Promise.all(R.map((F) => i(F))) : Promise.resolve(R)).then((F) => new Promise((z, $) => {
+    return s().then((O) => O ? (Mt() ? Promise.all(R.map((M) => i(M))) : Promise.resolve(R)).then((M) => new Promise((z, $) => {
       const Q = O.transaction(k, "readwrite"), ot = Q.objectStore(k);
-      F.forEach((Rt) => ot.put(Rt)), Q.oncomplete = () => z(), Q.onerror = () => {
+      M.forEach((Rt) => ot.put(Rt)), Q.oncomplete = () => z(), Q.onerror = () => {
         v(Q.error), $(Q.error);
       };
     })) : void 0);
@@ -9136,20 +9149,20 @@ function po(t) {
   function St(k, R) {
     return s().then((O) => {
       if (O)
-        return new Promise((P, F) => {
+        return new Promise((P, M) => {
           const z = O.transaction(k, "readwrite"), $ = z.objectStore(k);
           R.forEach((Q) => {
             $.delete(Q), typeof Q == "string" && Q.trim() !== "" && !isNaN(Number(Q)) ? $.delete(Number(Q)) : typeof Q == "number" && $.delete(String(Q));
-          }), z.oncomplete = () => P(), z.onerror = () => F(z.error);
+          }), z.oncomplete = () => P(), z.onerror = () => M(z.error);
         });
     });
   }
   function Mi(k, R, O) {
-    return (Mt() ? i(O) : Promise.resolve(O)).then((F) => s().then((z) => {
+    return (Mt() ? i(O) : Promise.resolve(O)).then((M) => s().then((z) => {
       if (z)
         return new Promise(($, Q) => {
           const ot = z.transaction(k, "readwrite"), Rt = ot.objectStore(k);
-          Rt.put(F), Rt.delete(R), ot.oncomplete = () => $(), ot.onerror = () => {
+          Rt.put(M), Rt.delete(R), ot.oncomplete = () => $(), ot.onerror = () => {
             v(ot.error), Q(ot.error);
           };
         });
@@ -9159,67 +9172,67 @@ function po(t) {
   function Pi(k, R, O) {
     return lo(k, R, O);
   }
-  function Zt(k, R) {
+  function te(k, R) {
     return uo(R, k.presenters && k.presenters.computed);
   }
-  function rn(k, R, O) {
+  function on(k, R, O) {
     return co(R, O, k._searchFields, Fi);
   }
   I.prototype.getAll = function(k = {}) {
     const R = this;
     if (R._seedRecords) {
-      const O = rn(R, R._seedRecords, k);
+      const O = on(R, R._seedRecords, k);
       return Promise.resolve({
-        data: Zt(R, O.records),
+        data: te(R, O.records),
         total: O.total,
         filtered: O.filtered
       });
     }
     return a(R._name).then((O) => {
-      const P = rn(R, O, k);
+      const P = on(R, O, k);
       return {
-        data: Zt(R, P.records),
+        data: te(R, P.records),
         total: P.total,
         filtered: P.filtered
       };
     });
   }, I.prototype.getById = function(k) {
-    return w(this._name, k).then((R) => R ? Zt(this, [R])[0] : null);
+    return w(this._name, k).then((R) => R ? te(this, [R])[0] : null);
   }, I.prototype.count = function(k) {
     if (this._seedRecords) {
       const O = k && Object.keys(k).length > 0;
-      return Promise.resolve(O ? Be(this._seedRecords, k).length : this._seedRecords.length);
+      return Promise.resolve(O ? He(this._seedRecords, k).length : this._seedRecords.length);
     }
-    return k && Object.keys(k).length > 0 ? a(this._name).then((O) => Be(O, k).length) : C(this._name);
+    return k && Object.keys(k).length > 0 ? a(this._name).then((O) => He(O, k).length) : C(this._name);
   }, I.prototype.aggregate = function(k, R) {
     return a(this._name).then((O) => Pi(O, k, R));
   }, I.prototype.setPresenters = function(k) {
     this.presenters = k;
   }, I.prototype.applySync = function(k, R, O, P) {
     P = P || {};
-    const F = this;
+    const M = this;
     let z = s().then(($) => {
       if (!$) throw new Error("IndexedDB unavailable");
     });
-    return k.length > 0 && (z = z.then(() => j(F._name, k))), R.length > 0 && (z = z.then(() => St(F._name, R))), z.then(() => C(F._name)).then(($) => (F.totalCount = P.total !== void 0 ? P.total : $, F.hasCache = !0, x(F._name, {
+    return k.length > 0 && (z = z.then(() => j(M._name, k))), R.length > 0 && (z = z.then(() => St(M._name, R))), z.then(() => C(M._name)).then(($) => (M.totalCount = P.total !== void 0 ? P.total : $, M.hasCache = !0, x(M._name, {
       schema_version: u,
       last_synced_at: O,
       has_cache: !0,
-      record_count: F.totalCount
+      record_count: M.totalCount
     }))).then(() => {
-      const $ = !F.isLoaded;
-      return F.isLoaded = !0, F.canServe = !0, F.isSyncing = !1, F.lastSyncedAt = O, $ ? (L(F.dom, "ln-data-store:loaded", { store: F._name, count: F.totalCount, meta: P }), L(F.dom, "ln-data-store:ready", { store: F._name, count: F.totalCount, source: "server", meta: P })) : L(F.dom, "ln-data-store:synced", {
-        store: F._name,
+      const $ = !M.isLoaded;
+      return M.isLoaded = !0, M.canServe = !0, M.isSyncing = !1, M.lastSyncedAt = O, $ ? (L(M.dom, "ln-data-store:loaded", { store: M._name, count: M.totalCount, meta: P }), L(M.dom, "ln-data-store:ready", { store: M._name, count: M.totalCount, source: "server", meta: P })) : L(M.dom, "ln-data-store:synced", {
+        store: M._name,
         added: k.length,
         deleted: R.length,
         changed: !0,
         meta: P
       }), { ok: !0 };
     }).catch(($) => {
-      F.isSyncing = !1;
+      M.isSyncing = !1;
       const Q = $ && $.message ? $.message : String($);
-      return console.error("[ln-data-store] applySync failed:", $), L(F.dom, "ln-data-store:sync-error", {
-        store: F._name,
+      return console.error("[ln-data-store] applySync failed:", $), L(M.dom, "ln-data-store:sync-error", {
+        store: M._name,
         error: Q
       }), ho($);
     });
@@ -9227,7 +9240,7 @@ function po(t) {
     R = R || {};
     const O = this;
     let P = Promise.resolve();
-    return k.length > 0 && (P = P.then(() => j(O._name, k))), P.then(() => C(O._name)).then((F) => (O.totalCount = R.total !== void 0 ? R.total : F, k.length > 0 && (O.canServe = !0), Zt(O, k))).catch((F) => (console.error("[ln-data-store] applyQuery failed:", F), []));
+    return k.length > 0 && (P = P.then(() => j(O._name, k))), P.then(() => C(O._name)).then((M) => (O.totalCount = R.total !== void 0 ? R.total : M, k.length > 0 && (O.canServe = !0), te(O, k))).catch((M) => (console.error("[ln-data-store] applyQuery failed:", M), []));
   }, I.prototype.forceSync = function() {
     this.isSyncing || V(this);
   }, I.prototype.fullReload = function() {
@@ -9253,8 +9266,8 @@ function po(t) {
       if (!k) return;
       const R = Array.from(k.objectStoreNames);
       return new Promise((O, P) => {
-        const F = k.transaction(R, "readwrite");
-        R.forEach((z) => F.objectStore(z).clear()), F.oncomplete = () => O(), F.onerror = () => P(F.error);
+        const M = k.transaction(R, "readwrite");
+        R.forEach((z) => M.objectStore(z).clear()), M.oncomplete = () => O(), M.onerror = () => P(M.error);
       });
     }).then(() => {
       Object.values(_).forEach((k) => {
@@ -9263,12 +9276,12 @@ function po(t) {
     });
   }
   const Hi = "data-ln-data-store-frozen";
-  function on(k, R) {
+  function sn(k, R) {
     k.setAttribute(Hi, R);
   }
   B(t, e, I, "ln-data-store", {
     attributes: d
-  }), window[e].clearAll = Bi, window[e].init = window[e], window[e].setStorageKey = un, typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.setStorageKey = un);
+  }), window[e].clearAll = Bi, window[e].init = window[e], window[e].setStorageKey = fn, typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.setStorageKey = fn);
 })();
 const mo = {
   offset: "offset",
@@ -9299,7 +9312,7 @@ function _o(t, e, n) {
   let d = Ct(t, e);
   return n && (d += (d.indexOf("?") !== -1 ? "&" : "?") + n), d;
 }
-function xn(t) {
+function In(t) {
   const e = t && t.content !== void 0 ? t.content : t, n = t && t.message ? t.message : null;
   return { record: e, message: n };
 }
@@ -9342,7 +9355,7 @@ function xn(t) {
   }
   v.prototype.refreshConfig = function() {
     const f = this.dom;
-    this.credentials = "same-origin", this.headers = Mn(this.rawHeaders);
+    this.credentials = "same-origin", this.headers = Fn(this.rawHeaders);
     const o = {}, s = f.getAttribute("data-ln-api-param-offset");
     s && (o.offset = s);
     const i = f.getAttribute("data-ln-api-param-limit");
@@ -9483,7 +9496,7 @@ function xn(t) {
       create: function(o) {
         const s = o.detail || {};
         f.create(s.data, s.url, s.idempotencyKey).then(function(i) {
-          const g = xn(i);
+          const g = In(i);
           L(f.dom, "ln-api-connector:created", {
             record: g.record,
             tempId: s.tempId,
@@ -9504,7 +9517,7 @@ function xn(t) {
       update: function(o) {
         const s = o.detail || {};
         f.update(s.id, s.data, s.expected_version, s.url, s.idempotencyKey).then(function(i) {
-          const g = xn(i);
+          const g = In(i);
           L(f.dom, "ln-api-connector:updated", {
             record: g.record,
             id: s.id,
@@ -9604,7 +9617,7 @@ function xn(t) {
     const o = this.dom;
     this.credentials = "same-origin";
     const s = o.getAttribute("data-ln-couchdb-headers") || "";
-    this.headers = Mn(s, "ln-couchdb-connector"), this.auth && console.warn("[ln-couchdb-connector] Security Warning: Sensitive authorization credentials detected in data-ln-couchdb-auth attribute. Storing basic authentication credentials in HTML DOM attributes is highly discouraged and vulnerable to XSS credential extraction. Please use HttpOnly session cookies or a Backend Proxy Gateway instead."), s.toLowerCase().includes("authorization") && console.warn("[ln-couchdb-connector] Security Warning: Sensitive authorization credentials detected in data-ln-couchdb-headers attribute. Please use HttpOnly session cookies or a Backend Proxy Gateway instead."), L(o, "ln-couchdb-connector:config-changed", {
+    this.headers = Fn(s, "ln-couchdb-connector"), this.auth && console.warn("[ln-couchdb-connector] Security Warning: Sensitive authorization credentials detected in data-ln-couchdb-auth attribute. Storing basic authentication credentials in HTML DOM attributes is highly discouraged and vulnerable to XSS credential extraction. Please use HttpOnly session cookies or a Backend Proxy Gateway instead."), s.toLowerCase().includes("authorization") && console.warn("[ln-couchdb-connector] Security Warning: Sensitive authorization credentials detected in data-ln-couchdb-headers attribute. Please use HttpOnly session cookies or a Backend Proxy Gateway instead."), L(o, "ln-couchdb-connector:config-changed", {
       url: this.url,
       db: this.db,
       auth: this.auth ? "[REDACTED]" : "",
@@ -10185,10 +10198,10 @@ class wo {
       const C = (N = A.detail) == null ? void 0 : N.key;
       if (!C) return;
       const T = (A.detail.values || []).slice(), x = s._currentQuery().filters, I = x[C];
-      if (I ? I.length === T.length && I.every((M, H) => M === T[H]) : !T.length) return;
+      if (I ? I.length === T.length && I.every((F, H) => F === T[H]) : !T.length) return;
       T.length ? x[C] = T : delete x[C];
       const q = new URLSearchParams();
-      Object.keys(x).forEach((M) => x[M].forEach((H) => q.append(M, H)));
+      Object.keys(x).forEach((F) => x[F].forEach((H) => q.append(F, H)));
       const D = q.toString();
       D ? s.dom.setAttribute(p, D) : s.dom.removeAttribute(p);
     }), g(s.dom, "ln-sort:change", (A) => {
@@ -10229,10 +10242,10 @@ class wo {
     if (s.defaultPrevented) return;
     const g = i.hasAttribute(n) ? i.getAttribute(n) : null;
     if (g === null || (g ? !this._owns(g) : i.closest("[" + t + "]") !== this.dom)) return;
-    const r = Nn(i);
+    const r = Mn(i);
     if (r !== "POST" && r !== "PUT" && r !== "PATCH") return;
     s.preventDefault();
-    const y = je(i);
+    const y = We(i);
     delete y._method, delete y._token;
     const a = y.id, w = y.expected_version, E = i.getAttribute("action") || "", S = this.findChildren();
     delete y.id, delete y.expected_version, r === "POST" ? this._fanOutCreate(S, y, E) : this._fanOutUpdate(S, a, y, w, E);
@@ -10300,13 +10313,13 @@ function ct(t, e) {
 function Pt(t, e) {
   return t.bound([e, -1 / 0], [e, 1 / 0]);
 }
-function In(t) {
+function qn(t) {
   return "seq:" + t;
 }
-function oe(t) {
+function se(t) {
   return "paused:" + t;
 }
-function qn(t) {
+function Rn(t) {
   t.leaseOwner = null, t.leaseUntil = 0;
 }
 function So(t, e, n) {
@@ -10376,7 +10389,7 @@ class ko {
   }
   enqueue(e, n) {
     return n = n || {}, this.open().then((d) => d ? new Promise((p, m) => {
-      const c = d.transaction([st, tt], "readwrite"), u = c.objectStore(st), h = c.objectStore(tt), l = In(e);
+      const c = d.transaction([st, tt], "readwrite"), u = c.objectStore(st), h = c.objectStore(tt), l = qn(e);
       let _ = null;
       const v = (f) => {
         const o = f + 1;
@@ -10439,8 +10452,8 @@ class ko {
             v.delete(s.entryId), o = { status: "dropped", entry: s };
             return;
           }
-          if (qn(s), s.updatedAt = this.now(), d === "auth") {
-            s.status = "pending", v.put(s), b.put({ key: oe(e), value: "auth" }), o = { status: "auth", entry: s };
+          if (Rn(s), s.updatedAt = this.now(), d === "auth") {
+            s.status = "pending", v.put(s), b.put({ key: se(e), value: "auth" }), o = { status: "auth", entry: s };
             return;
           }
           if (d === "retry") {
@@ -10478,13 +10491,13 @@ class ko {
       let h = 0;
       u.onerror = () => p(ct(u, "Queue failed-entry read failed")), u.onsuccess = () => {
         for (const l of u.result || [])
-          l.status === "failed" && (l.status = "pending", l.attempts = 0, l.nextAttemptAt = 0, l.updatedAt = this.now(), qn(l), c.put(l), h++);
+          l.status === "failed" && (l.status = "pending", l.attempts = 0, l.nextAttemptAt = 0, l.updatedAt = this.now(), Rn(l), c.put(l), h++);
       }, m.oncomplete = () => d(h), m.onerror = () => p(m.error || new Error("Queue failed-entry reset failed")), m.onabort = () => p(m.error || new Error("Queue failed-entry reset aborted"));
     }) : 0);
   }
   getPaused(e) {
     return this.open().then((n) => n ? new Promise((d, p) => {
-      const c = n.transaction(st, "readonly").objectStore(st).get(oe(e));
+      const c = n.transaction(st, "readonly").objectStore(st).get(se(e));
       c.onsuccess = () => {
         const u = c.result ? c.result.value : !1;
         d(u || !1);
@@ -10496,7 +10509,7 @@ class ko {
       if (d)
         return new Promise((p, m) => {
           const c = d.transaction(st, "readwrite"), u = typeof n == "string" ? n : n ? "manual" : !1;
-          c.objectStore(st).put({ key: oe(e), value: u }), c.oncomplete = () => p(), c.onerror = () => m(c.error || new Error("Queue pause-state write failed")), c.onabort = () => m(c.error || new Error("Queue pause-state write aborted"));
+          c.objectStore(st).put({ key: se(e), value: u }), c.oncomplete = () => p(), c.onerror = () => m(c.error || new Error("Queue pause-state write failed")), c.onabort = () => m(c.error || new Error("Queue pause-state write aborted"));
         });
     });
   }
@@ -10508,7 +10521,7 @@ class ko {
           u.onsuccess = (h) => {
             const l = h.target.result;
             l && (l.delete(), l.continue());
-          }, u.onerror = () => p(ct(u, "Queue clear failed")), m.objectStore(st).delete(In(e)), m.objectStore(st).delete(oe(e)), m.oncomplete = () => d(), m.onerror = () => p(m.error || new Error("Queue clear transaction failed")), m.onabort = () => p(m.error || new Error("Queue clear transaction aborted"));
+          }, u.onerror = () => p(ct(u, "Queue clear failed")), m.objectStore(st).delete(qn(e)), m.objectStore(st).delete(se(e)), m.oncomplete = () => d(), m.onerror = () => p(m.error || new Error("Queue clear transaction failed")), m.onabort = () => p(m.error || new Error("Queue clear transaction aborted"));
         });
     });
   }
@@ -10831,7 +10844,7 @@ function qo(t, e) {
     const f = J(this.dom);
     for (const o of l.points) {
       const s = b.cloneNode(!0);
-      Yt(s, {
+      Jt(s, {
         label: o.label,
         value: rt(o.value, f)
       }), this.labels.appendChild(s);
@@ -11003,7 +11016,7 @@ function Do(t) {
   }
   function g() {
     i(document), ft(function() {
-      Jt({
+      Zt({
         query: 'use[href^="#ln-icon-"]',
         onInit: function(r) {
           i(r);
@@ -11018,7 +11031,7 @@ function Do(t) {
   }
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", g) : g();
 })();
-const nn = /* @__PURE__ */ new Set([
+const rn = /* @__PURE__ */ new Set([
   "data-ln-accordion",
   "data-ln-ajax",
   "data-ln-api-base-url",
@@ -11350,7 +11363,7 @@ function Oo(t, e) {
       );
   return n[e.length][t.length];
 }
-function No(t, e = nn) {
+function No(t, e = rn) {
   if (e.has(t)) return null;
   let n = null, d = 1 / 0;
   const p = Math.max(3, Math.floor(t.length * 0.4));
@@ -11451,7 +11464,7 @@ function Po(t = document) {
     });
   return n;
 }
-function Bo(t = typeof document < "u" ? document : null, e = nn) {
+function Bo(t = typeof document < "u" ? document : null, e = rn) {
   const n = t && (t.nodeType === 9 ? t.body || t.documentElement : t);
   if (!n) return [];
   const d = [], p = [n, ...n.querySelectorAll("*")];
@@ -11473,10 +11486,10 @@ function Bo(t = typeof document < "u" ? document : null, e = nn) {
   }
   return d;
 }
-function He(t = typeof document < "u" ? document : null, e = {}) {
+function Ue(t = typeof document < "u" ? document : null, e = {}) {
   if (!t)
     return { idIssues: [], storeIssues: [], uniquenessIssues: [], spellingIssues: [], total: 0 };
-  const n = e.validAttributes || nn, d = Mo(t), p = Fo(t), m = Po(t), c = Bo(t, n), u = [
+  const n = e.validAttributes || rn, d = Mo(t), p = Fo(t), m = Po(t), c = Bo(t, n), u = [
     ...d,
     ...p,
     ...m,
@@ -11494,17 +11507,17 @@ function He(t = typeof document < "u" ? document : null, e = {}) {
   };
 }
 let Le = null;
-function se(t = typeof document < "u" ? document : null, e = 50, n = null) {
+function ae(t = typeof document < "u" ? document : null, e = 50, n = null) {
   if (!t || !pe()) return;
   clearTimeout(Le);
   const d = () => {
     Le = setTimeout(() => {
       Le = null;
-      const p = He(t);
+      const p = Ue(t);
       n && n(p);
     }, e);
   };
-  if (jn() > 0) return ut(d);
+  if (Wn() > 0) return ut(d);
   d();
 }
 function Ho(t, e, n, d) {
@@ -11524,15 +11537,15 @@ function Ni(t) {
 function zo(t, e, n, d) {
   Ni(n) && Ho(t, e, n, d);
 }
-function Ue() {
+function ze() {
   Uo(), Ki(Lt.length > 0 ? zo : null, Lt.length > 0 ? Ni : null);
 }
-function Rn() {
-  Ue();
+function Dn() {
+  ze();
 }
 function Ko() {
   typeof window > "u" || (window.lnCore = window.lnCore || {}, !window.lnCore._debugGateBound && (window.lnCore._debugGateBound = !0, ft(function() {
-    Ue(), qt(["data-ln-debug"], Ue);
+    ze(), qt(["data-ln-debug"], ze);
   }, "ln-debug")));
 }
 (function() {
@@ -11543,21 +11556,21 @@ function Ko() {
   };
   Ko();
   function d(m) {
-    return this.dom = m, se(m), Rn(), this;
+    return this.dom = m, ae(m), Dn(), this;
   }
   d.prototype.verify = function(m, c) {
-    return He(m || (this.dom ? this.dom.ownerDocument || this.dom : document), c);
+    return Ue(m || (this.dom ? this.dom.ownerDocument || this.dom : document), c);
   }, d.prototype.destroy = function() {
-    delete this.dom[e], Rn();
+    delete this.dom[e], Dn();
   };
   const p = B(t, e, d, "ln-debug", {
     attributes: n,
-    onInit: (m) => se(m),
-    onSubtreeChange: (m) => se(m)
+    onInit: (m) => ae(m),
+    onSubtreeChange: (m) => ae(m)
   });
   p.verify = function(m, c) {
-    return He(m || document, c);
+    return Ue(m || document, c);
   }, p.schedule = function(m, c, u) {
-    return se(m || document, c, u);
+    return ae(m || document, c, u);
   };
 })();

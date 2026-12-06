@@ -7,6 +7,22 @@ For GitHub releases and individual release pages, see [GitHub Releases](https://
 
 ---
 
+## [v2.5.7](https://github.com/livenetworks/ln-ashlar/blob/main/releases/v2.5.7.md) — December 6, 2026
+
+> **Summary:** Fix missing `dist/` bundles in npm/CDN packages by adding `build:dist` + `prepack` and guarding against symlinked `dist/`, plus prevent redundant DOM filtering in delegated `ln-search`/`ln-filter` mode.
+
+### Overview
+
+**1. npm & CDN Packaging Fix (`dist/` Bundles).**
+- Added `build:dist` and `prepack` scripts to `package.json` so `npm pack` and `npm publish` always build fresh `dist/` bundles (`ln-ashlar.js`, `ln-ashlar.iife.js`, `ln-ashlar.css`, `ln-ashlar-landing.css`, `ln-ashlar-core.css`, `ln-ashlar-theme.css`, `ln-ashlar-relaxed.css`, `ln-ashlar-dev.*`, `ln-ashlar-tailwind.css`).
+- Added a symlink guard in `scripts/build.mjs` so `dist/` is always created as a real directory (avoiding silent exclusion by `npm-packlist`).
+
+**2. Delegated Search & Filter Isolation + Docs.**
+- Updated `ln-search`, `ln-filter`, `ln-list`, and `ln-table` to track delegated mode (`_delegated`) and skip local DOM filtering when a coordinator claims the event.
+- Added headless search delegation tests in `tests/headless/search.mjs` and expanded the DOM-First philosophy section in `README.md`.
+
+---
+
 ## [v2.5.6](https://github.com/livenetworks/ln-ashlar/blob/main/releases/v2.5.6.md) — December 2, 2026
 
 > **Summary:** Refine layout and split-layout mixins, polish `.page-header` and `[data-skin="enterprise-edge"]` styling, update theme/reset tokens, and sync CSS/layout documentation and demo pages.

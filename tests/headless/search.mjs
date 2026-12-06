@@ -410,6 +410,64 @@ run('demo/admin/search.html', async ({ page }) => {
 		await expectState('demo-hash-list', 'vue', 'deep link: input and attribute seeded from the hash');
 	});
 
+	// ─── 8. Delegated consumer (SSR ln-table + ln-search) ─────
+
+	await section('Delegated consumer: SSR ln-table + ln-search does not loop on tbody re-render', async () => {
+		await load();
+		const res = await page.evaluate(async () => {
+			const wrap = document.createElement('section');
+			wrap.setAttribute('data-ln-table-coordinator', '');
+			wrap.innerHTML = `
+				<search>
+					<input type="search" data-ln-search-for="repro-ssr-table">
+					<button type="button" data-ln-search-clear>Clear</button>
+				</search>
+				<div id="repro-ssr-table" data-ln-table>
+					<table>
+						<thead><tr><th>Title</th><th>Author</th></tr></thead>
+						<tbody>
+							<tr><td>Symbolism of Light</td><td>Marko Petrov</td></tr>
+							<tr><td>History of the Craft</td><td>Ivan Georgiev</td></tr>
+						</tbody>
+					</table>
+				</div>
+			`;
+			document.body.appendChild(wrap);
+
+			// Wait a tick for lifecycle observer to initialize ln-table and ln-search-control
+			await new Promise(r => setTimeout(r, 50));
+
+			const tableHost = document.getElementById('repro-ssr-table');
+			const input = wrap.querySelector('input[data-ln-search-for="repro-ssr-table"]');
+
+			let searchEvents = 0;
+			let filterEvents = 0;
+			tableHost.addEventListener('ln-search:change', () => { searchEvents++; });
+			tableHost.addEventListener('ln-table:filter', () => { filterEvents++; });
+
+			input.value = 'light';
+			input.dispatchEvent(new Event('input', { bubbles: true }));
+			await new Promise(r => setTimeout(r, 100));
+
+			const filteredCount = tableHost.querySelectorAll('tbody tr').length;
+			const filteredText = tableHost.querySelector('tbody tr td')?.textContent.trim() || '';
+
+			input.value = '';
+			input.dispatchEvent(new Event('input', { bubbles: true }));
+			await new Promise(r => setTimeout(r, 100));
+
+			const restoredCount = tableHost.querySelectorAll('tbody tr').length;
+			wrap.remove();
+
+			return { searchEvents, filterEvents, filteredCount, filteredText, restoredCount };
+		});
+
+		assert(res.searchEvents === 2, `expected exactly 2 ln-search:change events (filter + clear), got ${res.searchEvents}`);
+		assert(res.filterEvents === 2, `expected exactly 2 ln-table:filter events (filter + clear), got ${res.filterEvents}`);
+		assert(res.filteredCount === 1 && res.filteredText === 'Symbolism of Light', `expected 1 matching row "Symbolism of Light", got ${res.filteredCount} ("${res.filteredText}")`);
+		assert(res.restoredCount === 2, `expected 2 restored rows after clear, got ${res.restoredCount}`);
+	});
+
 	if (failures.length) {
 		throw new Error(`${failures.length} section(s) failed:\n  - ${failures.join('\n  - ')}`);
 	}

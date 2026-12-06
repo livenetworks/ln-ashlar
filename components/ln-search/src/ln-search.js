@@ -100,6 +100,7 @@ import { collapseSearchParts, matchesSearchTokens, normalizeSearchTerm, parseSea
 		this.dom = dom;
 		this.term = dom.getAttribute(DOM_SELECTOR) || '';
 		this._destroyed = false;
+		this._delegated = false;
 
 		const self = this;
 		this.nsKey = _resolveSearchHashNamespace(dom);
@@ -108,9 +109,9 @@ import { collapseSearchParts, matchesSearchTokens, normalizeSearchTerm, parseSea
 		this.queryParam = _resolveSearchQueryParam(dom);
 		this.queryEnabled = !!this.queryParam;
 
-		this._queueApply = createBatcher(function () {
-			if (!self._destroyed) {
-				self._apply();
+		this._queueDomFilter = createBatcher(function () {
+			if (!self._destroyed && !self._delegated) {
+				self._applyDomFilter();
 			}
 		});
 
@@ -189,8 +190,17 @@ import { collapseSearchParts, matchesSearchTokens, normalizeSearchTerm, parseSea
 			targetId: dom.id,
 			fields: fields
 		});
+		this._delegated = evt.defaultPrevented;
 		if (evt.defaultPrevented) return;
 
+		this._applyDomFilter(tokens);
+	};
+
+	_stateComponent.prototype._applyDomFilter = function (tokens) {
+		const dom = this.dom;
+		const activeTokens = tokens !== undefined
+			? tokens
+			: tokenizeSearchQuery(normalizeSearchTerm(this.term));
 		const itemsSelector = dom.getAttribute(ITEMS_ATTR);
 		const items = itemsSelector ? dom.querySelectorAll(itemsSelector) : dom.children;
 
@@ -201,7 +211,7 @@ import { collapseSearchParts, matchesSearchTokens, normalizeSearchTerm, parseSea
 				continue;
 			}
 
-			const shouldHide = tokens.length > 0 && !matchesSearchTokens(_searchText(el), tokens);
+			const shouldHide = activeTokens.length > 0 && !matchesSearchTokens(_searchText(el), activeTokens);
 			const isHidden = el.hasAttribute(HIDE_ATTR);
 			if (shouldHide && !isHidden) {
 				el.setAttribute(HIDE_ATTR, 'true');
@@ -382,13 +392,13 @@ import { collapseSearchParts, matchesSearchTokens, normalizeSearchTerm, parseSea
 				delete target.parentElement._lnSearchText;
 			}
 			const inst = el[DOM_ATTRIBUTE];
-			if (inst && !inst._destroyed && normalizeSearchTerm(inst.term)) {
+			if (inst && !inst._destroyed && !inst._delegated && normalizeSearchTerm(inst.term)) {
 				if (mut.addedNodes.length > 0 || mut.removedNodes.length > 0) {
 					for (let i = 0; i < mut.addedNodes.length; i++) {
 						const node = mut.addedNodes[i];
 						if (node._lnSearchText !== undefined) delete node._lnSearchText;
 					}
-					inst._queueApply();
+					inst._queueDomFilter();
 				}
 			}
 		},

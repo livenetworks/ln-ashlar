@@ -9,6 +9,33 @@
 
 ---
 
+## 🧱 The Philosophy: HTML First, JavaScript for Behavior
+
+Ashlar is built on a simple architectural principle:
+
+**HTML defines the interface. CSS defines its presentation. JavaScript provides its behavior.**
+
+The interface is not a JavaScript program that happens to produce HTML. HTML is the foundation of the application, while JavaScript components enhance existing markup with functionality and interaction.
+
+Ashlar deliberately avoids building a parallel UI representation in JavaScript. The native DOM is the runtime state surface — observable, inspectable, and accessible through standard browser APIs.
+
+Components are functional JavaScript units attached to declarative HTML structures. They manage their own behavior and communicate through native DOM events and explicit attribute contracts.
+
+This separation is intentional:
+
+- **HTML** owns structure and declarative configuration.
+- **CSS** owns presentation and visual composition.
+- **JavaScript** owns behavior, interaction, and coordination.
+- **The DOM** provides the observable runtime control surface.
+
+Ashlar does not attempt to turn JavaScript into a replacement for HTML. It uses JavaScript to enhance the platform that already exists.
+
+> **JavaScript should not be the author of the interface. It should be its behavior mechanism.**
+
+That is the foundation of Ashlar's DOM-First architecture.
+
+---
+
 ## 🏛️ The Paradigm: DOM as the Runtime State Surface
 
 `ln-ashlar` rejects the mainstream premise that the UI must be mirrored into a secondary tree in JavaScript memory (Virtual DOM diffing, or a component tree from which the real DOM is re-derived). Instead, it establishes **DOM-First Architecture**:

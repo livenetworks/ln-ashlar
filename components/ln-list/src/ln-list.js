@@ -162,7 +162,9 @@ import { cloneTemplateScoped, dispatch, requestData, fill, fillTemplate, registe
 				});
 				self._requestData();
 			} else {
-				self._searchTerm = term.toLowerCase();
+				const nextTerm = term.toLowerCase();
+				if (nextTerm === self._searchTerm) return;
+				self._searchTerm = nextTerm;
 				self._applyFilterAndSort();
 				self._vStart = -1;
 				self._vEnd = -1;
