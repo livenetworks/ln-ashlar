@@ -131,12 +131,13 @@ Response branches:
 `data.message` on `success`/`error` is toasted by `ln-ui-coordinator`, not by ln-ajax.
 - **Superseded** (GET only): clean up, dispatch `ln-ajax:aborted` `{ method, url }`. No `success`/`error`/`complete`, no DOM swap, no `pushState`.
 
-### MutationObserver flow
+### Markup added after load
 
-A single observer on `document.body` handles three cases:
-- **New `data-ln-ajax` root injected** → `new lnAjax(node)` attaches listeners (covers AJAX-swapped frames and `innerHTML` writes).
-- **Elements injected inside a live root** → `findElements` re-runs on the subtree and attaches to any new `<a>`/`<form>` — no full re-init of the root.
-- **`data-ln-ajax` set on an existing element** → the attributes branch runs `new lnAjax(node)`, so programmatic opt-in works.
+Registered through `registerComponent`, with one instance per `[data-ln-ajax]` root:
+- **New root inserted** → gets an instance, which attaches to its links and forms.
+- **Elements inserted inside a live root** (every ajax swap does this) → `onSubtreeChange` attaches to the new `<a>` and `<form>` elements only.
+- **`data-ln-ajax` set on an existing element** → gets an instance, so programmatic opt-in works.
+- **Root removed from the document** → `destroy()` releases its listeners.
 
 ### DOM mutations performed
 

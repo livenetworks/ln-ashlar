@@ -169,17 +169,17 @@ registerComponent(DOM_SELECTOR, DOM_ATTRIBUTE, _component, 'ln-time', {
   invariant.
 - Cross-check siblings that read the same attribute — `ln-time` reacts to
   `datetime`, so `ln-date`'s text mode must too.
-- Two narrow, permanent exceptions elsewhere in the library keep a private
-  observer instead, and neither is a pattern to copy from scratch: a
-  component that must read an attribute on its **parent** (`ln-progress`,
-  outside the host-only boundary the shared observer covers), and a
-  component that cannot afford to import anything at all (`ln-icon`,
-  bundle-size floor). If your case looks like either, read
-  `components/ln-core/README.md`'s `observeAttributes` section first.
-- For a component with a bespoke `childList` lifecycle that doesn't fit
-  `registerComponent`'s shape at all (rare — three components in the library
-  do this), use `observeAttributes(names, handler)` from `ln-core` for the
-  attribute half only.
+- A component for native elements (every link, every image) is not a special
+  case. Register it with an element selector: `ln-external-links` uses
+  `registerComponent('a[href], area[href]', …)`. Attributes named in brackets
+  are observed, so an `href` change reaches `onAttributeChange`.
+- One permanent exception keeps a private observer, and it is not a pattern to
+  copy: `ln-progress` must read an attribute on its **parent**, outside the
+  host-only boundary the shared observer covers.
+- `observeAttributes(names, handler)` and `observeLifecycle({ query, … })` are
+  the two halves of the shared observers, for the rare component that cannot
+  have an instance on its host (`ln-icon`, `ln-link`). `query` is required.
+  See `components/ln-core/README.md`.
 
 ---
 

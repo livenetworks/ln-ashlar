@@ -37,7 +37,13 @@ export async function launchBrowser() {
 	const browser = await puppeteer.launch({
 		executablePath,
 		headless: true,
-		args: ['--no-sandbox', '--disable-setuid-sandbox']
+		// Google Fonts sometimes never answers, which keeps the `load` event from firing.
+		// Fail those hosts at once: the tests check behaviour, not the web font.
+		args: [
+			'--no-sandbox',
+			'--disable-setuid-sandbox',
+			'--host-resolver-rules=MAP fonts.googleapis.com ~NOTFOUND, MAP fonts.gstatic.com ~NOTFOUND'
+		]
 	});
 
 	const page = await browser.newPage();

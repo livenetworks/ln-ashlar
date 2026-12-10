@@ -10,7 +10,6 @@
 @use 'breakpoints' as *;
 @use 'layout' as *;
 @use 'focus' as *;
-@use 'btn' as *;
 
 // Card & Section — composite mixins
 
@@ -93,6 +92,14 @@
 // $group: true — title row of a transparent group: no inline padding, no
 // divider, no surface (it sits on the canvas).
 @mixin panel-header($group: false) {
+	// Scope only the compact typography/icon token delta for header actions —
+	// button-base stays defined in one place and keeps its density-reactive
+	// --btn-padding-y / --btn-padding-x breathing room with zero specificity clash.
+	--btn-font-size: var(--text-xs);
+	--btn-line-height: 1.25;
+	--btn-gap: var(--size-xs);
+	--btn-icon-size: 0.875rem;
+
 	@include flex;
 	@include items-center;
 	@include justify-between;
@@ -152,31 +159,6 @@
 			@include inline-flex;
 			@include items-center;
 		}
-	}
-
-	label {
-		--padding-y: var(--size-xs);
-		min-height: calc(var(--control-line-height) + 2 * var(--padding-y) + 2 * var(--border-width));
-	}
-
-	// Header action buttons (<button> and <a> alike, excluding composite field
-	// buttons, tab links, and links inside headings) share @mixin btn-header:
-	// compact padding + line-height so header height stays identical whether
-	// actions are present or not.
-	//
-	// Both :where()s are load-bearing — rule stays at (0,1,2) so icon-group
-	// auto-bind (0,1,4), search clear (0,1,3), and close/toggle buttons (0,2,2)
-	// below outrank it cleanly.
-	:is(button, a):where(:not(
-		:where([data-ln-date-field], label, search) > button,
-		[role="tab"],
-		[data-ln-tab],
-		:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-		:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role="menu"], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-		[data-ln-translations-active] button,
-		[data-ln-translations-add]
-	)) {
-		@include btn-header;
 	}
 
 	// Close/dismiss and toggle buttons inside the header should be tight and flat.

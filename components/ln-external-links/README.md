@@ -6,9 +6,10 @@
 
 ## Markup anatomy
 
-There is no markup contract. Every `<a>` and `<area>` on the page
-participates by default. The "before" / "after" view tells the whole
-story:
+There is no per-link markup contract. Every `<a>` and `<area>` on the page
+participates by default. A page that is not in English sets one attribute on
+`<html>` — see [Translating the hint](#translating-the-hint). The "before" /
+"after" view tells the rest:
 
 ```html
 <!-- Before (your authored HTML) -->
@@ -38,11 +39,73 @@ Four edits happen on each external link, in this order:
    inside the anchor as the last child. Sighted users see no
    change; assistive tech announces "Read more, opens in new tab"
    when the link receives focus. WCAG 2.4.4 ("Link Purpose")
-   recommends this; the component does it for you.
-4. `data-ln-external-link="processed"` — the idempotency marker.
-   Subsequent processing passes (initial scan, MutationObserver
-   re-fire, manual `lnExternalLinks.process()` call) early-return on
-   this attribute so the link is never double-decorated.
+   recommends this; the component does it for you. The text is English
+   unless the page [translates it](#translating-the-hint).
+4. `data-ln-external-link="processed"` — the marker. Click tracking
+   reads it, and you can style by it.
+
+The component remembers what it added. When the `href` becomes internal it
+removes exactly that, and a `target` or `rel` you wrote yourself comes back.
+
+Two kinds of links are left alone:
+
+- **Links in editable content** (`contenteditable`, such as an `ln-editor`
+  surface). A decoration there would be saved together with the text.
+- **Links that are not `http:` or `https:`**, such as `mailto:`, `tel:` or
+  `ftp:`.
+
+### Translating the hint
+
+The hint is read aloud in the middle of your page, so it has to be in the
+page's language. Without a translation, a screen reader on a Macedonian page
+says "LinkedIn (opens in new tab)". Put the text in
+`data-ln-external-links-label` on `<html>` and every external link on the page
+uses it:
+
+```html
+<html lang="mk" data-ln-external-links-label="(се отвора во нов таб)">
+```
+
+```html
+<!-- What the component then produces -->
+<a href="https://www.linkedin.com/in/example" target="_blank" rel="noopener noreferrer"
+   data-ln-external-link="processed">
+    LinkedIn
+    <span data-ln-external-links-hint>(се отвора во нов таб)</span>
+</a>
+```
+
+In a multilingual application, render it next to `lang`, from the same
+translation files:
+
+```blade
+<html lang="{{ app()->getLocale() }}" data-ln-external-links-label="{{ __('(opens in new tab)') }}">
+```
+
+A part of the page in another language can carry its own text. The nearest
+attribute wins, whether it is on the link itself, on a wrapper or on `<html>`:
+
+```html
+<html lang="mk" data-ln-external-links-label="(се отвора во нов таб)">
+    …
+    <blockquote lang="de" data-ln-external-links-label="(öffnet in neuem Tab)">
+        <a href="https://example.de">Quelle</a>   <!-- "Quelle (öffnet in neuem Tab)" -->
+    </blockquote>
+```
+
+| You write | The screen reader hears after the link text |
+|---|---|
+| nothing | `(opens in new tab)` |
+| `data-ln-external-links-label="(се отвора во нов таб)"` | `(се отвора во нов таб)` |
+| `data-ln-external-links-label=""` or only spaces | `(opens in new tab)` — a blank value never silences the hint |
+
+Two things to know:
+
+- **Write the whole text, parentheses included.** The component inserts it as is.
+- **It is read when a link is decorated and when `lang` changes.** Put it in the
+  HTML the server sends. A page that switches language without a reload changes
+  `lang` and the label together, and every hint is refreshed. Changing only the
+  label affects links decorated from then on.
 
 ### What state lives where
 
@@ -52,8 +115,10 @@ Four edits happen on each external link, in this order:
 | Should it open in a new tab? | `target="_blank"` on the link | ln-external-links (writes) |
 | Security / privacy posture | `rel="noopener noreferrer"` on the link | ln-external-links (writes — merges with prior `rel`) |
 | Screen-reader hint | `<span data-ln-external-links-hint>` appended inside the link | ln-external-links (creates and appends) |
+| Text of the hint | `data-ln-external-links-label` on `<html>`, a wrapper or the link | You (the component only reads it) |
 | Click event delivery | `document.body` click delegate | ln-external-links (one listener for the whole page) |
-| Decoration of new DOM | `MutationObserver` on `document.body`, `childList: true, subtree: true, attributes: true, attributeFilter: ['href']` | ln-external-links |
+| What was added to a link | The link's instance, `el.lnExternalLinks` | ln-external-links |
+| Links added later, `href` changes | The observers `ln-core` shares between all components | ln-core |
 
 ## States & visual feedback
 
@@ -64,12 +129,13 @@ listed above.
 
 | Trigger | What JS does | What the user sees |
 |---|---|---|
-| Page load with external links in initial DOM | On `DOMContentLoaded`, `_processLinks()` walks `document.body.querySelectorAll('a, area')` and decorates each external one | Nothing visual. Behavior change: clicks now open in new tab. |
-| AJAX inserts a fragment with external links | MutationObserver fires; component decorates new `<a>` / `<area>` nodes (and any nested in inserted subtrees) | Same — invisible decoration. |
-| Existing link's `href` changes from internal to external | MutationObserver attribute observer fires; `_processLink` runs on the link | Decoration appears on the next microtask — same flow as DOM insertion. |
+| Page load with external links in initial DOM | On `DOMContentLoaded`, every `a[href]` and `area[href]` gets an instance; the external ones are decorated | Nothing visual. Behavior change: clicks now open in new tab. |
+| AJAX inserts a fragment with external links | New links get an instance, nested ones too; the external ones are decorated | Same — invisible decoration. |
+| Existing link's `href` changes from internal to external | The link is decorated on the next microtask | Same — invisible decoration. |
+| Existing link's `href` changes from external to internal | What the component added is removed on the next microtask | Clicks open in the same tab again, or wherever your own `target` says. |
 | User clicks a processed external link | `document.body` click delegate fires `ln-external-links:clicked` on the link | Default browser navigation in a new tab. The component does NOT preventDefault — Ctrl/Cmd-click, middle-click, etc., behave normally. |
-| User clicks an internal link | `closest('a, area')` resolves; `data-ln-external-link === 'processed'` is false; no event dispatched | Normal navigation. |
-| Screen reader navigates to a processed external link | (no JS) | Hears the link text followed by "(opens in new tab)". |
+| User clicks an internal link | The link has no marker; no event dispatched | Normal navigation. |
+| Screen reader navigates to a processed external link | (no JS) | Hears the link text followed by the hint: "(opens in new tab)", or the page's own `data-ln-external-links-label`. |
 
 There are no JS-driven classes, no `aria-*` toggles, no transition or
 animation. The component sets attributes, appends one span, and emits
@@ -77,21 +143,21 @@ events. Everything else is the platform.
 
 ## Attributes
 
-ln-external-links is markup-free in the consumer-author sense — there
-is no attribute *you* add to opt in. The attributes that DO show up
-are written by the component itself, with one read-only exception
-that doubles as an opt-out hatch.
+There is no attribute *you* add to opt in. You author at most one,
+`data-ln-external-links-label`, to translate the hint. The others are
+written by the component itself; one of them doubles as an opt-out hatch.
 
 | Attribute | On | Direction | Description |
 |---|---|---|---|
+| `data-ln-external-links-label` | `<html>`, any ancestor of a link, or the link | **authored by you**, read when a link is decorated | Text of the screen-reader hint. The nearest one wins. Default (missing or blank): `(opens in new tab)`. See [Translating the hint](#translating-the-hint). |
 | `data-ln-external-link="processed"` | `<a>` / `<area>` | written by component, read on each pass | Idempotency marker. Set after a link is decorated. The processing function early-returns on links that already carry it. **Pre-setting it manually** in your markup makes the component skip the link entirely — the unofficial opt-out path. |
-| `data-ln-external-links-hint` | `<span>` | written | Marks the visually hidden "(opens in new tab)" hint span appended inside a processed link. |
+| `data-ln-external-links-hint` | `<span>` | written | Marks the visually hidden hint span appended inside a processed link. |
 | `target` | `<a>` / `<area>` | written | Set to `_blank` on every external link. **Overwrites** any pre-existing `target` value. |
 | `rel` | `<a>` / `<area>` | written | Merged: `noopener` and `noreferrer` are added if not already present. Pre-existing tokens (`me`, `author`, `license`, `nofollow`, `ugc`, `sponsored`) survive on the link. |
 
 There is no `data-ln-external-links` attribute. Decoration is
-unconditional; the component does not look for a marker on the
-element or on a parent.
+unconditional; `data-ln-external-links-label` changes what the hint
+says, never whether a link is decorated.
 
 ## Events
 
@@ -105,7 +171,7 @@ itself.
 
 The `:clicked` event is a **notification, not a hook**. The component does not call `preventDefault()` and does not honor a consumer's `preventDefault()` on the CustomEvent. To intercept navigation, attach a click listener on the link or a parent in the **capture phase**, and `preventDefault()` the platform `click` event. The demo page shows a working interstitial.
 
-## API (global service)
+## API
 
 ln-external-links exposes a single function on `window`:
 
@@ -115,26 +181,13 @@ window.lnExternalLinks.process(container)
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
-| `container` | `HTMLElement` | `document.body` | Subtree to scan for `a, area` elements. Each match runs through the same `_processLink` path used by the initial scan and the MutationObserver. Already-processed links no-op. |
+| `container` | `HTMLElement` | `document.body` | Subtree whose links are brought up to date. Links that already are stay as they are. |
 
-When to call it manually:
-
-- **You injected markup with `innerHTML` and want decoration to
-  apply *synchronously*** before your next line runs. The
-  MutationObserver runs asynchronously (microtask), so a setup like
-  `el.innerHTML = '<a href="https://...">';
-  el.querySelector('a').target` reads the OLD `target` value because
-  the observer has not yet processed the addition. `lnExternalLinks.process(el)`
-  forces it through immediately.
-- **You changed an existing external link's `href` to a *different*
-  external URL.** The observer's attribute filter on `href` re-fires
-  `_processLink`, but the marker is still set so the link short-circuits
-  unchanged. If you need a full re-decoration (e.g. you mutated the host
-  to a different one and want to re-emit `:processed`), remove the
-  marker first: `el.removeAttribute('data-ln-external-link')` then call
-  `process()`. The internal → external case does NOT need this — the
-  marker is absent, so the observer-driven re-process decorates
-  automatically.
+You rarely need it: inserted links and changed `href`s are handled on the next
+microtask. Call it when your next line reads the result. After
+`el.innerHTML = '<a href="https://...">'`, `el.querySelector('a').target` is
+still empty; `lnExternalLinks.process(el)` fills it in immediately. It also
+works on a subtree that is not in the document yet.
 
 ## Examples
 
@@ -145,7 +198,7 @@ When to call it manually:
 ```
 
 That's it. Page load decorates the link. New tab opens on click. Screen
-readers get the hint. Zero JavaScript on the consumer side.
+readers get the hint, in English. Zero JavaScript on the consumer side.
 
 ### Tracking external link clicks (analytics)
 
@@ -177,7 +230,7 @@ container.innerHTML = `
     <p>Or visit <a href="https://example.com">example.com</a>.</p>
 `;
 
-// Option A: do nothing. The MutationObserver picks it up on the next
+// Option A: do nothing. The links are decorated on the next
 // microtask. By the time any user can click, the links are decorated.
 
 // Option B: force synchronous decoration. Useful if your next line of
@@ -210,13 +263,10 @@ Pre-set the marker in your markup:
 </a>
 ```
 
-The component's `_processLink` early-returns when the marker is
-already set. The link will NOT receive `target="_blank"` or
-`rel="noopener noreferrer"`, and it will NOT trigger `:clicked`
-events (they are gated on the same marker — line 45). Document this
-hatch in your project; it works only because of how the idempotency
-guard is implemented, not because the component declares "skip" as a
-feature.
+A link that arrives with the marker is yours: the component adds nothing
+to it, so it gets no `target="_blank"` and no `rel="noopener noreferrer"`.
+It does fire `:clicked`, because click tracking reads the same marker.
+Document this hatch in your project.
 
 ### Preserving a meaningful `rel` value (microformats)
 
@@ -256,14 +306,10 @@ click time *after* the hint span has been appended.
 including the hint span. If your analytics dashboard collects
 `event_label`, you'll see the hint suffix on every entry.
 
-Two workarounds:
+Read the label without the hint span. Do not strip the suffix as a string:
+its text depends on `data-ln-external-links-label`.
 
 ```js
-// Option A: strip the hint suffix.
-const cleanLabel = label.replace(/\s*\(opens in new tab\)\s*$/, '');
-
-// Option B: read the original label before the hint span was appended.
-//          The hint is always the LAST child of the link.
 const link = e.detail.link;
 const labelOnly = Array.prototype.filter.call(link.childNodes, function (n) {
     return !(n.nodeType === 1 && n.hasAttribute && n.hasAttribute('data-ln-external-links-hint'));
@@ -333,41 +379,37 @@ This self-contained script executes immediately and sets up the necessary hooks 
   see the "Confirm-before-leaving interstitial" example.
 - **Cross-component principles:** [`docs/architecture/data-flow.md`](../../docs/architecture/data-flow.md)
   — ln-external-links sits OUTSIDE the four-layer data flow. It is
-  not Data, Submit, Render, or Validate. It is a global decorator
-  that mutates DOM in response to insertion events; the data flow
-  story does not apply.
+  not Data, Submit, Render, or Validate. It decorates links that are
+  already on the page; the data flow story does not apply.
 
 ---
 
 ## 🔧 Internals
 
-Source: `components/ln-external-links/ln-external-links.js`. A **global service** (js skill §10) — no `registerComponent`, no consumer-facing `data-ln-*` opt-in attribute. It loads, runs once, and sets up a click delegate + `MutationObserver` on `document.body`.
+Source: `components/ln-external-links/src/ln-external-links.js`. An ordinary `registerComponent` component whose selector is `a[href], area[href]`, so it has one instance per link and no opt-in attribute. `ln-core` supplies the rest: added and removed links, `href` changes (`onAttributeChange`), boot holds, and dev-time validation of `ATTRIBUTES`.
 
 ### "External" test
 
-The single test: truthy `link.hostname` AND `link.hostname !== window.location.hostname`. The `link.hostname &&` short-circuit is what makes every non-http(s) scheme (`mailto:`, `tel:`, `javascript:`, `data:`) resolve as "internal" — those schemes parse to an empty `hostname`, so the check fails before the comparison runs. A subdomain (`app.example.com` on a page served from `example.com`) counts as external — hostname equality is exact, not suffix-based. Port and scheme differences do not affect `hostname` (it strips both), so `https://host:8443` vs `https://host` counts as the same host.
+`_isExternal(link)`: not `isContentEditable`, protocol `http:` or `https:`, and `hostname !== window.location.hostname`. A subdomain (`app.example.com` on a page served from `example.com`) counts as external — hostname equality is exact, not suffix-based. Port and scheme differences do not affect `hostname`, so `https://host:8443` vs `https://host` counts as the same host.
 
-### Script-load lifecycle
+The protocol check also keeps the component independent of `ln-obfuscator`. A ROT-encoded URL (`uggcf://…`) is not `https:`, so it is ignored until it is decoded, whichever of the two runs first.
 
-Both the click delegate and the observer are wrapped in `guardBody` (`ln-core`): if `document.body` is `null` at script eval (e.g. loaded in `<head>` without `defer`), setup re-schedules itself for `DOMContentLoaded`. The initial `_processLinks()` scan follows the same `readyState === 'loading'` check. A `window.lnExternalLinks` sentinel guards against double-execution if the script loads twice.
+`isContentEditable` is read when the link is seen or its `href` changes. Turning `contenteditable` on or off later does not revisit its links.
 
-### Processing pipeline
+### Instance
 
-`_processLink(link)`, on every pass (initial scan, observer callback, manual `.process()` call):
+`sync()` runs on construction, on every `href` change and from `.process()`. It compares the "external" test with `this._added`:
 
-1. `data-ln-external-link === 'processed'` → return (idempotency guard, runs first on every pass).
-2. `!_isExternalLink(link)` → return.
-3. `target = '_blank'` (clobbers any pre-existing value).
-4. `rel` tokens merged: `noopener` + `noreferrer` added, existing tokens (`me`, `nofollow`, etc.) survive.
-5. `<span data-ln-external-links-hint>(opens in new tab)</span>` appended as last child.
-6. `data-ln-external-link="processed"` written (the marker for future passes).
-7. `ln-external-links:processed` dispatched (bubbles, not cancelable).
+- **External, nothing added** → `_decorate()`:
+  1. Marker already present → return. It was authored, so the link is opted out.
+  2. `this._added` records the previous `target`, the `rel` tokens that were missing, and the hint span.
+  3. `target = '_blank'`; `noopener` and `noreferrer` join the existing `rel` tokens (`me`, `nofollow`, etc.).
+  4. The hint span is appended as last child, its text resolved by `_hintText(link)`.
+  5. The marker is written and `ln-external-links:processed` dispatched (bubbles, not cancelable).
+- **Not external, something added** → `_restore()` undoes exactly what `_added` recorded.
+- **Otherwise** → nothing. One external URL replaced by another keeps its decoration and fires no second `:processed`.
 
-There is no "before-process" cancelable event — decoration is unconditional once the guards pass.
-
-### MutationObserver scope
-
-Watches `document.body` with `childList: true, subtree: true, attributes: true, attributeFilter: ['href']`. Catches: new `<a>`/`<area>` insertions (direct match and nested via `querySelectorAll`), and `href` mutations on existing anchors (internal→external flips redecorate automatically). Does NOT catch **external→internal href flips on an already-processed link** — the marker guard short-circuits, so the link stays over-decorated (`target="_blank"` on now-internal URL); recovery is consumer-side (clear the marker, strip the written attributes/span manually). Also does not watch `removedNodes` — unnecessary, since all state lives on the element and is removed with it.
+`destroy()` is `_restore()` plus removal of the instance. `ln-core` calls it when a link leaves the document, so a link that is inserted again is decorated again and fires `:processed` again.
 
 ### Click delegation
 
@@ -375,8 +417,12 @@ One delegate on `document.body`, resolving `e.target.closest('a, area')`. No `pr
 
 ### Accessibility
 
-The hint has no i18n hook — the string is hard-coded English. Projects needing localization must patch the compiled bundle or pre-mark every link to skip the component.
+`_hintText(link)` resolves the text: `link.closest('[data-ln-external-links-label]')`, otherwise `<html>`, otherwise the attribute's declared `fallback`. The explicit step to `<html>` is for detached subtrees passed to `.process()`, where `closest()` cannot reach it. A blank value resolves to the fallback.
+
+The attribute itself is not observed: it usually sits on `<html>`, outside the shared observer's `<body>`. The hints are refreshed on `ln-core:locale-change`, the event `ln-core` fires when `lang` changes (`ln-date`, `ln-number` and `ln-time` use the same one).
+
+This is the *declarative attribute string* form of the display-text doctrine ([DOCTRINE.md §4](../../DOCTRINE.md)), as in `data-ln-date-label`. The English string in the source is the failsafe.
 
 ### Cross-component coordination
 
-Imports only `dispatch` and `guardBody` from `ln-core`. Does not listen for any `ln-*` event and is not signaled by `ln-ajax`/data-loading components when they inject markup — decoration is purely insertion-driven via the shared observer.
+None. The component names no other component. `ln-ajax` and data-loading components do not signal it when they inject markup; new links reach it through the shared observer. `ln-obfuscator` reads the hint marker, to leave the hint readable inside an obfuscated container, and writes nothing here.

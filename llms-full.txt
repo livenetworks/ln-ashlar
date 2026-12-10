@@ -1,7 +1,8 @@
 # Ashlar — Full Library Context & Architecture Reference
 
-> Consolidated Single-File Reference for AI Agents & Developers  
-> LiveNetworks unified frontend library — DOM-First, zero-build-required vanilla JS components and SCSS design system.
+> **A DOM-First Frontend Library for Long-Lived Enterprise Applications**  
+> Consolidated Single-File Reference for AI Agents & Developers — Zero-dependency, standards-aligned frontend architecture built on permanent W3C web standards (`data-ln-*` DOM attribute contracts, SCSS design system, event-driven coordination, and local-first data infrastructure across SSR and SPA).  
+> **HTML defines the interface. CSS shapes its presentation. JavaScript brings it to life.**
 
 ---
 
@@ -1037,6 +1038,7 @@ This service module exposes no declarative HTML attributes directly on itself.
 | `attrList` | `(el: HTMLElement, name: String, fallback?: Array)` | `Array<String>` | Live-reads a comma-separated attribute into a trimmed, non-empty string array; ignores `fallback`. |
 | `defineAttrs` | `(instance: Object, dom: HTMLElement, spec: Object)` | `Object` | Installs getter-only properties on `instance` that re-read `dom`'s attributes on every access via the typed readers above (or a custom reader of the same `(el, name, fallback)` shape). Assignment throws in strict mode — nothing is copied into instance state. |
 | `observeAttributes` | `(names: Array<String>, handler: Function)` | `void` | Registers a raw handler on the shared attribute observer for components that own their own lifecycle and need only the attribute half of the invariant — no instance gate, no `data-ln-` prefix gate. `handler(el, attributeName, oldValue)`. |
+| `observeLifecycle` | `(entry: { query: String, onInit?: Function, onSubtreeChange?: Function, onDestroy?: Function })` | `void` | Shared `childList` observer for a component that cannot use `registerComponent`. `query` is required: only matching elements are reported, and a missing one throws. |
 | `cloneTemplate` | `(name: String, componentTag?: String)` | `DocumentFragment\|null` | Clones a `<template data-ln-template="name">` element. Caches template lookups after first retrieval. |
 | `cloneTemplateScoped` | `(root: HTMLElement, name: String, componentTag?: String)` | `DocumentFragment\|null` | Searches for a scoped `<template data-ln-template="name">` within `root` before falling back to document-global lookup. |
 | `fillTemplate` | `(clone: DocumentFragment\|HTMLElement, data: Object)` | `DocumentFragment\|HTMLElement` | Replaces `{{ prop }}` placeholders inside text nodes and element attribute values. |
@@ -1092,7 +1094,7 @@ This service module exposes no declarative HTML attributes directly on itself.
 | Event | Direction | Cancelable | Description | `detail` Object |
 |---|---|---|---|---|
 | `ln-fill` | Emits | No | Dispatched by `lnFill` to trigger data population or reset across fillable containers. | `Object` (record data) \| `null` (reset signal) |
-| `ln-core:locale-change` | Emits | No | Dispatched on `document` whenever a `lang` attribute changes anywhere in the page; `ln-date`, `ln-number` and `ln-time` re-format on it. The language is switched by setting `lang` — never by dispatching this event. | `{}` |
+| `ln-core:locale-change` | Emits | No | Dispatched on `document` whenever a `lang` attribute changes anywhere in the page; `ln-date`, `ln-number` and `ln-time` re-format on it, and `ln-external-links` refreshes its hints. The language is switched by setting `lang` — never by dispatching this event. | `{}` |
 
 ---
 
@@ -2010,12 +2012,12 @@ All events bubble from the parent container (`this.dom`):
 - **Summary:** Automatically detects outbound links to apply security attributes (target="_blank", rel="noopener noreferrer"), accessibility hints, and telemetry events.
 
 > **Classification:** 🟢 Simple component / Global Behavior (Layer 1 - Security & Accessibility)  
-> Runs globally across `document.body` watching all `<a>` and `<area>` elements. When an element's `href` host
+> Attaches to every `a[href]` and `area[href]` on the page. When an element's `href` host
 > differs from `window.location.host`, it sets `target="_blank"`, merges `rel="noopener noreferrer"`,
-> appends a `<span data-ln-external-links-hint>(opens in new tab)</span>`, and marks it with `data-ln-external-link="processed"` to prevent redundant mutations.
+> appends a `<span data-ln-external-links-hint>(opens in new tab)</span>`, and marks it with `data-ln-external-link="processed"`. When the `href` becomes internal, it removes exactly what it added.
 
 #### Minimal HTML Markup & Usage:
-Works automatically on all links within `document.body` without requiring manual trigger attributes.
+Works automatically on all links within `document.body` without requiring manual trigger attributes. A page that is not in English sets one attribute on `<html>` (see *Translated hint* below).
 
 ### Base HTML Markup
 
@@ -2045,6 +2047,34 @@ After processing by `ln-external-links`:
 </div>
 ```
 
+### Translated hint (pages that are not in English)
+
+The default hint is English. Always set `data-ln-external-links-label` on `<html>` when `lang` is not `en`:
+
+```html
+<html lang="mk" data-ln-external-links-label="(се отвора во нов таб)">
+```
+
+With Blade, from the same translation files as the rest of the page:
+
+```blade
+<html lang="{{ app()->getLocale() }}" data-ln-external-links-label="{{ __('(opens in new tab)') }}">
+```
+
+A part of the page in another language can carry its own text; the nearest attribute wins:
+
+```html
+<blockquote lang="de" data-ln-external-links-label="(öffnet in neuem Tab)">
+    <a href="https://example.de">Quelle</a>
+</blockquote>
+```
+
+Rules:
+
+- The text is inserted as is, so include the parentheses.
+- A missing or blank value gives the default `(opens in new tab)`. The hint cannot be switched off.
+- It is read when a link is decorated and when `lang` changes. Render it on the server. A page that switches language without a reload changes `lang` and the label together; changing only the label affects links decorated after it.
+
 ---
 
 #### Declarative API Contract (Attributes & Events):
@@ -2052,20 +2082,21 @@ After processing by `ln-external-links`:
 
 | Attribute | Element | Type / Values | Default | Description |
 |---|---|---|---|---|
-| `data-ln-external-link` | `<a>`, `<area>` | `String` | — | Automatically stamped as `processed` after sanitization to prevent duplicate processing. |
-| `data-ln-external-links-hint` | `<span>` | `Marker` | — | Marks the visually hidden "(opens in new tab)" hint span appended inside a processed link. |
+| `data-ln-external-link` | `<a>`, `<area>` | `String` | — | Stamped as `processed` on a decorated link. Authored in markup, it opts the link out of decoration. |
+| `data-ln-external-links-hint` | `<span>` | `Marker` | — | Written by the component. Marks the visually hidden hint span appended inside a processed link. |
+| `data-ln-external-links-label` | `<html>`, any ancestor of a link, or the link | `String` | `(opens in new tab)` | Written by the author. Text of the hint; the nearest one wins. Required in practice on pages that are not in English. |
 
 ### Programmatic JS API (`window.lnExternalLinks`)
 
 | Method | Parameters | Return | Description |
 |---|---|---|---|
-| `window.lnExternalLinks.process` | `(container?: HTMLElement)` | `void` | Manually triggers link processing for all elements within a specified container. |
+| `window.lnExternalLinks.process` | `(container?: HTMLElement)` | `void` | Brings the links in a container up to date immediately. Needed only when the next line of code reads the result; otherwise it happens on the next microtask. |
 
 ### Events API
 
 | Event | Direction | Cancelable | Description | `detail` Object |
 |---|---|---|---|---|
-| `ln-external-links:processed` | Emits | No | Dispatched after an external link is sanitized and secured. | `{ link: HTMLElement, href: String }` |
+| `ln-external-links:processed` | Emits | No | Dispatched after an external link is decorated. Not repeated when one external URL replaces another. | `{ link: HTMLElement, href: String }` |
 | `ln-external-links:clicked` | Emits | No | Dispatched when a user clicks on an external link (useful for telemetry/analytics). | `{ link: HTMLElement, href: String, text: String }` |
 
 ---
@@ -2540,6 +2571,7 @@ populateForm(form, { name: "Jane", age: 31, isAdmin: false });
 |---|---|---|---|
 | `registerComponent` | `(selector: String, attribute: String, ComponentFn: Class\|Function, componentTag?: String, options?: Object)` | `Function` | Registers a component constructor with MutationObserver subtree tracking, auto-instantiation, and automatic `destroy()` teardown on node removal. Attribute reactions are declared via `options.effects` (per-name handlers) and/or `options.onAttrChange` (catch-all), dispatched by the one shared body-level attribute observer; `options.onAttributeChange` / `options.extraAttributes` remain supported. |
 | `observeAttributes` | `(names: Array<String>, handler: Function)` | `void` | Registers a raw handler on the shared attribute observer for components that own their own lifecycle and need only the attribute half of the invariant — no instance gate, no `data-ln-` prefix gate. `handler(el, attributeName, oldValue)`. |
+| `observeLifecycle` | `(entry: { query: String, onInit?: Function, onSubtreeChange?: Function, onDestroy?: Function })` | `void` | Shared `childList` observer for a component that cannot use `registerComponent`. `query` is required: only matching elements are reported, and a missing one throws. |
 | `cloneTemplate` | `(name: String, componentTag?: String)` | `DocumentFragment\|null` | Clones a `<template data-ln-template="name">` element. Caches template lookups after first retrieval. |
 | `cloneTemplateScoped` | `(root: HTMLElement, name: String, componentTag?: String)` | `DocumentFragment\|null` | Searches for a scoped `<template data-ln-template="name">` within `root` before falling back to document-global lookup. |
 | `fillTemplate` | `(clone: DocumentFragment\|HTMLElement, data: Object)` | `DocumentFragment\|HTMLElement` | Replaces `{{ prop }}` placeholders inside text nodes and element attribute values. |

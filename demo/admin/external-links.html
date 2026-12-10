@@ -44,9 +44,9 @@
 	(function () {
 		var KEY = 'ln-demo-engine';
 		var HREF = {
-			ashlar: 'dist/admin.css?v=2.7.0',
-			tailwind: 'dist/admin-tailwind.css?v=2.7.0',
-			relaxed: 'dist/admin-relaxed.css?v=2.7.0'
+			ashlar: 'dist/admin.css?v=2.8.0',
+			tailwind: 'dist/admin-tailwind.css?v=2.8.0',
+			relaxed: 'dist/admin-relaxed.css?v=2.8.0'
 		};
 		var root = document.documentElement;
 		var engine = 'ashlar';
@@ -99,8 +99,8 @@
 		document.addEventListener('DOMContentLoaded', markActive);
 	})();
 	</script>
-	<link rel="stylesheet" href="../themes/enterprise-edge.css?v=2.7.0">
-	<link rel="stylesheet" href="../dist/ashlar-dev.css?v=2.7.0">
+	<link rel="stylesheet" href="../themes/enterprise-edge.css?v=2.8.0">
+	<link rel="stylesheet" href="../dist/ashlar-dev.css?v=2.8.0">
 		<script src="../dist/ashlar.iife.js" defer></script>
 	<script src="dist/demo.js" defer></script>
 </head>
@@ -308,7 +308,7 @@
 			</main>
 
 			<footer>
-				<small>ashlar-gui v2.7.0</small>
+				<small>ashlar-gui v2.8.0</small>
 			</footer>
 		</aside>
 		<script>
@@ -351,10 +351,10 @@
 					<section class="section-card">
 						<header><h3>Overview</h3></header>
 						<main>
-							<p><strong><code>ln-external-links</code></strong> runs globally across <code>document.body</code> watching all <code>&lt;a&gt;</code> and <code>&lt;area&gt;</code> elements. When an element's <code>href</code> hostname differs from <code>window.location.host</code>, it sets <code>target="_blank"</code>, merges <code>rel="noopener noreferrer"</code>, appends an accessible <code>&lt;span data-ln-external-links-hint&gt;(opens in new tab)&lt;/span&gt;</code>, and marks it with <code>data-ln-external-link="processed"</code> to prevent redundant mutations.</p>
+							<p><strong><code>ln-external-links</code></strong> attaches to every <code>a[href]</code> and <code>area[href]</code> on the page. When an element's <code>href</code> hostname differs from <code>window.location.host</code>, it sets <code>target="_blank"</code>, merges <code>rel="noopener noreferrer"</code>, appends an accessible <code>&lt;span data-ln-external-links-hint&gt;(opens in new tab)&lt;/span&gt;</code>, and marks it with <code>data-ln-external-link="processed"</code>. When the <code>href</code> becomes internal, it removes exactly what it added.</p>
 							<p>There is no opt-in attribute and no imperative init call — the decorator runs autonomously, safely handling initial server-rendered markup and dynamic links added via AJAX.</p>
 							<p>The component exists because external-link hardening is a tiny, everywhere concern. The project that gets it right does it once, in one place, and forgets it. The project that gets it wrong scatters one-off hand-decorations across templates, misses the dynamic ones loaded by AJAX, and ships the day a new contributor adds an <code>&lt;a href="https://..."&gt;</code> without thinking about <code>rel</code>.</p>
-							<p>"External" is defined precisely as <em>hostname inequality</em>: the link's <code>hostname</code> is non-empty AND differs from <code>window.location.hostname</code>. That single test rejects <code>mailto:</code>, <code>tel:</code>, <code>javascript:</code>, relative paths, and same-page anchors in one line. It does <strong>not</strong> distinguish ports or protocols — different ports on the same host are "internal." Subdomains of the same root are "external."</p>
+							<p>"External" is defined precisely as <em>hostname inequality</em>: an <code>http:</code> or <code>https:</code> link whose <code>hostname</code> differs from <code>window.location.hostname</code>. That rules out <code>mailto:</code>, <code>tel:</code>, <code>javascript:</code>, relative paths, and same-page anchors. Links in editable content (<code>contenteditable</code>) are left alone too, because a decoration there would be saved with the text. It does <strong>not</strong> distinguish ports or protocols — different ports on the same host are "internal." Subdomains of the same root are "external."</p>
 							<p>For the full guide see the <a href="https://github.com/livenetworks/ln-ashlar/blob/main/js/ln-external-links/README.md"><code>ln-external-links</code> README</a> and the <a href="https://github.com/livenetworks/ln-ashlar/blob/main/js/ln-external-links/README.md">architecture reference</a>.</p>
 						</main>
 					</section>
@@ -363,7 +363,7 @@
 					<section class="section-card">
 						<header><h3>Anatomy</h3></header>
 						<main>
-							<p>There is no markup contract. Every <code>&lt;a&gt;</code> and <code>&lt;area&gt;</code> on the page participates by default. The "before" / "after" view tells the whole story:</p>
+							<p>There is no per-link markup contract. Every <code>&lt;a&gt;</code> and <code>&lt;area&gt;</code> on the page participates by default. The "before" / "after" view tells the whole story:</p>
 <pre><code>&lt;!-- Before (your authored HTML) --&gt;
 &lt;a href="https://example.com"&gt;Read more&lt;/a&gt;
 
@@ -388,7 +388,7 @@
 							<p><code>noopener</code> strips <code>window.opener</code> in the new tab — without it, the destination site can call <code>window.opener.location = '...'</code> and silently navigate the source tab to a phishing page (the classic "tabnabbing" exploit). Modern browsers already apply this semantics to <code>target="_blank"</code> by default since 2021, but <code>rel="noopener"</code> remains recommended as defense-in-depth and for older browsers — it costs nothing to set. <code>noreferrer</code> additionally suppresses the <code>Referer</code> header on the outgoing request — a privacy posture, not a security primitive.</p>
 
 							<h4>Accessibility — the hidden hint</h4>
-							<p>WCAG 2.4.4 ("Link Purpose") expects a verbal cue when <code>target="_blank"</code> opens a link in a new tab. The component appends an English-language hint span (<code>(opens in new tab)</code>) inside every processed link. Sighted users see no change because a rule in <code>ashlar-core.css</code> clips the <code>data-ln-external-links-hint</code> span to a 1×1 box; screen readers announce the suffix when the link receives focus.</p>
+							<p>WCAG 2.4.4 ("Link Purpose") expects a verbal cue when <code>target="_blank"</code> opens a link in a new tab. The component appends a hint span inside every processed link: <code>(opens in new tab)</code>, or the text the page sets in <code>data-ln-external-links-label</code>. Sighted users see no change because a rule in <code>ashlar-core.css</code> clips the <code>data-ln-external-links-hint</code> span to a 1×1 box; screen readers announce the suffix when the link receives focus.</p>
 						</main>
 					</section>
 
@@ -415,7 +415,10 @@
 								</tbody>
 							</table>
 							</div>
-						</mai					<!-- Live demo -->
+						</main>
+					</section>
+
+					<!-- Live demo -->
 					<section class="section-card" id="external-links-demo" data-demo-html>
 						<header><h3>Live demo — decorated vs. untouched</h3></header>
 						<main>
@@ -464,7 +467,7 @@
 					<section class="section-card" data-demo-html>
 						<header><h3>Example — Dynamically inserted external links</h3></header>
 						<main>
-							<p>The <code>MutationObserver</code> watches <code>document.body</code> with <code>childList: true, subtree: true</code>. New <code>&lt;a&gt;</code> nodes (and any nested in inserted subtrees) get decorated automatically. Click the button to insert a fragment containing one external and one internal link via <code>innerHTML</code>; watch the inserted external link gain its decoration in DevTools.</p>
+							<p>Links added after load get decorated automatically, nested ones too. Click the button to insert a fragment containing one external and one internal link via <code>innerHTML</code>; watch the inserted external link gain its decoration in DevTools.</p>
 							<nav class="demo-actions">
 								<button type="button" id="demo-insert-link">
 									<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-plus"></use></svg>
@@ -478,19 +481,37 @@
 
 					<!-- href mutation demo -->
 					<section class="section-card" data-demo-html>
-						<header><h3>Example — Mutating <code>href</code> redecorates automatically</h3></header>
+						<header><h3>Example — Following <code>href</code> changes</h3></header>
 						<main>
-							<p>The <code>MutationObserver</code> watches <code>attributeFilter: ['href']</code> in addition to <code>childList</code>. Changing an existing link's <code>href</code> from internal to external triggers <code>_processLink</code> on the next microtask — no manual call needed. The link below starts internal (<code>/dashboard</code>); the first button flips its <code>href</code> to <code>https://example.com</code> and the decoration appears. The reset button restores the original state.</p>
+							<p>The decoration follows the <code>href</code> in both directions, on the next microtask — no manual call needed. The link below starts internal (<code>/dashboard</code>); the first button flips its <code>href</code> to <code>https://example.com</code> and the decoration appears. The second one sets it back, and everything the component added is removed.</p>
 							<p><a id="demo-mutating-link" href="/dashboard">Test link (initially internal)</a></p>
 							<nav class="demo-actions">
 								<button type="button" id="demo-href-flip">
 									<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-check"></use></svg>
-									Flip href to external (observer redecorates automatically)
+									Change href to https://example.com
 								</button>
-								<button type="button" id="demo-href-reset">Reset to /dashboard</button>
+								<button type="button" id="demo-href-reset">Change href back to /dashboard</button>
 							</nav>
 							<pre id="demo-mutating-state"></pre>
 							<p><small>Open DevTools and watch the <code>target</code>, <code>rel</code>, and <code>data-ln-external-link</code> attributes appear after the flip. The state read below is captured synchronously after <code>setAttribute('href', ...)</code> and re-read on <code>ln-external-links:processed</code> — you'll see the values flip on the second microtask.</small></p>
+						</main>
+					</section>
+
+					<!-- Translated hint demo -->
+					<section class="section-card" id="external-links-label-demo" data-demo-html>
+						<header><h3>Example — Translating the screen-reader hint</h3></header>
+						<main>
+							<p>The default hint is English. A page in another language sets its own text once, on <code>&lt;html&gt;</code>, and every external link uses it:</p>
+<pre><code>&lt;html lang="mk" data-ln-external-links-label="(се отвора во нов таб)"&gt;</code></pre>
+							<p>A part of the page in another language can carry its own; the nearest attribute wins. This page is in English, so the first list below has the attribute on its <code>&lt;ul&gt;</code>. Inspect the hidden span inside each link.</p>
+							<ul lang="mk" data-ln-external-links-label="(се отвора во нов таб)">
+								<li><a href="https://mk.wikipedia.org">Википедија</a> — uses the text from the list</li>
+								<li lang="de" data-ln-external-links-label="(öffnet in neuem Tab)"><a href="https://de.wikipedia.org">Wikipedia auf Deutsch</a> — uses the text from its own list item</li>
+							</ul>
+							<ul data-ln-external-links-label="">
+								<li><a href="https://en.wikipedia.org">Wikipedia</a> — a blank value falls back to <code>(opens in new tab)</code></li>
+							</ul>
+							<p><small>The text is inserted as is, so include the parentheses. It is read when a link is decorated and when <code>lang</code> changes: render it on the server, and change both together if the page switches language without a reload.</small></p>
 						</main>
 					</section>
 
@@ -508,13 +529,13 @@
 					<section class="section-card" data-demo-html>
 						<header><h3>Example — Opting out via the unofficial whitelist hatch</h3></header>
 						<main>
-							<p>There is no public opt-out attribute. The unofficial path is to <strong>pre-set</strong> <code>data-ln-external-link="processed"</code> in your markup — the idempotency guard at line 13 treats the link as already-decorated and skips it. The link below is external but pre-marked, so it stays in the same tab without <code>target="_blank"</code>.</p>
+							<p>There is no public opt-out attribute. The unofficial path is to <strong>pre-set</strong> <code>data-ln-external-link="processed"</code> in your markup — a link that arrives with the marker is left as you wrote it. The link below is external but pre-marked, so it stays in the same tab without <code>target="_blank"</code>.</p>
 <pre><code>&lt;a href="https://oauth.example.com/return"
    data-ln-external-link="processed"&gt;
     Continue with Example (same tab)
 &lt;/a&gt;</code></pre>
 							<p><a href="https://oauth.example.com/return" data-ln-external-link="processed" onclick="event.preventDefault(); alert('Demo — would navigate in same tab.');">Continue with Example (same tab)</a></p>
-							<p>Use this for OAuth callbacks, payment processors that require same-tab flows, or any link where <code>target="_blank"</code> is wrong. Document the hatch in your project — it works because of how the guard is implemented, not because the component declares "skip" as a feature.</p>
+							<p>Use this for OAuth callbacks, payment processors that require same-tab flows, or any link where <code>target="_blank"</code> is wrong. Document the hatch in your project.</p>
 						</main>
 					</section>
 
@@ -529,25 +550,19 @@
 							</ul>
 							<p><small>Modifier-key click (Ctrl/Cmd/Shift/middle) bypasses the modal — try it.</small></p>
 						</main>
-					</section>l — try it.</small></p>
-						</main>
 					</section>
 
 					<!-- API -->
 					<section class="section-card">
 						<header><h3>API</h3></header>
 						<main>
-<pre><code>// The only public function. Re-scans a subtree for a, area elements
-// and applies decoration synchronously. Already-processed links no-op.
+<pre><code>// The only public function. Brings the links of a subtree up to date
+// immediately. Links that already are stay as they are.
 window.lnExternalLinks.process(container);
 
-// Default container is document.body — no argument re-scans the whole page.
-window.lnExternalLinks.process();
-
-// To force re-decoration on a link whose href just changed:
-link.removeAttribute('data-ln-external-link');
-window.lnExternalLinks.process(link.parentElement);</code></pre>
-							<p>There is no <code>destroy()</code>, no <code>init()</code>, no per-element instance API. The component is a single document-level click delegate plus a single body-level <code>MutationObserver</code> — both live for the document's lifetime.</p>
+// Default container is document.body.
+window.lnExternalLinks.process();</code></pre>
+							<p>You need it only when your next line of code reads the result. Otherwise new links and changed <code>href</code>s are handled on the next microtask.</p>
 						</main>
 					</section>
 
@@ -591,7 +606,10 @@ window.lnExternalLinks.process(link.parentElement);</code></pre>
 							<p>The host comparison uses <code>hostname</code>, which strips ports. <code>localhost:3000</code> and <code>localhost:8080</code> are "internal" to the component. Same with different protocols on the same host.</p>
 
 							<h4>3. Reading <code>:clicked.detail.text</code> for analytics and getting the hint suffix</h4>
-							<p><code>link.textContent</code> includes the appended <code>(opens in new tab)</code> hint span. Strip it with <code>label.replace(/\s*\(opens in new tab\)\s*$/, '')</code> or read non-hint child nodes manually.</p>
+							<p><code>link.textContent</code> includes the appended <code>(opens in new tab)</code> hint span. Read the child nodes without <code>[data-ln-external-links-hint]</code>; do not strip the suffix as a string, because its text depends on <code>data-ln-external-links-label</code>.</p>
+
+							<h4>4. Leaving the hint in English on a page in another language</h4>
+							<p>Nobody sees it, so it is easy to miss: a screen reader reads an English phrase after every external link. Set <code>data-ln-external-links-label</code> on <code>&lt;html&gt;</code> next to <code>lang</code>.</p>
 						</main>
 					</section>
 
@@ -682,11 +700,8 @@ window.lnExternalLinks.process(link.parentElement);</code></pre>
 	if (mutReset && mutLink) {
 		mutReset.addEventListener('click', function () {
 			mutLink.setAttribute('href', '/dashboard');
-			mutLink.removeAttribute('target');
-			mutLink.removeAttribute('rel');
-			mutLink.removeAttribute('data-ln-external-link');
-			const hint = mutLink.querySelector('[data-ln-external-links-hint]');
-			if (hint) hint.remove();
+			// The next line reads the result, so bring the link up to date now.
+			window.lnExternalLinks.process(mutLink.parentElement);
 			showState('reset');
 		});
 	}
@@ -725,7 +740,7 @@ window.lnExternalLinks.process(link.parentElement);</code></pre>
 		<!-- Footer -->
 		<footer class="app-footer">
 			<span>ashlar-gui &copy; 2026 LiveNetworks</span>
-			<span>Ashlar v2.7.0</span>
+			<span>Ashlar v2.8.0</span>
 		</footer>
 		</main>
 	</div><!-- /.app-wrapper -->

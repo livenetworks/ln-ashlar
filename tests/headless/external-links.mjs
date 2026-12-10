@@ -152,6 +152,48 @@ run('demo/admin/external-links.html', async ({ page }) => {
 	await page.click('#demo-event-clear');
 	assert(await page.$eval('#demo-event-log', el => el.children.length) === 0, 'Log is empty after Clear');
 
+	// ─── Translated hint ───────────────────────────────────────
+
+	section('data-ln-external-links-label: live demo');
+	const labelHints = await page.$$eval('#external-links-label-demo ul a > [data-ln-external-links-hint]', els => els.map(s => s.textContent));
+	assert(labelHints.length === 3, 'Each of the 3 demo links carries one hint');
+	assert(labelHints[0] === '(се отвора во нов таб)', 'Label on an ancestor sets the hint text');
+	assert(labelHints[1] === '(öffnet in neuem Tab)', 'The nearest label wins over an outer one');
+	assert(labelHints[2] === HINT, 'A blank label falls back to the default text');
+
+	section('data-ln-external-links-label: on <html>');
+	const onRoot = await page.evaluate(() => {
+		const root = document.documentElement;
+		const before = document.querySelector('#external-links-demo article a [data-ln-external-links-hint]').textContent;
+		const hintOf = a => a.querySelector('[data-ln-external-links-hint]').textContent;
+		const decorate = (markup, attach) => {
+			const host = document.createElement('section');
+			host.innerHTML = markup;
+			if (attach) document.body.appendChild(host);
+			window.lnExternalLinks.process(host);
+			const text = hintOf(host.querySelector('a'));
+			host.remove();
+			return text;
+		};
+		root.setAttribute('data-ln-external-links-label', '  (root)  ');
+		const result = {
+			attached: decorate('<a href="https://label.example.org/1">x</a>', true),
+			detached: decorate('<a href="https://label.example.org/2">x</a>', false),
+			onLink: decorate('<a href="https://label.example.org/3" data-ln-external-links-label="(link)">x</a>', true),
+			asText: decorate('<a href="https://label.example.org/4" data-ln-external-links-label="&lt;b&gt;x&lt;/b&gt;">x</a>', true),
+			alreadyDecorated: document.querySelector('#external-links-demo article a [data-ln-external-links-hint]').textContent === before
+		};
+		root.removeAttribute('data-ln-external-links-label');
+		result.removed = decorate('<a href="https://label.example.org/5">x</a>', true);
+		return result;
+	});
+	assert(onRoot.attached === '(root)', 'Label on <html> applies to the whole page, trimmed');
+	assert(onRoot.detached === '(root)', 'Label on <html> applies to a detached subtree passed to process()');
+	assert(onRoot.onLink === '(link)', 'Label on the link itself wins over <html>');
+	assert(onRoot.asText === '<b>x</b>', 'Label is inserted as text, never parsed as HTML');
+	assert(onRoot.alreadyDecorated, 'Changing the label does not rewrite links decorated earlier');
+	assert(onRoot.removed === HINT, 'Without a label the default text is used');
+
 	// ─── Dynamic insertion ─────────────────────────────────────
 
 	section('Dynamic insertion');
@@ -238,9 +280,10 @@ run('demo/admin/external-links.html', async ({ page }) => {
 	assert(reprocessed.marker === 'processed' && reprocessed.target === '_blank', 'process(container) decorates links in a detached subtree synchronously');
 	assert(reprocessed.hints === 1, 'process() twice is idempotent (one hint)');
 
-	section('Obfuscator: author .sr-only content is kept, only the marked hint is managed');
+	// The component decodes every text node it is given, author .sr-only included, so the input is encoded.
+	section('Obfuscator: author .sr-only content is decoded and kept beside the hint');
 	await page.evaluate(() => {
-		document.body.insertAdjacentHTML('beforeend', '<a id="obf-sr-regression" href="https://example.org/x" data-ln-obfuscator>Text<span class="sr-only">keep</span></a>');
+		document.body.insertAdjacentHTML('beforeend', '<a id="obf-sr-regression" href="uggcf://rknzcyr.bet/k" data-ln-obfuscator>Grkg<span class="sr-only">xrrc</span></a>');
 	});
 	await page.evaluate(() => new Promise(r => setTimeout(r, 300)));
 	const obfSr = await page.evaluate(() => {
@@ -254,6 +297,86 @@ run('demo/admin/external-links.html', async ({ page }) => {
 	});
 	assert(obfSr.hints === 1, 'Obfuscated link carries exactly one marked hint');
 	assert(obfSr.authored === 1 && obfSr.authoredText === 'keep', 'Author-written .sr-only content is preserved');
+
+	// ─── Own traces only ───────────────────────────────────────
+
+	section('href changes from external to internal: the author markup returns');
+	const restored = await page.evaluate(async () => {
+		const settle = () => new Promise(r => setTimeout(r, 50));
+		document.body.insertAdjacentHTML('beforeend',
+			'<p id="restore-demo"><a href="https://example.org/a">plain</a><a href="https://example.org/b" target="report" rel="me noopener">authored</a></p>');
+		await settle();
+		const links = [...document.querySelectorAll('#restore-demo a')];
+		const decorated = links.map(a => a.target + '|' + a.rel);
+		links.forEach(a => a.setAttribute('href', '/internal'));
+		await settle();
+		const internal = links.map(a => a.outerHTML);
+		links.forEach(a => a.setAttribute('href', 'https://example.org/c'));
+		await settle();
+		return { decorated, internal, again: links.map(a => a.querySelectorAll('[data-ln-external-links-hint]').length) };
+	});
+	assert(restored.decorated[0] === '_blank|noopener noreferrer' && restored.decorated[1] === '_blank|me noopener noreferrer', 'Both links are decorated while external');
+	assert(restored.internal[0] === '<a href="/internal">plain</a>', 'Plain link returns to exactly what the author wrote');
+	assert(restored.internal[1] === '<a href="/internal" target="report" rel="me noopener">authored</a>', 'Authored target and rel are restored, not removed');
+	assert(restored.again.every(n => n === 1), 'Back to external: decorated again, one hint each');
+
+	section('process() is synchronous');
+	const sync = await page.evaluate(() => {
+		const host = document.createElement('p');
+		host.innerHTML = '<a href="https://example.org/s">s</a>';
+		document.body.appendChild(host);
+		const link = host.firstChild;
+		window.lnExternalLinks.process(host);
+		const inserted = link.target;
+		link.setAttribute('href', '/internal');
+		window.lnExternalLinks.process(host);
+		const internal = link.outerHTML;
+		link.setAttribute('href', 'https://example.org/s');
+		window.lnExternalLinks.process(host);
+		return { inserted, internal, external: link.target };
+	});
+	assert(sync.inserted === '_blank' && sync.external === '_blank', 'A new link and a link that became external are decorated on the same line');
+	assert(sync.internal === '<a href="/internal">s</a>', 'A link that became internal is restored on the same line');
+
+	section('Only http(s) links are decorated');
+	const schemes = await page.evaluate(async () => {
+		document.body.insertAdjacentHTML('beforeend', '<p id="scheme-demo"><a href="ftp://example.org/f">f</a><a href="uggcf://rknzcyr.bet/k">encoded</a></p>');
+		await new Promise(r => setTimeout(r, 50));
+		return [...document.querySelectorAll('#scheme-demo a')].map(a => a.hasAttribute('data-ln-external-link'));
+	});
+	assert(schemes.every(v => v === false), 'ftp: and an encoded scheme are left alone');
+
+	section('Editable content is never decorated');
+	const editable = await page.evaluate(async () => {
+		const settle = () => new Promise(r => setTimeout(r, 50));
+		document.body.insertAdjacentHTML('beforeend', '<div id="editable-demo" contenteditable="true"><a href="https://example.org/e">e</a></div>');
+		await settle();
+		const host = document.getElementById('editable-demo');
+		const inserted = host.innerHTML;
+		host.querySelector('a').setAttribute('href', 'https://example.org/e2');
+		await settle();
+		return { inserted, edited: host.innerHTML };
+	});
+	assert(editable.inserted === '<a href="https://example.org/e">e</a>', 'Inserted with its editor: untouched');
+	assert(editable.edited === '<a href="https://example.org/e2">e</a>', 'URL changed inside the editor: untouched');
+
+	section('Language change refreshes the hint');
+	const relabelled = await page.evaluate(async () => {
+		const root = document.documentElement;
+		const read = () => document.querySelector('#external-links-demo article a [data-ln-external-links-hint]').textContent;
+		const settle = () => new Promise(r => setTimeout(r, 50));
+		const lang = root.getAttribute('lang');
+		root.setAttribute('lang', 'mk');
+		root.setAttribute('data-ln-external-links-label', '(се отвора во нов таб)');
+		await settle();
+		const mk = read();
+		root.setAttribute('lang', lang);
+		root.removeAttribute('data-ln-external-links-label');
+		await settle();
+		return { mk, back: read() };
+	});
+	assert(relabelled.mk === '(се отвора во нов таб)', 'Changing lang together with the label updates decorated links');
+	assert(relabelled.back === HINT, 'Changing back restores the default text');
 
 	// ─── Confirm-before-leaving interstitial ───────────────────
 

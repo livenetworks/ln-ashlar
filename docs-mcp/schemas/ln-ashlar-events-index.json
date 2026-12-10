@@ -557,11 +557,12 @@
 			"listened_by": [
 				"ln-count",
 				"ln-date",
+				"ln-external-links",
 				"ln-number",
 				"ln-time"
 			],
 			"cancelable": false,
-			"description": "Dispatched on `document` whenever a `lang` attribute changes anywhere in the page; `ln-date`, `ln-number` and `ln-time` re-format on it. The language is switched by setting `lang` — never by dispatching this event.",
+			"description": "Dispatched on `document` whenever a `lang` attribute changes anywhere in the page; `ln-date`, `ln-number` and `ln-time` re-format on it, and `ln-external-links` refreshes its hints. The language is switched by setting `lang` — never by dispatching this event.",
 			"detail": "{}",
 			"source": "static"
 		},
@@ -1123,7 +1124,7 @@
 			],
 			"listened_by": [],
 			"cancelable": false,
-			"description": "Dispatched after an external link is sanitized and secured.",
+			"description": "Dispatched after an external link is decorated. Not repeated when one external URL replaces another.",
 			"detail": "{ link: HTMLElement, href: String }",
 			"source": "static"
 		},

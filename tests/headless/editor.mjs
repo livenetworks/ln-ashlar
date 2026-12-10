@@ -126,6 +126,28 @@ run('demo/admin/editor.html', async ({ page }) => {
 	assert(pre.links.length === 2 && pre.links[0] === 'https://linkedin.com' && pre.links[1] === 'https://github.com', 'two links (linkedin, github)');
 
 	// ─── Inline formatting, events, shortcuts ──────────────────
+	section('Pre-filled: saved content carries no link decoration');
+	const typeAtEnd = async text => {
+		await page.evaluate(sel => {
+			const surface = document.querySelector(sel);
+			surface.scrollIntoView({ block: 'center' });
+			surface.focus();
+			const range = document.createRange();
+			range.selectNodeContents(surface);
+			range.collapse(false);
+			getSelection().removeAllRanges();
+			getSelection().addRange(range);
+		}, surfaceSel('demo-prefilled'));
+		await page.keyboard.type(text);
+		await page.evaluate(() => new Promise(r => setTimeout(r, 100)));
+		return page.$eval('#demo-prefilled', el => el.value);
+	};
+	const typed = await typeAtEnd('!');
+	assert(typed.includes('!') && typed.includes('<a href="https://linkedin.com">LinkedIn</a>'), 'Typing saves the external link exactly as authored');
+	await page.$eval(surfaceSel('demo-prefilled') + ' a', a => a.setAttribute('href', 'https://example.org/changed'));
+	const relinked = await typeAtEnd('?');
+	assert(relinked.includes('https://example.org/changed') && !relinked.includes('data-ln-external'), 'Changing the URL of a link and typing saves no hint and no marker');
+
 	section('Full toolbar: bold via toolbar click syncs textarea + fires changed');
 	await record('demo-full');
 	await typeInto('demo-full', 'hello');
@@ -349,7 +371,7 @@ run('demo/admin/editor.html', async ({ page }) => {
 	assert(reinit.display === 'none', 'textarea hidden again after re-init');
 	assert(reinit.seeded, 'new surface seeded from textarea value');
 
-	// ─── Form integration (last: demo handlers call lnForm.populate / lnForm.reset) ───
+	// ─── Form integration (last: demo handlers call lnForm.fill / lnForm.reset) ───
 	section('Form integration: Save submits current HTML');
 	assert(await page.$eval('#demo-form-output', el => el.hidden), 'output <pre> hidden before Save');
 	await typeInto('demo-form-editor', 'Draft');

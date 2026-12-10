@@ -24,7 +24,8 @@ tags: [interactions, confirmation, validation]
 - Morphs button contents during confirmation (swaps `hidden` on child states, updates text, or swaps the icon to a check).
 - Automatically resets back to the idle state if the timeout (default: 3s) expires without a second click.
 - Steps out of the way of the default action on the second click, letting the native `click` or `submit` event proceed.
-- Stops propagation on both clicks, so neither the arming nor the accepting click reaches an ancestor click surface (clickable card, row handler).
+- Stops the first (arming) click at the button: neither the button's own later listeners nor any ancestor receives it.
+- Lets the second (confirmed) click bubble, on purpose. Delegated handlers on an ancestor, such as `ln-table` row actions (`data-ln-table-row-action`), depend on it. Do not add `stopPropagation()` to the second click.
 - Located in [`components/ln-confirm/src/ln-confirm.js`](../../components/ln-confirm/src/ln-confirm.js).
 
 > [!NOTE]
@@ -163,6 +164,7 @@ icon swap.
 > [!CAUTION]
 > 1. **Strict UX Limitation:** `ln-confirm` is strictly designed for **single-element, low-impact actions** (e.g. deleting a single table row, archiving one entry). Using `ln-confirm` for bulk actions or high-impact destructive operations is strictly forbidden. In those scenarios, a confirmation modal ([`ln-modal`](./ln-modal.md)) MUST be used.
 > 2. **Double-Submit Prevention:** Ensure your handler disables the button after the second click to prevent duplicate form submissions during slow network fetches.
+> 3. **Clickable Ancestors:** A card or row with its own `click` listener also receives the confirmed click. Skip clicks that start on a control: `if (e.target.closest('a, button, input, select, textarea')) return;`. [`ln-link`](./ln-link.md) and [`ln-table`](./ln-table.md) already do.
 
 ---
 
@@ -187,7 +189,7 @@ sequenceDiagram
     alt Second click within timeout window
         User->>Button: Second click (Click)
         Button->>JS: Intercept second click
-        JS->>DOM: Release native click event
+        JS->>DOM: Release native click event (bubbles to ancestors)
         DOM->>DOM: Trigger native submit / click action
         JS->>Button: Reset to idle (restore text/icon)
     else Timeout expires

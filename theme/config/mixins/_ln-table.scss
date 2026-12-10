@@ -140,7 +140,7 @@
 // Declared on the parent: the thead is in a sibling subtree.
 
 @mixin ln-table-toolbar-stack {
-	--table-toolbar-block-size: calc(2 * var(--card-padding-y) + var(--control-line-height) + 2 * var(--size-xs) + 3 * var(--border-width));
+	--table-toolbar-block-size: calc(2 * (var(--card-padding-y) - var(--size-xs-up)) + var(--control-line-height) + 2 * var(--btn-padding-y) + 3 * var(--border-width));
 
 	> :has(+ table) {
 		min-block-size: var(--table-toolbar-block-size);

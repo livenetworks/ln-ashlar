@@ -185,7 +185,7 @@ body.ln-modal-open {
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   [data-ln-reveal=idle] {
     opacity: 0;
   }

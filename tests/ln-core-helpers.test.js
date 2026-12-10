@@ -10,9 +10,15 @@ import {
 	isUsableTarget,
 	shouldIgnoreClick,
 	registerComponent,
+	observeLifecycle,
 	findElements,
 	readValue
 } from '../components/ln-core/index.js';
+
+test('observeLifecycle rejects an entry without a query', () => {
+	assert.throws(() => observeLifecycle({ onInit: () => {} }), /requires a "query"/);
+	assert.throws(() => observeLifecycle(), /requires a "query"/);
+});
 
 test('shouldIgnoreClick detects modified clicks and non-primary mouse buttons', () => {
 	assert.equal(shouldIgnoreClick({ button: 0 }), false);

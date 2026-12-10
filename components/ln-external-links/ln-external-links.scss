@@ -2,7 +2,8 @@
 // ln-external-links — Functional Hiding Contract
 // ==========================================================================
 
-// The injected "(opens in new tab)" hint is a screen-reader-only span. This file
+// The injected hint ("(opens in new tab)" by default, or the text authored in
+// data-ln-external-links-label) is a screen-reader-only span. This file
 // ships in the CORE bundle and the theme `.sr-only` utility does not, so the
 // hiding cannot be delegated to the theme.
 @use '../../theme/config/mixins/display' as *;

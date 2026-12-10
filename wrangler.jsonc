@@ -12,6 +12,7 @@
   "assets": {
     "directory": "./demo",
     "binding": "ASSETS",
+    "html_handling": "none",
     "run_worker_first": [
       "/admin/data/api.php",
       "/docuflow/api/*",

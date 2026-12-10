@@ -2,7 +2,8 @@ import { run, assert, BASE_URL } from './_harness.mjs';
 
 // demo/admin/src/pages/ajax.html is a documentation-only page: it has no live
 // ln-ajax demo (the data-ln-ajax markup appears only inside <pre><code> samples).
-// This is therefore a smoke test of the page structure, taken from that source.
+// The first part is therefore a smoke test of the page structure, taken from that source.
+// The second part injects its own markup and checks which clicks and submits ln-ajax intercepts.
 
 const PAGE_URL = BASE_URL + 'ajax.html';
 const SECTION_TITLES = [
@@ -77,4 +78,55 @@ run('demo/admin/ajax.html', async ({ page }) => {
 	section('Code samples');
 	const preCount = await page.evaluate(() => document.querySelectorAll('section.section-card pre > code').length);
 	assert(preCount === 8, `8 code samples present (got ${preCount})`);
+
+	// ─── Interception of markup added after load ───────────────
+
+	await page.evaluate(() => {
+		window.__requests = [];
+		window.fetch = (url, opts) => {
+			window.__requests.push((opts && opts.method || 'GET') + ' ' + new URL(url, location.href).pathname);
+			return Promise.resolve(new Response('{"content":{}}', { headers: { 'Content-Type': 'application/json' } }));
+		};
+		// Whatever ln-ajax does not intercept must not navigate away from the test.
+		const stop = e => e.preventDefault();
+		window.addEventListener('click', e => { if (e.target.closest('a')) stop(e); });
+		window.addEventListener('submit', stop);
+		document.body.insertAdjacentHTML('beforeend', '<section id="ajax-probe"></section>');
+	});
+	const settle = () => page.evaluate(() => new Promise(r => setTimeout(r, 50)));
+	const insert = async (selector, html) => {
+		await page.evaluate((s, h) => document.querySelector(s).insertAdjacentHTML('beforeend', h), selector, html);
+		await settle();
+	};
+	const requestsAfterClick = async selector => {
+		await page.evaluate(s => { window.__requests.length = 0; document.querySelector(s).click(); }, selector);
+		await settle();
+		return page.evaluate(() => window.__requests.join(', '));
+	};
+
+	section('Inserted root');
+	await insert('#ajax-probe', '<nav id="probe-root" data-ln-ajax><a id="in-new-root" href="/probe/new-root">x</a></nav>');
+	assert(await requestsAfterClick('#in-new-root') === 'GET /probe/new-root', 'Link of a root inserted after load is intercepted');
+
+	section('Markup inserted into a live root (every ajax swap does this)');
+	await insert('#probe-root', '<p><a id="in-live-root" href="/probe/live-root">x</a></p><a id="direct-link" href="/probe/direct">x</a>');
+	assert(await requestsAfterClick('#in-live-root') === 'GET /probe/live-root', 'Nested link is intercepted');
+	assert(await requestsAfterClick('#direct-link') === 'GET /probe/direct', 'Link inserted as a direct child is intercepted');
+	await insert('#probe-root', '<form id="live-form" method="post" action="/probe/form"><button id="live-submit">x</button></form>');
+	assert(await requestsAfterClick('#live-submit') === 'POST /probe/form', 'Form is intercepted, exactly once');
+
+	section('Attribute set on an existing element');
+	await insert('#ajax-probe', '<div id="late-root"><a id="late-link" href="/probe/late">x</a></div>');
+	assert(await requestsAfterClick('#late-link') === '', 'Not intercepted before the attribute is set');
+	await page.evaluate(() => document.getElementById('late-root').setAttribute('data-ln-ajax', ''));
+	await settle();
+	assert(await requestsAfterClick('#late-link') === 'GET /probe/late', 'Intercepted after the attribute is set');
+
+	section('Opt-out and public API');
+	await insert('#probe-root', '<a id="opted-out" href="/probe/off" data-ln-ajax="false">x</a>');
+	assert(await requestsAfterClick('#opted-out') === '', 'data-ln-ajax="false" inside a live root is not intercepted');
+	await page.evaluate(() => window.lnAjax.destroy(document.getElementById('probe-root')));
+	assert(await requestsAfterClick('#in-live-root') === '', 'window.lnAjax.destroy(root) releases its links');
+	await page.evaluate(() => window.lnAjax(document.getElementById('probe-root')));
+	assert(await requestsAfterClick('#in-live-root') === 'GET /probe/live-root', 'window.lnAjax(root) attaches them again');
 });

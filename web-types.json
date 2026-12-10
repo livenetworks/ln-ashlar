@@ -1,7 +1,7 @@
 {
 	"$schema": "https://json.schemastore.org/web-types",
 	"name": "@livenetworks/ashlar",
-	"version": "2.7.0",
+	"version": "2.8.0",
 	"framework": "html",
 	"contributions": {
 		"html": {
@@ -744,9 +744,16 @@
 				},
 				{
 					"name": "data-ln-external-links-hint",
-					"description": "Marks the visually hidden ",
+					"description": "Marks the visually hidden hint span appended inside a processed link",
 					"value": {
 						"type": "boolean"
+					}
+				},
+				{
+					"name": "data-ln-external-links-label",
+					"description": "Text of the screen reader hint, for pages that are not in English. Set on the html element for the whole page, or on any ancestor for one part of it; the nearest one wins. Read when a link is decorated and when the page language changes.",
+					"value": {
+						"type": "string"
 					}
 				},
 				{

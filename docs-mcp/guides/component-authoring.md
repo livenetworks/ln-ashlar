@@ -134,10 +134,14 @@ defineAttrs(this, dom, {
 getter-only — assignment throws in strict mode — because nothing is copied
 into instance state; there is no cached value to invalidate.
 
-Components with a bespoke `childList` lifecycle that doesn't fit
-`registerComponent`'s shape at all (rare — three components in the library
-do this) use `observeAttributes(names, handler)` for the attribute half
-instead. See `components/ln-core/README.md` for the full contract of both.
+A component for native elements is an ordinary registration with an element
+selector: `registerComponent('a[href], area[href]', …)` in `ln-external-links`.
+Attributes named in brackets are observed and reach `onAttributeChange`.
+
+The rare component that cannot have an instance on its host (`ln-icon`,
+`ln-link`) uses `observeAttributes(names, handler)` and
+`observeLifecycle({ query, onInit })` instead; `query` is required. See
+`components/ln-core/README.md` for the full contract.
 
 ---
 

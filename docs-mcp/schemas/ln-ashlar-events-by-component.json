@@ -414,7 +414,7 @@
 				{
 					"name": "ln-core:locale-change",
 					"cancelable": false,
-					"description": "Dispatched on `document` whenever a `lang` attribute changes anywhere in the page; `ln-date`, `ln-number` and `ln-time` re-format on it. The language is switched by setting `lang` — never by dispatching this event.",
+					"description": "Dispatched on `document` whenever a `lang` attribute changes anywhere in the page; `ln-date`, `ln-number` and `ln-time` re-format on it, and `ln-external-links` refreshes its hints. The language is switched by setting `lang` — never by dispatching this event.",
 					"detail": "{}",
 					"source": "static"
 				},
@@ -554,7 +554,7 @@
 				{
 					"name": "ln-core:locale-change",
 					"cancelable": false,
-					"description": "Dispatched on `document` whenever a `lang` attribute changes anywhere in the page; `ln-date`, `ln-number` and `ln-time` re-format on it. The language is switched by setting `lang` — never by dispatching this event.",
+					"description": "Dispatched on `document` whenever a `lang` attribute changes anywhere in the page; `ln-date`, `ln-number` and `ln-time` re-format on it, and `ln-external-links` refreshes its hints. The language is switched by setting `lang` — never by dispatching this event.",
 					"detail": "{}",
 					"source": "static"
 				}
@@ -1286,7 +1286,7 @@
 				{
 					"name": "ln-core:locale-change",
 					"cancelable": false,
-					"description": "Dispatched on `document` whenever a `lang` attribute changes anywhere in the page; `ln-date`, `ln-number` and `ln-time` re-format on it. The language is switched by setting `lang` — never by dispatching this event.",
+					"description": "Dispatched on `document` whenever a `lang` attribute changes anywhere in the page; `ln-date`, `ln-number` and `ln-time` re-format on it, and `ln-external-links` refreshes its hints. The language is switched by setting `lang` — never by dispatching this event.",
 					"detail": "{}",
 					"source": "static"
 				}
@@ -1404,12 +1404,20 @@
 				{
 					"name": "ln-external-links:processed",
 					"cancelable": false,
-					"description": "Dispatched after an external link is sanitized and secured.",
+					"description": "Dispatched after an external link is decorated. Not repeated when one external URL replaces another.",
 					"detail": "{ link: HTMLElement, href: String }",
 					"source": "static"
 				}
 			],
-			"listens": []
+			"listens": [
+				{
+					"name": "ln-core:locale-change",
+					"cancelable": false,
+					"description": "Dispatched on `document` whenever a `lang` attribute changes anywhere in the page; `ln-date`, `ln-number` and `ln-time` re-format on it, and `ln-external-links` refreshes its hints. The language is switched by setting `lang` — never by dispatching this event.",
+					"detail": "{}",
+					"source": "static"
+				}
+			]
 		},
 		"ln-fill": {
 			"emits": [],
@@ -1816,7 +1824,7 @@
 				{
 					"name": "ln-core:locale-change",
 					"cancelable": false,
-					"description": "Dispatched on `document` whenever a `lang` attribute changes anywhere in the page; `ln-date`, `ln-number` and `ln-time` re-format on it. The language is switched by setting `lang` — never by dispatching this event.",
+					"description": "Dispatched on `document` whenever a `lang` attribute changes anywhere in the page; `ln-date`, `ln-number` and `ln-time` re-format on it, and `ln-external-links` refreshes its hints. The language is switched by setting `lang` — never by dispatching this event.",
 					"detail": "{}",
 					"source": "static"
 				},
@@ -2461,7 +2469,7 @@
 				{
 					"name": "ln-core:locale-change",
 					"cancelable": false,
-					"description": "Dispatched on `document` whenever a `lang` attribute changes anywhere in the page; `ln-date`, `ln-number` and `ln-time` re-format on it. The language is switched by setting `lang` — never by dispatching this event.",
+					"description": "Dispatched on `document` whenever a `lang` attribute changes anywhere in the page; `ln-date`, `ln-number` and `ln-time` re-format on it, and `ln-external-links` refreshes its hints. The language is switched by setting `lang` — never by dispatching this event.",
 					"detail": "{}",
 					"source": "static"
 				}

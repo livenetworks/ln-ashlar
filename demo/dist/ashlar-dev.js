@@ -616,7 +616,8 @@ function Re(e, t) {
   le({ observed: e, handler: t }), ie();
 }
 function Me(e) {
-  T().push(e), e.onSubtreeChange && e.query && F().push(e), se();
+  if (!e || !e.query) throw new Error('[ln-core] observeLifecycle requires a "query" selector');
+  T().push(e), e.onSubtreeChange && F().push(e), se();
 }
 function ce(e, t, n, a, l = {}) {
   const i = l.extraAttributes || [], r = l.onAttributeChange || null, d = l.onSubtreeChange || null, o = l.onInit || null, s = l.onAttrChange || null, c = l.effects || null, u = l.attributes || null, f = u ? Le(u) : c, C = u ? new Set(Object.keys(u)) : null, pe = l.persist || null;
@@ -904,6 +905,7 @@ const M = /* @__PURE__ */ new Set([
   "data-ln-error",
   "data-ln-external-link",
   "data-ln-external-links-hint",
+  "data-ln-external-links-label",
   "data-ln-field",
   "data-ln-fill-as",
   "data-ln-fill-form",

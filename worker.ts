@@ -196,8 +196,11 @@ export function createWorkerHandler() {
 			}
 
 			// 4. Static assets lookup (rewriting /demo/* transparently to ./* in demo directory)
+			// With html_handling = "none", resolve trailing-slash directory paths to index.html
 			const assetUrl = new URL(url.toString());
-			assetUrl.pathname = normalizedPath;
+			assetUrl.pathname = normalizedPath.endsWith('/')
+				? `${normalizedPath}index.html`
+				: normalizedPath;
 			const assetResponse = await env.ASSETS.fetch(new Request(assetUrl, request));
 
 			if (assetResponse.status !== 404) {
@@ -215,6 +218,16 @@ export function createWorkerHandler() {
 				}
 				if (normalizedPath === '/workspace' || normalizedPath.startsWith('/workspace/')) {
 					return env.ASSETS.fetch(new Request(new URL('/workspace/index.html', url.origin), request));
+				}
+
+				// Directory without trailing slash (e.g. /admin -> /admin/) so relative links resolve properly
+				const dirIndexProbe = await env.ASSETS.fetch(
+					new Request(new URL(`${normalizedPath}/index.html`, url.origin), { method: 'HEAD' })
+				);
+				if (dirIndexProbe.status !== 404) {
+					const redirectUrl = new URL(url.toString());
+					redirectUrl.pathname = `${url.pathname}/`;
+					return Response.redirect(redirectUrl.toString(), 302);
 				}
 			}
 

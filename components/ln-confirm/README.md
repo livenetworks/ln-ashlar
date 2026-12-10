@@ -128,7 +128,7 @@ The click handler branches on `this.confirming`.
 - The event bubbles naturally to ancestor delegated handlers (such as `ln-table`'s row action listener) while standard interactive checks protect container components like `ln-link` and `ln-table` row selection.
 - `_reset()` runs **synchronously before the handler returns**, so the button is visually reverted in the same frame the action proceeds — no flash of the armed state. A `_submitted` flag guards against a synthetic re-entrant click inside the same handler.
 
-Containment covers listener-based ancestors. It does not cover an ancestor `<a href>`: navigation is activation behavior, cancelled only by `preventDefault` — which would also cancel the confirmed action. Don't nest the button inside the anchor; see [ln-link](../ln-link/README.md), which skips clicks originating from `button`.
+The component never stops the confirmed click, and must not: `ln-table` row actions listen on the table, not on the button. An ancestor with its own `click` listener (a clickable card) therefore receives it too and has to skip clicks that start on a control: `if (e.target.closest('a, button, input, select, textarea')) return;`. [ln-link](../ln-link/README.md) and `ln-table` already do. Don't nest the button inside an `<a href>`: the confirmed click would also follow the link, and the `preventDefault` that stops the navigation would cancel the confirmed action.
 
 There is deliberately no `ln-confirm:accept` event and no second-click cancel signal — "accept" is just the native click; listen on the form `submit`, the link, or the button `click`.
 

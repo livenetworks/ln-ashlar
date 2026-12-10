@@ -3,12 +3,6 @@
 	"component": "ln-obfuscator",
 	"generator": "scripts/sync-ln-schemas.mjs",
 	"attributes": {
-		"data-ln-external-link": {
-			"direction": "both",
-			"sources": [
-				"src/ln-obfuscator.js"
-			]
-		},
 		"data-ln-external-links-hint": {
 			"direction": "author",
 			"sources": [

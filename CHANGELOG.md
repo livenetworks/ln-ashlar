@@ -7,6 +7,58 @@ For GitHub releases and individual release pages, see [GitHub Releases](https://
 
 ---
 
+## [v2.8.0](https://github.com/livenetworks/ln-ashlar/blob/main/releases/v2.8.0.md) — December 10, 2026
+
+> **Summary:** `ln-external-links` and `ln-ajax` react to markup added after page load again, which had been broken since `v2.1.12`. Both are now ordinary `registerComponent` components, `ln-external-links` removes only what it added and never touches editable content, and `observeLifecycle` refuses an entry that could never be called. Also: compact header buttons scale through `--btn-*` tokens, `ln-reveal` is safe to print, and the hint of `ln-external-links` can be translated.
+
+### Overview
+
+**1. Markup Added After Load Works Again.**
+- Since `v2.1.12` the shared `childList` observer skips entries without a `query`, and `ln-external-links` and `ln-ajax` registered without one. Nothing reported it.
+- `ln-ajax`: an inserted `[data-ln-ajax]` root, and every link or form inserted into a live root, are intercepted again. Until now the first ajax swap left its new links and forms doing full page loads.
+- `ln-external-links`: external links added after load get `target`, `rel` and the screen-reader hint again.
+
+**2. `ln-external-links` Keeps To Its Own Traces.**
+- An `href` that changes from external to internal removes exactly what the component added. An authored `target` or `rel` comes back.
+- Links in editable content are never decorated. Changing the URL of a link in `ln-editor` used to save the hint, `target` and marker with the text.
+- Only `http:` and `https:` links are decorated.
+- The hints are refreshed when `lang` changes on `<html>`.
+
+**3. Load Order No Longer Matters.**
+- `ln-obfuscator` no longer deletes what `ln-external-links` wrote. With the two loaded as separate files in the other order, an obfuscated internal link lost the `target` and `rel` its author wrote, and `ln-external-links:processed` carried the encoded URL.
+- New rule in `DOCTRINE.md` §2: a component cleans up only after itself.
+
+**4. `observeLifecycle` Requires a `query`.**
+- A missing `query` throws instead of registering a callback that never runs. The function is now documented in `components/ln-core/README.md`.
+
+**5. Token-Scoped Compact Header Buttons (`panel-header` & `btn-header`).**
+- Removed the descendant `:is(button, a):where(:not(...)) { @include btn-header; }` rule (and the stale `label { --padding-y: var(--size-xs); }` override and unused `@use 'btn' as *;`) from `@mixin panel-header` in `theme/config/mixins/_card.scss`, restoring *One Component, One Definition* and *Delta-Only Inheritance*.
+- Added `--btn-icon-size` support to `@mixin button-base` (`theme/config/mixins/_btn.scss`, defaulting to `1.25rem`) and scoped only the proportional scale delta on `@mixin panel-header` (`--btn-font-size: var(--text-xs)`, `--btn-line-height: 1.25`, `--btn-gap: var(--size-xs)`, `--btn-icon-size: 0.875rem`).
+- Header buttons now shrink proportionally while preserving their density-reactive `--btn-padding-y` and `--btn-padding-x` breathing room across `compact`, `comfortable`, and `spacious` modes — with zero selector specificity clashes and zero leakage to plain header links.
+- Updated `@mixin btn-header` (`theme/config/mixins/_btn.scss`) to match the same proportional token delta (preserving `--btn-padding-y/x` for labeled buttons and square `--size-2xs` padding for icon-only buttons).
+- Aligned `--table-toolbar-block-size` in `theme/config/mixins/_ln-table.scss` and `theme/components/_enterprise-edge.scss` with `var(--btn-padding-y)` so sticky `<thead>` pins cleanly beneath `.ln-table__toolbar` across all density tiers.
+- Updated `docs-mcp/css/cards.md` to document the scoped `--btn-*` token contract.
+
+**6. Print-Safe `ln-reveal`.**
+- Scoped the armed state (`[data-ln-reveal="idle"] { opacity: 0; }`) in `components/ln-reveal/ln-reveal.scss` to `@media screen`. Printing does not scroll, so every section the reader had not reached yet printed as a blank page.
+- Updated `components/ln-reveal/README.md` and `docs-mcp/components/ln-reveal.md` to match.
+
+**7. Translatable Hint in `ln-external-links`.**
+- Added `data-ln-external-links-label`: the text of the screen-reader hint appended to external links. It was hard-coded English, so a screen reader read "(opens in new tab)" on pages in any language.
+- Set it once on `<html>` (`<html lang="mk" data-ln-external-links-label="(се отвора во нов таб)">`), or on any part of the page in another language. The nearest one wins; a missing or blank value keeps `(opens in new tab)`, so existing projects are unchanged.
+- Documented in `components/ln-external-links/README.md` and `docs-mcp/components/ln-external-links.md`, with a live example and headless coverage in `demo/admin/external-links.html`.
+- Repaired two truncated closing tags in the source of that demo page.
+
+### Upgrading
+
+- **Check content saved by `ln-editor`.** It may already contain `<span data-ln-external-links-hint>`, `data-ln-external-link="processed"` and `target="_blank"` on links whose URL was edited. Remove them from the stored HTML.
+- Calls to `window.lnAjax(...)` or `window.lnExternalLinks.process()` after inserting markup are no longer needed. They are harmless.
+- `window.lnExternalLinks` is now a function; `.process()` works as before. `el.lnAjax` is an instance instead of `true`.
+- Removing the `data-ln-external-link` marker no longer forces a second decoration. `ln-external-links:processed` fires when a link becomes external, and again when a removed link is inserted again.
+- Projects that load the standalone files should upgrade `ln-obfuscator` and `ln-external-links` together.
+
+---
+
 ## [v2.7.0](https://github.com/livenetworks/ln-ashlar/blob/main/releases/v2.7.0.md) — December 10, 2026
 
 > **Summary:** Full brand alignment from `ln-ashlar` to **Ashlar** across package exports, compiled JS/CSS bundles, SCSS theme entry points, brand assets, demos, IDE metadata, and AI/MCP documentation — while preserving the `data-ln-*` and `ln-*` DOM namespace for full markup compatibility.

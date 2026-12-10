@@ -1,7 +1,7 @@
 {
   "name": "Ashlar Demos",
   "short_name": "ashlar-demos",
-  "description": "LiveNetworks unified frontend library - Demos and Design System",
+  "description": "Zero-dependency, DOM-first frontend library for maintainable, scalable, and long-lived enterprise web applications — Live Demos",
   "start_url": "/demo/",
   "display": "standalone",
   "background_color": "#090a0f",

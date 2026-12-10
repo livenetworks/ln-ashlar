@@ -1,4 +1,4 @@
-import { guardBody, dispatch, dispatchCancelable, shouldInterceptLink, observeAttributes, observeLifecycle } from '../../ln-core';
+import { dispatch, dispatchCancelable, registerComponent, shouldInterceptLink } from '../../ln-core';
 
 (function () {
 	const DOM_SELECTOR = 'data-ln-ajax';
@@ -19,12 +19,18 @@ import { guardBody, dispatch, dispatchCancelable, shouldInterceptLink, observeAt
 		'data-ln-data-coordinator-scope': { type: 'string', description: 'Excludes form from ln-ajax interception to let data coordinator handle submission' }
 	};
 
-	function _constructor(domRoot) {
-		if (!domRoot.hasAttribute(DOM_SELECTOR)) return;
-		if (domRoot[DOM_ATTRIBUTE]) return;
-		domRoot[DOM_ATTRIBUTE] = true;
+	function _component(dom) {
+		this.dom = dom;
+		_attach(dom);
+		return this;
+	}
 
-		const items = findElements(domRoot);
+	_component.prototype.destroy = function () {
+		_destroy(this.dom);
+	};
+
+	function _attach(root) {
+		const items = findElements(root);
 		_attachLinksAjax(items.links);
 		_attachFormsAjax(items.forms);
 	}
@@ -262,47 +268,16 @@ import { guardBody, dispatch, dispatchCancelable, shouldInterceptLink, observeAt
 		return items;
 	}
 
-	function _domObserver() {
-		guardBody(function () {
-			observeLifecycle({
-				onInit: function (node) {
-					_constructor(node);
-
-					if (!node.hasAttribute(DOM_SELECTOR)) {
-						for (const el of node.querySelectorAll('[' + DOM_SELECTOR + ']')) {
-							_constructor(el);
-						}
-
-						const ajaxRoot = node.closest && node.closest('[' + DOM_SELECTOR + ']');
-						if (ajaxRoot && ajaxRoot.getAttribute(DOM_SELECTOR) !== 'false') {
-							const items = findElements(node);
-							_attachLinksAjax(items.links);
-							_attachFormsAjax(items.forms);
-						}
-					}
-				}
-			});
-
-			observeAttributes([DOM_SELECTOR], function (el) {
-				_constructor(el);
-			});
-		}, 'ln-ajax');
-	}
-
-	function _initializeAll() {
-		for (const element of document.querySelectorAll('[' + DOM_SELECTOR + ']')) {
-			_constructor(element);
+	const constructor = registerComponent(DOM_SELECTOR, DOM_ATTRIBUTE, _component, 'ln-ajax', {
+		attributes: ATTRIBUTES,
+		// Links and forms that arrive inside a live root, which is what every swap does.
+		onSubtreeChange: function (host, mutation) {
+			if (host.getAttribute(DOM_SELECTOR) === 'false') return;
+			for (const node of mutation.addedNodes) {
+				if (node.nodeType === 1) _attach(node);
+			}
 		}
-	}
+	});
 
-	window[DOM_ATTRIBUTE] = _constructor;
-	window[DOM_ATTRIBUTE].destroy = _destroy;
-
-	_domObserver();
-
-	if (document.readyState === 'loading') {
-		document.addEventListener('DOMContentLoaded', _initializeAll);
-	} else {
-		_initializeAll();
-	}
+	constructor.destroy = _destroy;
 })();

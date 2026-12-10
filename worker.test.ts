@@ -25,6 +25,8 @@ function createMockEnv(files: Record<string, string>): WorkerEnv {
 
 const MOCK_ENV = createMockEnv({
 	'/index.html': '<h1>Ashlar Demos</h1>',
+	'/admin/index.html': '<h1>Admin Dashboard</h1>',
+	'/admin/accordion.html': '<h1>Accordion Demo</h1>',
 	'/spa/index.html': '<h1>DocuFlow SPA</h1>',
 	'/docuflow/index.html': '<h1>DocuFlow Admin</h1>',
 	'/admin/data/documents.json': JSON.stringify({
@@ -137,4 +139,33 @@ test('Worker blocks raw .php scripts and resolves SPA deep links', async () => {
 		MOCK_ENV
 	);
 	assert.equal(missingAsset.status, 404);
+});
+
+test('Worker preserves .html URLs and resolves directory index.html with html_handling = none', async () => {
+	const worker = createWorkerHandler();
+
+	const rootRes = await worker.fetch(new Request('https://demo.ashlar.software/'), MOCK_ENV);
+	assert.equal(rootRes.status, 200);
+	assert.equal(await rootRes.text(), '<h1>Ashlar Demos</h1>');
+
+	const htmlRes = await worker.fetch(
+		new Request('https://demo.ashlar.software/admin/accordion.html'),
+		MOCK_ENV
+	);
+	assert.equal(htmlRes.status, 200);
+	assert.equal(await htmlRes.text(), '<h1>Accordion Demo</h1>');
+
+	const dirSlashRes = await worker.fetch(
+		new Request('https://demo.ashlar.software/admin/'),
+		MOCK_ENV
+	);
+	assert.equal(dirSlashRes.status, 200);
+	assert.equal(await dirSlashRes.text(), '<h1>Admin Dashboard</h1>');
+
+	const dirNoSlashRes = await worker.fetch(
+		new Request('https://demo.ashlar.software/admin'),
+		MOCK_ENV
+	);
+	assert.equal(dirNoSlashRes.status, 302);
+	assert.equal(dirNoSlashRes.headers.get('location'), 'https://demo.ashlar.software/admin/');
 });

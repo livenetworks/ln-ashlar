@@ -242,4 +242,4 @@ sequenceDiagram
 
 ## 7. Related Components
 
-- [`ln-confirm`](./ln-confirm.md) — Uses a bubble layout to prompt low-risk user confirmations in-place.
+- [`ln-confirm`](./ln-confirm.md) — Two-click confirmation in the button itself. It renders no bubble; put `data-ln-tooltip` on the same button when it needs one.

@@ -392,13 +392,15 @@ export function observeAttributes(names, handler) {
 }
 
 /**
- * For components that own their own DOM lifecycle and only need the
- * shared childList observer rather than spawning duplicate MutationObservers on document.body.
- * @param {Object} entry - { query?: string, onInit?: function(Element):void, onSubtreeChange?: function(Element, MutationRecord):void, onDestroy?: function(Element):void }
+ * Shared childList observer for a component whose lifecycle does not fit registerComponent.
+ * `query` is required: the observer reports only elements that match it, so an entry
+ * without one would never be called.
+ * @param {Object} entry - { query: string, onInit?: function(Element):void, onSubtreeChange?: function(Element, MutationRecord):void, onDestroy?: function(Element):void }
  */
 export function observeLifecycle(entry) {
+	if (!entry || !entry.query) throw new Error('[ln-core] observeLifecycle requires a "query" selector');
 	_lifecycleRegistry().push(entry);
-	if (entry.onSubtreeChange && entry.query) {
+	if (entry.onSubtreeChange) {
 		_subtreeRegistry().push(entry);
 	}
 	_ensureLifecycleObserver();

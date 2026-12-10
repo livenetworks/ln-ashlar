@@ -843,6 +843,12 @@ input[type=button]:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+button > svg.ln-icon:where(:not(.ln-icon--sm, .ln-icon--lg, .ln-icon--xl)),
+input[type=submit] > svg.ln-icon:where(:not(.ln-icon--sm, .ln-icon--lg, .ln-icon--xl)),
+input[type=reset] > svg.ln-icon:where(:not(.ln-icon--sm, .ln-icon--lg, .ln-icon--xl)),
+input[type=button] > svg.ln-icon:where(:not(.ln-icon--sm, .ln-icon--lg, .ln-icon--xl)) {
+  --icon-size: var(--btn-icon-size, 1.25rem);
+}
 
 button[type=submit],
 input[type=submit] {
@@ -884,6 +890,10 @@ button[type=submit]:disabled,
 input[type=submit]:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+button[type=submit] > svg.ln-icon:where(:not(.ln-icon--sm, .ln-icon--lg, .ln-icon--xl)),
+input[type=submit] > svg.ln-icon:where(:not(.ln-icon--sm, .ln-icon--lg, .ln-icon--xl)) {
+  --icon-size: var(--btn-icon-size, 1.25rem);
 }
 button[type=submit],
 input[type=submit] {
@@ -1109,6 +1119,9 @@ blockquote {
   opacity: 0.5;
   cursor: not-allowed;
 }
+.btn > svg.ln-icon:where(:not(.ln-icon--sm, .ln-icon--lg, .ln-icon--xl)) {
+  --icon-size: var(--btn-icon-size, 1.25rem);
+}
 .btn {
   --color-accent: hsl(var(--color-primary));
   --color-accent-hover: hsl(from var(--color-accent) h s calc(l + var(--accent-hover-shift)));
@@ -1156,6 +1169,9 @@ blockquote {
   opacity: 0.5;
   cursor: not-allowed;
 }
+.btn-soft > svg.ln-icon:where(:not(.ln-icon--sm, .ln-icon--lg, .ln-icon--xl)) {
+  --icon-size: var(--btn-icon-size, 1.25rem);
+}
 .btn-soft {
   --color-accent: hsl(var(--color-primary));
   --btn-bg: color-mix(in srgb, var(--color-accent) 10%, transparent);
@@ -1201,6 +1217,9 @@ blockquote {
 .btn-ghost:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+.btn-ghost > svg.ln-icon:where(:not(.ln-icon--sm, .ln-icon--lg, .ln-icon--xl)) {
+  --icon-size: var(--btn-icon-size, 1.25rem);
 }
 .btn-ghost {
   --btn-bg: transparent;
@@ -1252,6 +1271,9 @@ blockquote {
 .btn-outline:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+.btn-outline > svg.ln-icon:where(:not(.ln-icon--sm, .ln-icon--lg, .ln-icon--xl)) {
+  --icon-size: var(--btn-icon-size, 1.25rem);
 }
 .btn-outline {
   --btn-bg: transparent;
@@ -1306,6 +1328,9 @@ blockquote {
   opacity: 0.5;
   cursor: not-allowed;
 }
+.btn-link > svg.ln-icon:where(:not(.ln-icon--sm, .ln-icon--lg, .ln-icon--xl)) {
+  --icon-size: var(--btn-icon-size, 1.25rem);
+}
 .btn-link {
   --btn-bg: transparent;
   --btn-fg: var(--color-accent, hsl(var(--color-primary)));
@@ -1358,6 +1383,9 @@ blockquote {
   opacity: 0.5;
   cursor: not-allowed;
 }
+.btn-sm > svg.ln-icon:where(:not(.ln-icon--sm, .ln-icon--lg, .ln-icon--xl)) {
+  --icon-size: var(--btn-icon-size, 1.25rem);
+}
 .btn-sm {
   --btn-padding-y: var(--size-xs);
   --btn-padding-x: var(--size-sm-up);
@@ -1403,6 +1431,9 @@ blockquote {
   opacity: 0.5;
   cursor: not-allowed;
 }
+.btn-lg > svg.ln-icon:where(:not(.ln-icon--sm, .ln-icon--lg, .ln-icon--xl)) {
+  --icon-size: var(--btn-icon-size, 1.25rem);
+}
 .btn-lg {
   --btn-padding-x: var(--size-lg);
   --btn-padding-y: var(--size-md);
@@ -1447,14 +1478,15 @@ blockquote {
   opacity: 0.5;
   cursor: not-allowed;
 }
-.btn-header {
-  --btn-padding-y: var(--size-xs);
-  --btn-padding-x: var(--size-sm-up);
-  --btn-line-height: 1.25;
-  min-height: 0;
+.btn-header > svg.ln-icon:where(:not(.ln-icon--sm, .ln-icon--lg, .ln-icon--xl)) {
+  --icon-size: var(--btn-icon-size, 1.25rem);
 }
-.btn-header svg.ln-icon {
-  --icon-size: 0.875rem;
+.btn-header {
+  --btn-font-size: var(--text-xs);
+  --btn-line-height: 1.25;
+  --btn-gap: var(--size-xs);
+  --btn-icon-size: 0.875rem;
+  min-height: 0;
 }
 .btn-header:has(> svg:only-child) {
   --btn-padding-y: var(--size-2xs);
@@ -1782,6 +1814,9 @@ input[type=radio]:checked {
 :is(label, div, span, search):has(> .ln-icon):has(> :is(input[type=text], input[type=search], input[type=email], input[type=url], input[type=tel], input[type=password], input[type=number])) > button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+:is(label, div, span, search):has(> .ln-icon):has(> :is(input[type=text], input[type=search], input[type=email], input[type=url], input[type=tel], input[type=password], input[type=number])) > button > svg.ln-icon:where(:not(.ln-icon--sm, .ln-icon--lg, .ln-icon--xl)) {
+  --icon-size: var(--btn-icon-size, 1.25rem);
 }
 :is(label, div, span, search):has(> .ln-icon):has(> :is(input[type=text], input[type=search], input[type=email], input[type=url], input[type=tel], input[type=password], input[type=number])) > button {
   flex-shrink: 0;
@@ -2394,6 +2429,9 @@ search:has(> input[type=search]) .ln-icon {
   opacity: 0.5;
   cursor: not-allowed;
 }
+.form-actions a > svg.ln-icon:where(:not(.ln-icon--sm, .ln-icon--lg, .ln-icon--xl)) {
+  --icon-size: var(--btn-icon-size, 1.25rem);
+}
 .form-actions a {
   text-decoration: none;
 }
@@ -2583,6 +2621,9 @@ search:has(> input[type=search]) .ln-icon {
 [data-ln-date-field] > button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+[data-ln-date-field] > button > svg.ln-icon:where(:not(.ln-icon--sm, .ln-icon--lg, .ln-icon--xl)) {
+  --icon-size: var(--btn-icon-size, 1.25rem);
 }
 [data-ln-date-field] > button {
   flex-shrink: 0;
@@ -3376,6 +3417,10 @@ button[data-ln-toggle-for]:has(> .ln-icon:only-child) {
   outline: none;
 }
 .card > header {
+  --btn-font-size: var(--text-xs);
+  --btn-line-height: 1.25;
+  --btn-gap: var(--size-xs);
+  --btn-icon-size: 0.875rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3430,107 +3475,6 @@ button[data-ln-toggle-for]:has(> .ln-icon:only-child) {
 [data-ln-translations-active])) > li {
   display: inline-flex;
   align-items: center;
-}
-.card > header label {
-  --padding-y: var(--size-xs);
-  min-height: calc(var(--control-line-height) + 2 * var(--padding-y) + 2 * var(--border-width));
-}
-.card > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  --gap: var(--btn-gap, var(--size-xs-up));
-  gap: var(--gap);
-  --padding-y: var(--btn-padding-y, var(--size-sm));
-  --padding-x: var(--btn-padding-x, var(--size-md));
-  padding: var(--padding-y) var(--padding-x);
-  font-size: var(--btn-font-size, var(--text-sm));
-  line-height: var(--btn-line-height, var(--control-line-height));
-  font-weight: var(--font-medium);
-  border-radius: var(--radius);
-  white-space: nowrap;
-  border: var(--border-width) solid var(--btn-border);
-  outline: none;
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  text-decoration: none;
-  cursor: pointer;
-  transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base);
-}
-.card > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):hover:not(:disabled), .card > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):active:not(:disabled) {
-  background: var(--btn-bg-hover);
-  color: var(--btn-fg-hover);
-  border-color: var(--btn-border-hover);
-  text-decoration: none;
-}
-.card > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):focus-visible {
-  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px color-mix(in srgb, var(--color-accent) 60%, transparent), 0 0 0 6px color-mix(in srgb, var(--color-accent) 15%, transparent);
-  outline: none;
-}
-.card > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-.card > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])) {
-  --btn-padding-y: var(--size-xs);
-  --btn-padding-x: var(--size-sm-up);
-  --btn-line-height: 1.25;
-  min-height: 0;
-}
-.card > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])) svg.ln-icon {
-  --icon-size: 0.875rem;
-}
-.card > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):has(> svg:only-child) {
-  --btn-padding-y: var(--size-2xs);
-  --btn-padding-x: var(--size-2xs);
 }
 .card > header button[data-ln-modal-close],
 .card > header button[aria-label=Close],
@@ -3622,6 +3566,10 @@ button[data-ln-toggle-for]:has(> .ln-icon:only-child) {
   color: inherit;
 }
 .card > a:only-child > header {
+  --btn-font-size: var(--text-xs);
+  --btn-line-height: 1.25;
+  --btn-gap: var(--size-xs);
+  --btn-icon-size: 0.875rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3676,107 +3624,6 @@ button[data-ln-toggle-for]:has(> .ln-icon:only-child) {
 [data-ln-translations-active])) > li {
   display: inline-flex;
   align-items: center;
-}
-.card > a:only-child > header label {
-  --padding-y: var(--size-xs);
-  min-height: calc(var(--control-line-height) + 2 * var(--padding-y) + 2 * var(--border-width));
-}
-.card > a:only-child > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  --gap: var(--btn-gap, var(--size-xs-up));
-  gap: var(--gap);
-  --padding-y: var(--btn-padding-y, var(--size-sm));
-  --padding-x: var(--btn-padding-x, var(--size-md));
-  padding: var(--padding-y) var(--padding-x);
-  font-size: var(--btn-font-size, var(--text-sm));
-  line-height: var(--btn-line-height, var(--control-line-height));
-  font-weight: var(--font-medium);
-  border-radius: var(--radius);
-  white-space: nowrap;
-  border: var(--border-width) solid var(--btn-border);
-  outline: none;
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  text-decoration: none;
-  cursor: pointer;
-  transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base);
-}
-.card > a:only-child > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):hover:not(:disabled), .card > a:only-child > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):active:not(:disabled) {
-  background: var(--btn-bg-hover);
-  color: var(--btn-fg-hover);
-  border-color: var(--btn-border-hover);
-  text-decoration: none;
-}
-.card > a:only-child > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):focus-visible {
-  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px color-mix(in srgb, var(--color-accent) 60%, transparent), 0 0 0 6px color-mix(in srgb, var(--color-accent) 15%, transparent);
-  outline: none;
-}
-.card > a:only-child > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-.card > a:only-child > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])) {
-  --btn-padding-y: var(--size-xs);
-  --btn-padding-x: var(--size-sm-up);
-  --btn-line-height: 1.25;
-  min-height: 0;
-}
-.card > a:only-child > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])) svg.ln-icon {
-  --icon-size: 0.875rem;
-}
-.card > a:only-child > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):has(> svg:only-child) {
-  --btn-padding-y: var(--size-2xs);
-  --btn-padding-x: var(--size-2xs);
 }
 .card > a:only-child > header button[data-ln-modal-close],
 .card > a:only-child > header button[aria-label=Close],
@@ -3924,6 +3771,10 @@ button[data-ln-toggle-for]:has(> .ln-icon:only-child) {
   margin-bottom: var(--margin-block);
 }
 .section-card > header {
+  --btn-font-size: var(--text-xs);
+  --btn-line-height: 1.25;
+  --btn-gap: var(--size-xs);
+  --btn-icon-size: 0.875rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3978,107 +3829,6 @@ button[data-ln-toggle-for]:has(> .ln-icon:only-child) {
 [data-ln-translations-active])) > li {
   display: inline-flex;
   align-items: center;
-}
-.section-card > header label {
-  --padding-y: var(--size-xs);
-  min-height: calc(var(--control-line-height) + 2 * var(--padding-y) + 2 * var(--border-width));
-}
-.section-card > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  --gap: var(--btn-gap, var(--size-xs-up));
-  gap: var(--gap);
-  --padding-y: var(--btn-padding-y, var(--size-sm));
-  --padding-x: var(--btn-padding-x, var(--size-md));
-  padding: var(--padding-y) var(--padding-x);
-  font-size: var(--btn-font-size, var(--text-sm));
-  line-height: var(--btn-line-height, var(--control-line-height));
-  font-weight: var(--font-medium);
-  border-radius: var(--radius);
-  white-space: nowrap;
-  border: var(--border-width) solid var(--btn-border);
-  outline: none;
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  text-decoration: none;
-  cursor: pointer;
-  transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base);
-}
-.section-card > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):hover:not(:disabled), .section-card > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):active:not(:disabled) {
-  background: var(--btn-bg-hover);
-  color: var(--btn-fg-hover);
-  border-color: var(--btn-border-hover);
-  text-decoration: none;
-}
-.section-card > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):focus-visible {
-  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px color-mix(in srgb, var(--color-accent) 60%, transparent), 0 0 0 6px color-mix(in srgb, var(--color-accent) 15%, transparent);
-  outline: none;
-}
-.section-card > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-.section-card > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])) {
-  --btn-padding-y: var(--size-xs);
-  --btn-padding-x: var(--size-sm-up);
-  --btn-line-height: 1.25;
-  min-height: 0;
-}
-.section-card > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])) svg.ln-icon {
-  --icon-size: 0.875rem;
-}
-.section-card > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):has(> svg:only-child) {
-  --btn-padding-y: var(--size-2xs);
-  --btn-padding-x: var(--size-2xs);
 }
 .section-card > header button[data-ln-modal-close],
 .section-card > header button[aria-label=Close],
@@ -6844,6 +6594,10 @@ tr[data-ln-link],
   margin-bottom: var(--margin-block);
 }
 .ln-modal > form > header {
+  --btn-font-size: var(--text-xs);
+  --btn-line-height: 1.25;
+  --btn-gap: var(--size-xs);
+  --btn-icon-size: 0.875rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -6898,107 +6652,6 @@ tr[data-ln-link],
 [data-ln-translations-active])) > li {
   display: inline-flex;
   align-items: center;
-}
-.ln-modal > form > header label {
-  --padding-y: var(--size-xs);
-  min-height: calc(var(--control-line-height) + 2 * var(--padding-y) + 2 * var(--border-width));
-}
-.ln-modal > form > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  --gap: var(--btn-gap, var(--size-xs-up));
-  gap: var(--gap);
-  --padding-y: var(--btn-padding-y, var(--size-sm));
-  --padding-x: var(--btn-padding-x, var(--size-md));
-  padding: var(--padding-y) var(--padding-x);
-  font-size: var(--btn-font-size, var(--text-sm));
-  line-height: var(--btn-line-height, var(--control-line-height));
-  font-weight: var(--font-medium);
-  border-radius: var(--radius);
-  white-space: nowrap;
-  border: var(--border-width) solid var(--btn-border);
-  outline: none;
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  text-decoration: none;
-  cursor: pointer;
-  transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base);
-}
-.ln-modal > form > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):hover:not(:disabled), .ln-modal > form > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):active:not(:disabled) {
-  background: var(--btn-bg-hover);
-  color: var(--btn-fg-hover);
-  border-color: var(--btn-border-hover);
-  text-decoration: none;
-}
-.ln-modal > form > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):focus-visible {
-  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px color-mix(in srgb, var(--color-accent) 60%, transparent), 0 0 0 6px color-mix(in srgb, var(--color-accent) 15%, transparent);
-  outline: none;
-}
-.ln-modal > form > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-.ln-modal > form > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])) {
-  --btn-padding-y: var(--size-xs);
-  --btn-padding-x: var(--size-sm-up);
-  --btn-line-height: 1.25;
-  min-height: 0;
-}
-.ln-modal > form > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])) svg.ln-icon {
-  --icon-size: 0.875rem;
-}
-.ln-modal > form > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):has(> svg:only-child) {
-  --btn-padding-y: var(--size-2xs);
-  --btn-padding-x: var(--size-2xs);
 }
 .ln-modal > form > header button[data-ln-modal-close],
 .ln-modal > form > header button[aria-label=Close],
@@ -7911,6 +7564,9 @@ tr[data-ln-link],
   opacity: 0.5;
   cursor: not-allowed;
 }
+[data-ln-repeater] [data-ln-repeater-remove] > svg.ln-icon:where(:not(.ln-icon--sm, .ln-icon--lg, .ln-icon--xl)) {
+  --icon-size: var(--btn-icon-size, 1.25rem);
+}
 [data-ln-repeater] [data-ln-repeater-remove] {
   --btn-bg: transparent;
   --btn-fg: var(--color-fg);
@@ -8596,6 +8252,10 @@ button[data-ln-translations-lang=id]::before {
   border-block-end: var(--border-width) solid var(--border-subtle);
 }
 [data-ln-table] thead > tr:first-child:has(> th[colspan]) > th > div {
+  --btn-font-size: var(--text-xs);
+  --btn-line-height: 1.25;
+  --btn-gap: var(--size-xs);
+  --btn-icon-size: 0.875rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -8651,107 +8311,6 @@ button[data-ln-translations-lang=id]::before {
   display: inline-flex;
   align-items: center;
 }
-[data-ln-table] thead > tr:first-child:has(> th[colspan]) > th > div label {
-  --padding-y: var(--size-xs);
-  min-height: calc(var(--control-line-height) + 2 * var(--padding-y) + 2 * var(--border-width));
-}
-[data-ln-table] thead > tr:first-child:has(> th[colspan]) > th > div :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  --gap: var(--btn-gap, var(--size-xs-up));
-  gap: var(--gap);
-  --padding-y: var(--btn-padding-y, var(--size-sm));
-  --padding-x: var(--btn-padding-x, var(--size-md));
-  padding: var(--padding-y) var(--padding-x);
-  font-size: var(--btn-font-size, var(--text-sm));
-  line-height: var(--btn-line-height, var(--control-line-height));
-  font-weight: var(--font-medium);
-  border-radius: var(--radius);
-  white-space: nowrap;
-  border: var(--border-width) solid var(--btn-border);
-  outline: none;
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  text-decoration: none;
-  cursor: pointer;
-  transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base);
-}
-[data-ln-table] thead > tr:first-child:has(> th[colspan]) > th > div :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):hover:not(:disabled), [data-ln-table] thead > tr:first-child:has(> th[colspan]) > th > div :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):active:not(:disabled) {
-  background: var(--btn-bg-hover);
-  color: var(--btn-fg-hover);
-  border-color: var(--btn-border-hover);
-  text-decoration: none;
-}
-[data-ln-table] thead > tr:first-child:has(> th[colspan]) > th > div :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):focus-visible {
-  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px color-mix(in srgb, var(--color-accent) 60%, transparent), 0 0 0 6px color-mix(in srgb, var(--color-accent) 15%, transparent);
-  outline: none;
-}
-[data-ln-table] thead > tr:first-child:has(> th[colspan]) > th > div :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-[data-ln-table] thead > tr:first-child:has(> th[colspan]) > th > div :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])) {
-  --btn-padding-y: var(--size-xs);
-  --btn-padding-x: var(--size-sm-up);
-  --btn-line-height: 1.25;
-  min-height: 0;
-}
-[data-ln-table] thead > tr:first-child:has(> th[colspan]) > th > div :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])) svg.ln-icon {
-  --icon-size: 0.875rem;
-}
-[data-ln-table] thead > tr:first-child:has(> th[colspan]) > th > div :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):has(> svg:only-child) {
-  --btn-padding-y: var(--size-2xs);
-  --btn-padding-x: var(--size-2xs);
-}
 [data-ln-table] thead > tr:first-child:has(> th[colspan]) > th > div button[data-ln-modal-close],
 [data-ln-table] thead > tr:first-child:has(> th[colspan]) > th > div button[aria-label=Close],
 [data-ln-table] thead > tr:first-child:has(> th[colspan]) > th > div button[data-ln-toggle] {
@@ -8788,6 +8347,10 @@ button[data-ln-translations-lang=id]::before {
 
 [data-ln-table] > header,
 .ln-table__toolbar {
+  --btn-font-size: var(--text-xs);
+  --btn-line-height: 1.25;
+  --btn-gap: var(--size-xs);
+  --btn-icon-size: 0.875rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -8860,164 +8423,6 @@ button[data-ln-translations-lang=id]::before {
   display: inline-flex;
   align-items: center;
 }
-[data-ln-table] > header label,
-.ln-table__toolbar label {
-  --padding-y: var(--size-xs);
-  min-height: calc(var(--control-line-height) + 2 * var(--padding-y) + 2 * var(--border-width));
-}
-[data-ln-table] > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])),
-.ln-table__toolbar :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  --gap: var(--btn-gap, var(--size-xs-up));
-  gap: var(--gap);
-  --padding-y: var(--btn-padding-y, var(--size-sm));
-  --padding-x: var(--btn-padding-x, var(--size-md));
-  padding: var(--padding-y) var(--padding-x);
-  font-size: var(--btn-font-size, var(--text-sm));
-  line-height: var(--btn-line-height, var(--control-line-height));
-  font-weight: var(--font-medium);
-  border-radius: var(--radius);
-  white-space: nowrap;
-  border: var(--border-width) solid var(--btn-border);
-  outline: none;
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  text-decoration: none;
-  cursor: pointer;
-  transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base);
-}
-[data-ln-table] > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):hover:not(:disabled), [data-ln-table] > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):active:not(:disabled),
-.ln-table__toolbar :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):hover:not(:disabled),
-.ln-table__toolbar :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):active:not(:disabled) {
-  background: var(--btn-bg-hover);
-  color: var(--btn-fg-hover);
-  border-color: var(--btn-border-hover);
-  text-decoration: none;
-}
-[data-ln-table] > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):focus-visible,
-.ln-table__toolbar :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):focus-visible {
-  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px color-mix(in srgb, var(--color-accent) 60%, transparent), 0 0 0 6px color-mix(in srgb, var(--color-accent) 15%, transparent);
-  outline: none;
-}
-[data-ln-table] > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):disabled,
-.ln-table__toolbar :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-[data-ln-table] > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])),
-.ln-table__toolbar :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])) {
-  --btn-padding-y: var(--size-xs);
-  --btn-padding-x: var(--size-sm-up);
-  --btn-line-height: 1.25;
-  min-height: 0;
-}
-[data-ln-table] > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])) svg.ln-icon,
-.ln-table__toolbar :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])) svg.ln-icon {
-  --icon-size: 0.875rem;
-}
-[data-ln-table] > header :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):has(> svg:only-child),
-.ln-table__toolbar :is(button, a):where(:not(:where([data-ln-date-field], label, search) > button,
-[role=tab],
-[data-ln-tab],
-:where(h1, h2, h3, h4, h5, h6, hgroup) a,
-:where([data-ln-dropdown-menu], .dropdown, [data-ln-popover], [role=menu], [data-ln-dropdown] > [data-ln-toggle]) :is(button, a),
-[data-ln-translations-active] button,
-[data-ln-translations-add])):has(> svg:only-child) {
-  --btn-padding-y: var(--size-2xs);
-  --btn-padding-x: var(--size-2xs);
-}
 [data-ln-table] > header button[data-ln-modal-close],
 [data-ln-table] > header button[aria-label=Close],
 [data-ln-table] > header button[data-ln-toggle],
@@ -9065,7 +8470,7 @@ button[data-ln-translations-lang=id]::before {
 
 :is(main, section, article):has(> .ln-table__toolbar + :is(table, [data-ln-table])),
 [data-ln-table]:has(> header + table) {
-  --table-toolbar-block-size: calc(2 * var(--card-padding-y) + var(--control-line-height) + 2 * var(--size-xs) + 3 * var(--border-width));
+  --table-toolbar-block-size: calc(2 * (var(--card-padding-y) - var(--size-xs-up)) + var(--control-line-height) + 2 * var(--btn-padding-y) + 3 * var(--border-width));
 }
 :is(main, section, article):has(> .ln-table__toolbar + :is(table, [data-ln-table])) > :has(+ table),
 [data-ln-table]:has(> header + table) > :has(+ table) {
@@ -9607,7 +9012,7 @@ script,
   background: var(--bg-sunken);
 }
 [data-skin=enterprise-edge] .app-content-wrapper :is(main, section, article):has(> .ln-table__toolbar + :is(table, [data-ln-table])) {
-  --table-toolbar-block-size: calc(2 * var(--card-padding-y, var(--size-sm-up)) + var(--control-line-height, 1.375rem) + 2 * var(--size-xs, 0.25rem) + 3 * var(--border-width, 1px));
+  --table-toolbar-block-size: calc(2 * (var(--card-padding-y, var(--size-sm-up)) - var(--size-xs-up, 0.375rem)) + var(--control-line-height, 1.375rem) + 2 * var(--btn-padding-y, var(--size-xs-up)) + 3 * var(--border-width, 1px));
 }
 [data-skin=enterprise-edge] .app-content-wrapper .ln-table__footer {
   border-inline: none;

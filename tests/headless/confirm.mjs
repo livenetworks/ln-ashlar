@@ -224,7 +224,9 @@ run('demo/admin/confirm.html', async ({ page }) => {
 		assert(!(await armed(btn)), 'Disarmed after second click');
 	}
 
-	// ─── Clickable card containment ────────────────────────────
+	// ─── Clickable card ────────────────────────────────────────
+	// The arming click stops at the button. The confirmed click bubbles on
+	// purpose: delegated handlers on an ancestor (ln-table row actions) need it.
 	section('Confirm inside a clickable card');
 	{
 		// Fresh page: the earlier toasts sit over the card's right-aligned button.
@@ -235,14 +237,24 @@ run('demo/admin/confirm.html', async ({ page }) => {
 		assert((await cardLog()).includes('CARD surface fired'), 'Clicking the card body fires the surface handler');
 
 		const del = await page.$('#demo-card-delete');
+		await page.evaluate(() => {
+			window.__clicks = { button: 0, delegated: 0 };
+			document.getElementById('demo-card-delete').addEventListener('click', () => { window.__clicks.button++; });
+			document.getElementById('demo-card-surface').addEventListener('click', (e) => {
+				if (e.target.closest('#demo-card-delete')) window.__clicks.delegated++;
+			});
+		});
+		const clicks = () => page.evaluate(() => window.__clicks);
 		await del.click();
 		assert(await armed(del), 'Delete button armed after first click');
-		assert((await cardLog()).includes('CARD surface fired'), 'Arming click does not reach the card or the delete handler (log unchanged)');
+		const arming = await clicks();
+		assert(arming.button === 0 && arming.delegated === 0, 'Arming click reaches neither the delete handler nor the card');
 		await del.click();
 		assert(!(await armed(del)), 'Delete button disarmed after second click');
-		const after = await cardLog();
-		assert(after.includes('DELETE fired') && !after.includes('CARD surface fired'),
-			'Second click runs the delete handler alone, card surface silent');
+		const confirmed = await clicks();
+		assert(confirmed.button === 1, 'Confirmed click runs the delete handler once');
+		assert(confirmed.delegated === 1, 'Confirmed click bubbles once to a delegated handler on the card');
+		assert((await cardLog()).includes('DELETE fired'), 'The card handler skips clicks that start on a control');
 	}
 
 	// ─── Button group ──────────────────────────────────────────
@@ -266,16 +278,17 @@ run('demo/admin/confirm.html', async ({ page }) => {
 	}
 
 	// ─── Inside [data-ln-table] ────────────────────────────────
+	// ln-confirm renders no bubble, so the table must not change its overflow.
 	section('Inside [data-ln-table]');
 	{
-		const btn = await button('overflow escape', 0);
+		const btn = await button('Inside [data-ln-table]', 0);
 		const overflow = () => btn.evaluate(el => getComputedStyle(el.closest('[data-ln-table]')).overflowX);
-		assert(await overflow() === 'clip', 'Table clips overflow while idle');
+		const idleOverflow = await overflow();
 		await btn.click();
 		assert(await armed(btn), 'Table button armed');
-		assert(await overflow() === 'visible', 'Table overflow is visible while a descendant is armed');
+		assert(await overflow() === idleOverflow, 'Arming leaves the table overflow unchanged');
 		await btn.click();
 		assert(!(await armed(btn)), 'Table button disarmed');
-		assert(await overflow() === 'clip', 'Table clip restored after revert');
+		assert(await overflow() === idleOverflow, 'Accepting leaves the table overflow unchanged');
 	}
 });

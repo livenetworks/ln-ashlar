@@ -25,7 +25,6 @@ The `ln-obfuscator` component is an automated anti-crawler utility that prevents
 *   **Universal Codecs (Base64 & XOR):** For international character sets (Cyrillic, CJK, Arabic, etc.), supports UTF-8 safe `base64` and symmetric multi-byte `xor` with custom keys via declarative attributes.
 *   **Safe Text Node Traversal:** Traverses child text nodes with `document.createTreeWalker` to replace cipher text with readable plain text, without corrupting or modifying child HTML tags.
 *   **Automatic Link Sanitization:** When attached to `<a>` or `<area>` elements, it simultaneously deobfuscates the `href` attribute (e.g. converting `znvygb:pbagnpg@rknzcyr.pbz` into `mailto:contact@example.com`).
-*   **Interoperability with `ln-external-links`:** If a link was prematurely flagged by `ln-external-links` before deobfuscation, `ln-obfuscator` cleans premature markers before writing `href`, allowing the link to be correctly classified according to its genuine host.
 *   **Internal Idempotency (Zero DOM Mutation):** Managed via a private JavaScript `WeakSet` and instance guard, ensuring the component runs exactly once per element without writing temporary state attributes to the DOM.
 *   **Developer Authoring Helpers:** Exposes static encoding and decoding functions on `window.lnObfuscator` (`obfuscate`, `deobfuscate`, `utf8ToBase64`, `base64ToUtf8`, `xorObfuscate`, `xorDeobfuscate`).
 
@@ -110,7 +109,7 @@ The component is purely behavioral and requires no dedicated stylesheet. It oper
 ### ARIA & Semantics
 
 - **Transparent Screen Reader Experience:** Because deobfuscation completes synchronously during page boot, screen readers encounter clean, semantic text and real URLs (`mailto:`, `tel:`) without any synthetic ARIA overrides.
-- **Hint Preservation:** The `[data-ln-external-links-hint]` hint span injected by `ln-external-links` is bypassed by the TreeWalker to avoid text corruption. Author-written `.sr-only` content is treated like any other content.
+- **Hint Preservation:** The `[data-ln-external-links-hint]` hint span injected by `ln-external-links` is skipped, so it stays readable inside an obfuscated container. That is the only thing the component knows about `ln-external-links`; it changes none of its attributes, and the two can load in any order. Author-written `.sr-only` content is treated like any other content.
 
 ### Common Pitfalls & Anti-patterns
 
@@ -136,11 +135,10 @@ sequenceDiagram
     alt Already processed
         Obf-->>DOM: Early return (Idempotent)
     else Unprocessed
-        Obf->>DOM: Reset premature [data-ln-external-links-hint] & data-ln-external-link
         Obf->>DOM: Parse codec (rot, base64, xor) & key
         Obf->>DOM: Deobfuscate text nodes (TreeWalker)
         Obf->>DOM: Deobfuscate href attribute (if link)
-        Obf->>Links: Trip observeAttributes(['href'])
+        Core->>Links: href changed: decorate if external
         Obf->>Obf: Mark internal _processed = true
         Obf->>DOM: Dispatch ln-obfuscator:deobfuscated
     end
@@ -150,5 +148,5 @@ sequenceDiagram
 
 ## 7. Related Components
 
-- [`ln-external-links.md`](./ln-external-links.md) — Global outbound link sanitizer that cooperates with deobfuscated URLs.
+- [`ln-external-links.md`](./ln-external-links.md) — Decorates outbound links, including deobfuscated ones.
 - [`ln-link.md`](./ln-link.md) — Makes whole blocks or cards clickable.

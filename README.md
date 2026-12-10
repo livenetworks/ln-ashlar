@@ -1,7 +1,4 @@
-# 🚀 Ashlar
-
-> **AI-Native, DOM-First Web Application Architecture for Long-Lived Systems.**  
-> Unlike mainstream JS frameworks that treat the DOM as a passive output projection of an in-memory JavaScript state tree, Ashlar leverages the native W3C DOM as an **authoritative runtime state surface**. Built with **zero runtime npm dependencies** for maximum speed, longevity, AI-agent efficiency, and security.
+# 🚀 Ashlar — A DOM-First Frontend Library for Long-Lived Enterprise Applications
 
 🌐 **Website:** [ashlar.software](https://ashlar.software/) · **Live Demo:** [demo.ashlar.software](https://demo.ashlar.software/) · **Docs:** [docs.ashlar.software](https://docs.ashlar.software/) · **npm:** [@livenetworks/ashlar](https://www.npmjs.com/package/@livenetworks/ashlar)
 
@@ -9,17 +6,17 @@
 
 ---
 
-## 🧱 The Philosophy: HTML First, JavaScript for Behavior
+## 🧱 Overview & Philosophy
 
-Ashlar is built on a simple architectural principle:
+Ashlar is a zero-dependency, DOM-first frontend library engineered for building maintainable, scalable, and long-lived enterprise web applications.
 
-**HTML defines the interface. CSS defines its presentation. JavaScript provides its behavior.**
+Built directly on permanent W3C web standards rather than transient framework abstractions, Ashlar keeps semantic HTML at the foundation of the interface, CSS responsible for presentation, and JavaScript focused on behavior and application logic.
 
-The interface is not a JavaScript program that happens to produce HTML. HTML is the foundation of the application, while JavaScript components enhance existing markup with functionality and interaction.
+Instead of duplicating UI state in a virtual DOM or making JavaScript the author of the interface, Ashlar treats the native DOM as an authoritative, inspectable runtime surface — combining autonomous components, explicit attribute contracts, event-driven coordination, and local-first data infrastructure across both server-rendered (SSR) and single-page applications (SPAs).
 
-Ashlar deliberately avoids building a parallel UI representation in JavaScript. The native DOM is the runtime state surface — observable, inspectable, and accessible through standard browser APIs.
+The result is a predictable, standards-aligned frontend architecture immune to framework churn — designed to remain understandable, auditable, and maintainable by human teams and AI agents alike as enterprise systems evolve over years, not just through their initial build.
 
-Components are functional JavaScript units attached to declarative HTML structures. They manage their own behavior and communicate through native DOM events and explicit attribute contracts.
+> **HTML defines the interface. CSS shapes its presentation. JavaScript brings it to life.**
 
 This separation is intentional:
 
@@ -27,12 +24,6 @@ This separation is intentional:
 - **CSS** owns presentation and visual composition.
 - **JavaScript** owns behavior, interaction, and coordination.
 - **The DOM** provides the observable runtime control surface.
-
-Ashlar does not attempt to turn JavaScript into a replacement for HTML. It uses JavaScript to enhance the platform that already exists.
-
-> **JavaScript should not be the author of the interface. It should be its behavior mechanism.**
-
-That is the foundation of Ashlar's DOM-First architecture.
 
 ---
 

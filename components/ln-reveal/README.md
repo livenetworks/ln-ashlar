@@ -40,7 +40,7 @@
 Included in [ln-reveal.scss](./ln-reveal.scss) (bundled in `ashlar-core`):
 
 ```scss
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
 	[data-ln-reveal="idle"] {
 		opacity: 0;
 	}
@@ -49,6 +49,7 @@ Included in [ln-reveal.scss](./ln-reveal.scss) (bundled in `ashlar-core`):
 
 - **SEO & no-JS safe:** Only `data-ln-reveal="idle"` hides the element. Bare server HTML is always visible.
 - **No `transform` collision:** The entrance animates the individual CSS `translate` property (`0 1.5rem` → `0 0`, `700ms`), leaving `transform` and `transition` free for hover lifts. Do not animate `translate` on the same element in project CSS.
+- **Print-safe:** The armed state applies to `screen` only, so content the reader has not scrolled to still prints.
 - **Reduced motion:** Under `prefers-reduced-motion: reduce`, hosts resolve directly to `"shown"` on init.
 
 ## Architecture notes

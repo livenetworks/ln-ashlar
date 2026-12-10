@@ -105,11 +105,13 @@ function getCompDoc(name) {
 function buildLlmsTxt() {
   const lines = [];
 
-  lines.push('# Ashlar');
+  lines.push('# Ashlar — A DOM-First Frontend Library for Long-Lived Enterprise Applications');
   lines.push('');
-  lines.push('> LiveNetworks unified frontend library — DOM-First, zero-build-required vanilla JS components and SCSS design system. Eliminates virtual DOM and synthetic state trees by using semantic HTML5, MutationObserver-driven state reactivity in data-ln-* attributes, and local-first architecture.');
+  lines.push('> Ashlar is a zero-dependency, DOM-first frontend library engineered for building maintainable, scalable, and long-lived enterprise web applications. Built directly on permanent W3C web standards rather than transient framework abstractions, Ashlar keeps semantic HTML at the foundation of the interface, CSS responsible for presentation, and JavaScript focused on behavior and application logic.');
   lines.push('');
-  lines.push('Ashlar provides a robust, production-proven foundation for web applications. It supports both Progressive Enhancement (Server-Rendered HTML in Laravel, Go, Rails, Django) and Client-Side Single Page Applications (SPAs consuming REST/JSON APIs).');
+  lines.push('Instead of duplicating UI state in a virtual DOM or making JavaScript the author of the interface, Ashlar treats the native DOM as an authoritative, inspectable runtime surface — combining autonomous components, explicit `data-ln-*` attribute contracts, event-driven coordination, and local-first data infrastructure across both server-rendered (SSR: Laravel, Go, Rails, Django) and single-page applications (SPAs consuming REST/JSON APIs).');
+  lines.push('');
+  lines.push('The result is a predictable, standards-aligned frontend architecture immune to framework churn — designed to remain understandable, auditable, and maintainable by human teams and AI agents alike as enterprise systems evolve over years. **HTML defines the interface. CSS shapes its presentation. JavaScript brings it to life.**');
   lines.push('');
   lines.push('- Official Website: https://ashlar.software/');
   lines.push('- Live Demo: https://demo.ashlar.software/');
@@ -205,8 +207,9 @@ function buildLlmsFullTxt() {
 
   lines.push('# Ashlar — Full Library Context & Architecture Reference');
   lines.push('');
-  lines.push('> Consolidated Single-File Reference for AI Agents & Developers  ');
-  lines.push('> LiveNetworks unified frontend library — DOM-First, zero-build-required vanilla JS components and SCSS design system.');
+  lines.push('> **A DOM-First Frontend Library for Long-Lived Enterprise Applications**  ');
+  lines.push('> Consolidated Single-File Reference for AI Agents & Developers — Zero-dependency, standards-aligned frontend architecture built on permanent W3C web standards (`data-ln-*` DOM attribute contracts, SCSS design system, event-driven coordination, and local-first data infrastructure across SSR and SPA).  ');
+  lines.push('> **HTML defines the interface. CSS shapes its presentation. JavaScript brings it to life.**');
   lines.push('');
   lines.push('---');
   lines.push('');

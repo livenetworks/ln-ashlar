@@ -95,6 +95,7 @@ export const VALID_ATTRIBUTES = new Set([
 	'data-ln-error',
 	'data-ln-external-link',
 	'data-ln-external-links-hint',
+	'data-ln-external-links-label',
 	'data-ln-field',
 	'data-ln-fill-as',
 	'data-ln-fill-form',

@@ -123,7 +123,6 @@
   span[data-ln-confirm-active][hidden]             ×2
   span[data-ln-confirm-idle] > span                ×1
   span[data-ln-table-selected]                     ×1
-  состојби: .ln-confirm-tooltip
 
 [data-ln-modal]                                    ×21
   [data-ln-form] > main > div.form-element > label ×37

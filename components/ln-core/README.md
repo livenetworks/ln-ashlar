@@ -371,6 +371,9 @@ registerComponent('data-ln-example', 'lnExample', _component, 'ln-example', {
 
 - `selector` — attribute name (`'data-ln-foo'`) OR a full CSS selector
   if it contains `[`, `.`, or `#` (e.g. `'[data-ln-foo]:not([disabled])'`).
+  A component for native elements is an ordinary registration with an element
+  selector: `ln-external-links` uses `'a[href], area[href]'`. Attributes named
+  in brackets are observed, so a change of `href` reaches `onAttributeChange`.
 - `attribute` — JS-side key used both as `window[attribute]` (the
   constructor function) and `el[attribute]` (the per-element instance).
 - `options.attributes` — the component's attribute table. One entry per host
@@ -413,7 +416,7 @@ the shared attribute-observer invariant.
 import { observeAttributes } from '../ln-core';
 
 observeAttributes(['href'], function (el, name, oldValue) {
-    _processLink(el);
+    if (el.matches('use')) _load(el.getAttribute('href'));
 });
 ```
 
@@ -424,12 +427,31 @@ observeAttributes(['href'], function (el, name, oldValue) {
   (one observer on `document.body`, no `attributeFilter`).
 - A component using `observeAttributes` must **not** run its own attribute
   `MutationObserver` alongside it — that duplicates delivery.
-- Two standing exceptions keep their own private observer instead of using
-  this: `ln-progress` (observes an attribute on its **parent**, outside the
-  host-only boundary the shared observer covers) and `ln-icon` (the only
-  component in the library that imports nothing — pulling in `ln-core`'s
-  module-level side effects would roughly quadruple its standalone bundle
-  size). Neither is an oversight; do not migrate them.
+- One standing exception keeps its own private observer instead of using this:
+  `ln-progress` observes an attribute on its **parent**, outside the host-only
+  boundary the shared observer covers. Do not migrate it.
+
+### observeLifecycle(entry)
+
+The added/removed-node half, for a component that cannot use
+`registerComponent`. In the library that is `ln-icon` (no instances, one
+shared sprite) and `ln-link` (binds the rows of its host, not the host).
+
+```js
+import { observeLifecycle } from '../ln-core';
+
+observeLifecycle({
+    query: 'use[href^="#ln-icon-"]',
+    onInit: function (el) { /* an added element that matches query */ }
+});
+```
+
+- `query` — **required** CSS selector. The observer reports only elements that
+  match it; without one the call throws.
+- `onInit(el)` — per matching element in an added subtree.
+- `onSubtreeChange(host, mutation)` — as in `registerComponent`, where `host`
+  is the nearest ancestor matching `query`.
+- `onDestroy(el)` — per matching element that left the document.
 
 ### setPersistSink(sink)
 

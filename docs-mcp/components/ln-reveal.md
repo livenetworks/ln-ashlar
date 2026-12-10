@@ -63,7 +63,7 @@ Source: [`components/ln-reveal/src/ln-reveal.js`](../../components/ln-reveal/src
 `components/ln-reveal/ln-reveal.scss` (in `ashlar-core`):
 
 ```scss
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
     [data-ln-reveal="idle"] { opacity: 0; }
 }
 ```

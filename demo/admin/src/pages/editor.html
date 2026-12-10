@@ -418,7 +418,7 @@ el.lnEditor.destroy();</code></pre>
 					content: '<h3>Overview</h3><p>Rich text editor content synchronized automatically via <code>ln-form</code> populate flow.</p><ul><li>Zero JS display text</li><li>Authored HTML templates</li><li>Bidirectional input sync</li></ul>'
 				};
 				if (formEl.lnForm) {
-					formEl.lnForm.populate(mockRecord);
+					formEl.lnForm.fill(mockRecord);
 				} else {
 					var titleInput = formEl.querySelector('[name="title"]');
 					var contentTextarea = formEl.querySelector('[name="content"]');

@@ -67,6 +67,10 @@
 		@include opacity-50;
 		@include cursor-not-allowed;
 	}
+
+	> svg.ln-icon:where(:not(.ln-icon--sm, .ln-icon--lg, .ln-icon--xl)) {
+		--icon-size: var(--btn-icon-size, 1.25rem);
+	}
 }
 
 @mixin btn {
@@ -172,18 +176,15 @@
 	--btn-gap: var(--size-sm-up);
 }
 
-// Compact action button for card / section headers — identical geometry on
-// both <button> and <a>, sized so it never stretches panel-header's height.
+// Compact action button for card / section headers — scales typography and
+// icon down while preserving density-reactive --btn-padding-y / --btn-padding-x.
 @mixin btn-header {
 	@include button-base;
-	--btn-padding-y: var(--size-xs);
-	--btn-padding-x: var(--size-sm-up);
+	--btn-font-size: var(--text-xs);
 	--btn-line-height: 1.25;
+	--btn-gap: var(--size-xs);
+	--btn-icon-size: 0.875rem;
 	min-height: 0;
-
-	svg.ln-icon {
-		--icon-size: 0.875rem;
-	}
 
 	&:has(> svg:only-child) {
 		--btn-padding-y: var(--size-2xs);

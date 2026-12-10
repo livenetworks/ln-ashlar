@@ -5,9 +5,10 @@
 // invisible. The entrance itself runs in JS (Web Animations API on opacity +
 // translate), so it never fights the host's own `transition`. Bare and
 // "shown" hosts are untouched; with reduced motion nothing is ever hidden.
+// `screen` only: printing does not scroll, so an idle host would print blank.
 // ==========================================================================
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
 	[data-ln-reveal="idle"] {
 		opacity: 0;
 	}

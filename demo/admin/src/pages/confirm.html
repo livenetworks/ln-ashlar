@@ -14,7 +14,7 @@
 									The In-Place Action Gate
 								</h4>
 								<p style="margin: 0; font-size: var(--font-size-sm); line-height: 1.6;">
-									The confirmation action IS the platform click. The script intercepts the first click via event prevention and propagation stopping, and releases the second click's default action. If clicked within the armed timeout, the form submits, the link navigates, and existing AJAX handlers fire naturally. <strong>There is no rewrite of the default action.</strong> Propagation, however, is stopped on both clicks — the click never reaches an ancestor click surface.
+									The confirmation action IS the platform click. The script intercepts the first click via event prevention and propagation stopping, and releases the second click's default action. If clicked within the armed timeout, the form submits, the link navigates, and existing AJAX handlers fire naturally. <strong>There is no rewrite of the default action.</strong> The confirmed click also bubbles like any other click, so handlers delegated to an ancestor, such as <code>ln-table</code> row actions, receive it.
 								</p>
 							</div>
 
@@ -35,7 +35,7 @@
 							<h4>How the Interaction Flows</h4>
 							<ol>
 								<li>The user clicks a destructive button. The component intercepts the event, calls <code>e.preventDefault()</code> and <code>e.stopImmediatePropagation()</code>, transitions the button to <code>data-ln-confirm-state="confirming"</code>, replaces its label/icon with the armed prompt, schedules an auto-revert timer, and dispatches <code>ln-confirm:waiting</code>.</li>
-								<li>If the user clicks the armed button again before the timer expires, the component intercepts the second click, runs cleanups synchronously, calls <code>stopPropagation()</code> so the click stays on the button, and lets the default action proceed. The browser executes the natural submit, navigate, or AJAX handler.</li>
+								<li>If the user clicks the armed button again before the timer expires, the component intercepts the second click, runs cleanups synchronously, and lets both the default action and the bubbling proceed. The browser executes the natural submit, navigate, or AJAX handler.</li>
 								<li>If the timer expires before a second click arrives, the button automatically clears the armed state, restores its original text or icon, and disarms.</li>
 							</ol>
 
@@ -242,12 +242,12 @@ button[data-ln-confirm-timeout] {
 						</script>
 					</section>
 
-					<!-- Clickable card containment -->
+					<!-- Clickable card -->
 					<section class="section-card" data-demo-html>
 						<header><h3>Example — Confirm inside a clickable card</h3></header>
 						<main>
-							<p>The card carries its own <code>click</code> listener (the "whole card is clickable" pattern). The delete button lives inside it. Both clicks are contained at the button: the first arms it, the second accepts — and neither reaches the card surface, because <code>ln-confirm</code> calls <code>stopPropagation()</code> on both branches.</p>
-							<p>Click the card body: the surface handler fires. Click delete once: nothing logs (the arming click is swallowed — this listener is bound after the bundle, so <code>stopImmediatePropagation</code> blocks it). Click delete again within 3 seconds: the delete handler fires <strong>alone</strong>.</p>
+							<p>The card carries its own <code>click</code> listener (the "whole card is clickable" pattern). The delete button lives inside it. The first click stops at the button. The second, confirmed click bubbles up to the card, because delegated handlers such as <code>ln-table</code> row actions depend on it. So the card skips clicks that start on a control: <code>if (e.target.closest('a, button, input, select, textarea')) return;</code>. <code>ln-link</code> and <code>ln-table</code> do this for you.</p>
+							<p>Click the card body: the surface handler fires. Click delete once: nothing logs (the arming click is swallowed — this listener is bound after the bundle, so <code>stopImmediatePropagation</code> blocks it). Click delete again within 3 seconds: the delete handler fires, and the card ignores the click.</p>
 							<article id="demo-card-surface" class="card">
 								<header><h3>Invoice #2041</h3></header>
 								<main>
@@ -261,7 +261,7 @@ button[data-ln-confirm-timeout] {
 								</footer>
 							</article>
 							<p id="demo-card-log" class="demo-log">Click log will appear here.</p>
-							<p><strong>Limitation.</strong> This works because the card surface is a <em>listener</em>. If the card were a real ancestor <code>&lt;a href&gt;</code> wrapping the button, propagation containment would not stop it — navigation is activation behavior, cancelled only by <code>preventDefault</code>, which would also cancel the delete being confirmed. Use <code>data-ln-link</code> on the card instead of nesting the button inside an anchor.</p>
+							<p><strong>Limitation.</strong> This works because the card surface is a <em>listener</em>. Inside a real ancestor <code>&lt;a href&gt;</code> the confirmed click would also follow the link, and the <code>preventDefault</code> that stops the navigation would cancel the delete being confirmed. Use <code>data-ln-link</code> on the card instead of nesting the button inside an anchor.</p>
 						</main>
 						<script type="text/plain" data-demo-scss>
 // Reveal the action only on card hover/focus-within:
@@ -305,9 +305,9 @@ button[data-ln-confirm-timeout] {
 
 					<!-- Inside a table Example -->
 					<section class="section-card" data-demo-html>
-						<header><h3>Example — Inside <code>[data-ln-table]</code> (overflow escape)</h3></header>
+						<header><h3>Example — Inside <code>[data-ln-table]</code></h3></header>
 						<main>
-							<p><code>ln-table</code> uses <code>overflow: clip</code> on <code>[data-ln-table]</code>, which would clip the icon-only mode's tooltip bubble. The co-located rule <code>[data-ln-table]:has([data-ln-confirm-state]) { overflow: visible; }</code> reverts the table to <code>overflow: visible</code> while ANY descendant button is armed. The moment the button reverts, <code>:has()</code> unmatches and the clip is restored.</p>
+							<p>Icon-only buttons in table rows confirm in place: the icon becomes a check and the prompt is announced to screen readers. <code>ln-confirm</code> renders no bubble, so the table needs no special <code>overflow</code> rule and its scrolling does not change while a button is armed. Add <code>data-ln-tooltip</code> to the same button when it needs a tooltip.</p>
 							<div data-ln-table>
 								<table>
 									<thead><tr><th>Item</th><th>Status</th><th>Actions</th></tr></thead>
@@ -337,9 +337,9 @@ button[data-ln-confirm-timeout] {
 							</div>
 						</main>
 						<script type="text/plain" data-demo-scss>
-// Table overflow escape for tooltip bubbles:
-[data-ln-table]:has([data-ln-confirm-state]) {
-    overflow: visible;
+// The only themed rule (theme/components/_confirm.scss):
+[data-ln-confirm-state="confirming"] {
+    --color-primary: var(--color-error);
 }
 						</script>
 					</section>
@@ -431,7 +431,7 @@ window.lnConfirm(root);         // re-run init scan over `root`. Only needed for
 			});
 		}
 
-		// Clickable-card containment demo
+		// Clickable-card demo
 		const cardSurface = document.getElementById('demo-card-surface');
 		const cardDelete = document.getElementById('demo-card-delete');
 		const cardLog = document.getElementById('demo-card-log');
@@ -440,12 +440,14 @@ window.lnConfirm(root);         // re-run init scan over `root`. Only needed for
 				const ts = new Date().toLocaleTimeString();
 				cardLog.textContent = '[' + ts + '] ' + text;
 			};
-			cardSurface.addEventListener('click', function () {
+			cardSurface.addEventListener('click', function (e) {
+				// The confirmed click bubbles up here: skip clicks that start on a control.
+				if (e.target.closest('a, button, input, select, textarea')) return;
 				logLine('CARD surface fired — this is the navigation handler.');
 			});
 			cardDelete.addEventListener('click', function () {
 				// Second click only: the arming click never reaches here.
-				logLine('DELETE fired — and the card surface stayed silent.');
+				logLine('DELETE fired — the card skipped this click.');
 			});
 		}
 	});

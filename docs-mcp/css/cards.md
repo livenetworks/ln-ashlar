@@ -69,8 +69,8 @@ The `cards` module (`theme/config/mixins/_card.scss` and `theme/components/_card
 | `card` | mixin | — | Base container card with resting shadow and border |
 | `card-add` | mixin | — | Overlay for the "Add new item" tile: dashed border, transparent surface, no shadow, centred muted `svg.ln-icon` + label that turns accent on hover; include after `card`, on an `<a>` or `<button>` |
 | `section-card` | mixin | `$group: false` | Composed layout card with structured header, body, and footer. `$group: true` renders a transparent titled group on the canvas (bound to `.section-card` in the `relaxed` design) |
-| `panel-header` | mixin | `$group: false` | Card header region with title-sm typography, consistent density-reactive `min-height`, and automatic `@include btn-header` geometry on header `<button>` and `<a>` actions. `$group: true` drops the divider, surface, and inline padding |
-| `btn-header` | mixin | — | Compact header action button geometry (`--btn-padding-y: var(--size-xs)`, `--btn-padding-x: var(--size-sm-up)`, `--btn-line-height: 1.25`, `min-height: 0`); identical on `<button>` and `<a>` |
+| `panel-header` | mixin | `$group: false` | Card header region with title-sm typography, consistent density-reactive `min-height`, and scoped `--btn-*` typography/icon tokens (`--btn-font-size: var(--text-xs)`, `--btn-line-height: 1.25`, `--btn-gap: var(--size-xs)`, `--btn-icon-size: 0.875rem`) so header buttons scale down cleanly while preserving density-reactive `--btn-padding-y/x`. `$group: true` drops the divider, surface, and inline padding |
+| `btn-header` | mixin | — | Compact header action button modifier scaling typography and icon (`--btn-font-size: var(--text-xs)`, `--btn-line-height: 1.25`, `--btn-gap: var(--size-xs)`, `--btn-icon-size: 0.875rem`) while preserving density-reactive `--btn-padding-y/x`; identical on `<button>` and `<a>` |
 | `panel-body` | mixin | — | Card content body with standard padding and flex rhythm |
 | `panel-footer` | mixin | — | Card footer region with border-t and action alignment |
 | `.card` | class | — | Prototyping class for `card` |

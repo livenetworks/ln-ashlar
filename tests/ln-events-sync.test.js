@@ -115,7 +115,7 @@ test('generated catalogs have strict schemas, shape preservation, and accurate p
 
 	// 57 allowlist entries across by-component (29 dc emits + 18 dc listens + 5 ds listens + 5 ln-fill)
 	assert.equal(dynamicAllowlistCount, 57, 'by-component dynamic-allowlist entries count must be exactly 57');
-	assert.equal(staticCount, 316, 'by-component static entries count must be exactly 316');
+	assert.equal(staticCount, 317, 'by-component static entries count must be exactly 317');
 
 	// Acceptance criteria 1, 2, 3: ln-table:set-data
 	const dcEmits = byComponent.components['ln-data-coordinator'].emits;

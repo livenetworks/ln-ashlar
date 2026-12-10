@@ -55,6 +55,7 @@ import {
 			if (typeof document !== 'undefined' && document.createTreeWalker) {
 				const walker = document.createTreeWalker(this.dom, NodeFilter.SHOW_TEXT, {
 					acceptNode: function (node) {
+						// Readable text added by ln-external-links to a link in this container.
 						if (node.parentElement && node.parentElement.hasAttribute('data-ln-external-links-hint')) {
 							return NodeFilter.FILTER_REJECT;
 						}
@@ -86,24 +87,6 @@ import {
 
 		const key = rawKey || 'ln-ashlar';
 		const options = { codec, shift, key };
-
-		// Reset premature ln-external-links decoration if present
-		if (isLink && this.dom.getAttribute('data-ln-external-link') === 'processed') {
-			const hints = this.dom.querySelectorAll('[data-ln-external-links-hint]');
-			for (let i = 0; i < hints.length; i++) {
-				hints[i].remove();
-			}
-			this.dom.removeAttribute('data-ln-external-link');
-			this.dom.removeAttribute('target');
-			const relParts = (this.dom.rel || '').split(/\s+/).filter(function (r) {
-				return r && r !== 'noopener' && r !== 'noreferrer';
-			});
-			if (relParts.length > 0) {
-				this.dom.rel = relParts.join(' ');
-			} else {
-				this.dom.removeAttribute('rel');
-			}
-		}
 
 		// Apply deobfuscation to text nodes using the stored original raw text
 		if (this._originalTextNodes) {
