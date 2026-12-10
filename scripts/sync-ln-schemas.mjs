@@ -3,7 +3,7 @@
 /**
  * scripts/sync-ln-schemas.mjs
  *
- * Генерира per-component JSON шеми (js/ln-X/ln-X.schema.json) од изворниот код на ln-ashlar.
+ * Генерира per-component JSON шеми (js/ln-X/ln-X.schema.json) од изворниот код на Ashlar.
  *
  * Неразорен: генераторот поседува точно 5 клуча ($comment, component, generator, attributes.<name>.direction,
  * attributes.<name>.sources). Сите други постоечки клучеви се зачувуваат.
@@ -531,7 +531,7 @@ function serializeSchema(compName, newAttrs, existingObj = null) {
 }
 
 /**
- * Генерира VS Code / W3C HTML Custom Data формат (ln-ashlar.html-data.json).
+ * Генерира VS Code / W3C HTML Custom Data формат (ashlar.html-data.json).
  * @param {Map<string, object>} globalAttrMetadata
  * @returns {string}
  */
@@ -907,9 +907,9 @@ function main() {
 		manifestChanged = true;
 	}
 
-	// Генерирање на HTML Custom Data (ln-ashlar.html-data.json)
+	// Генерирање на HTML Custom Data (ashlar.html-data.json)
 	const htmlDataContent = generateHtmlCustomData(globalAttrMetadata);
-	const htmlDataPath = path.resolve(root, 'ln-ashlar.html-data.json');
+	const htmlDataPath = path.resolve(root, 'ashlar.html-data.json');
 	let htmlDataChanged = false;
 	if (!fs.existsSync(htmlDataPath) || fs.readFileSync(htmlDataPath, 'utf8') !== htmlDataContent) {
 		htmlDataChanged = true;

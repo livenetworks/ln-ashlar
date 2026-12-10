@@ -1,6 +1,6 @@
-# 📜 ln-ashlar Engineering & Component Authoring Doctrines
+# 📜 Ashlar Engineering & Component Authoring Doctrines
 
-> **Official Engineering Standards and Architectural Doctrines for `ln-ashlar`**  
+> **Official Engineering Standards and Architectural Doctrines for Ashlar**  
 > This document defines the mandatory design principles, state management models, event contracts, and authoring guidelines for both human developers and AI assistants.
 
 > [!TIP]
@@ -10,7 +10,7 @@
 
 ## 🏛️ 1. Three-Layer Architecture
 
-`ln-ashlar` applications are strictly structured into three distinct layers:
+Ashlar applications are strictly structured into three distinct layers:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -24,14 +24,14 @@
 └───────────────────────────┬─────────────────────────────┘
                             │ Native APIs / Core Helpers
 ┌───────────────────────────▼─────────────────────────────┐
-│ Layer 3: ln-ashlar Core                                 │
+│ Layer 3: Ashlar Core                                 │
 │ (ln-core primitives, fill(), buildDict, interceptors)   │
 └─────────────────────────────────────────────────────────┘
 ```
 
 * **Layer 1: Component (Reusable Data & DOM Layer):** Manages internal component DOM, `MutationObserver` state, CRUD operations, and ARIA attributes. Components with non-trivial domain/algorithmic logic follow the **Two-Tier Archetype** (`src/{name}-model.js` + `src/ln-{name}.js` — see [`docs/architecture/component-coding-standards.md`](docs/architecture/component-coding-standards.md)). Components **MUST NOT** open modals, show toasts, or read external forms directly.
 * **Layer 2: Coordinator (Project UI Wiring & Mediator):** Catches UI triggers (clicks, form submits), dispatches request events, bridges attributes across components, and reacts to notification events (toasts/modals).
-* **Layer 3: ln-ashlar Core:** Low-level primitives (`ln-core`), DOM utilities (`fill()`, `buildDict()`, `interceptValueProperty()`), and base component prototypes.
+* **Layer 3: Ashlar Core:** Low-level primitives (`ln-core`), DOM utilities (`fill()`, `buildDict()`, `interceptValueProperty()`), and base component prototypes.
 
 ---
 
@@ -88,7 +88,7 @@
 * **Dev-Time Type Validation & Zero Production Overhead:**
   - In development mode (`window.lnDebug` active or `[data-ln-debug]` present in DOM), `validateAttrValue` checks all attribute mutations and initial DOM values against the declared `type` and `values` contract, emitting descriptive console warnings with component tags and expected constraints.
   - In production mode, attribute iteration and validation checks are completely bypassed via the `hasActiveDebug()` fast-path gate.
-* **Automated Schema Synchronization:** Whenever component attributes are added or modified, run `npm run sync:ln-schemas` to synchronize `.schema.json` files and the centralized attribute catalog. Run `npm run sync:ln-schemas:check` in CI to ensure 100% contract compliance. Per-component `.schema.json` files preserve strict component-scoped types (e.g., `data-ln-value` is `float` on `ln-number` and `string` on `ln-date`), while global IDE metadata (`ln-ashlar.html-data.json`, `web-types.json`) intentionally widens shared attribute names across components.
+* **Automated Schema Synchronization:** Whenever component attributes are added or modified, run `npm run sync:ln-schemas` to synchronize `.schema.json` files and the centralized attribute catalog. Run `npm run sync:ln-schemas:check` in CI to ensure 100% contract compliance. Per-component `.schema.json` files preserve strict component-scoped types (e.g., `data-ln-value` is `float` on `ln-number` and `string` on `ln-date`), while global IDE metadata (`ashlar.html-data.json`, `web-types.json`) intentionally widens shared attribute names across components.
 * **Forbidden ("Checkbox Hack"):** Using `<input type="checkbox">` for toggle state is strictly forbidden (breaks `MutationObserver`, teleportation, ARIA semantics, and encapsulation).
 
 ---

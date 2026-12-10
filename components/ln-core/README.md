@@ -561,7 +561,7 @@ const batchRender = createBatcher(
 
 ## Reactive Rendering Pattern
 
-The `createBatcher` primitive and DOM rendering helpers (`fill`, `renderList`) are designed to be used together as the canonical ln-ashlar microtask render loop:
+The `createBatcher` primitive and DOM rendering helpers (`fill`, `renderList`) are designed to be used together as the canonical Ashlar microtask render loop:
 
 1. **State mutation.** Component updates internal data properties (e.g. `this.state.key = 'val'`).
 2. **Microtask queue.** The component triggers the `schedule()` function returned by `createBatcher`. Any number of synchronous assignments in the same sync block schedule a single microtask.

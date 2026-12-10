@@ -90,7 +90,7 @@ run('demo/admin/sections.html', async ({ page }) => {
 			flatStack: document.querySelectorAll('.flat-stack > section.section-card').length,
 			banners: document.querySelectorAll('div.alert.banner[data-ln-toggle]').length
 		}));
-		assert(s.title === 'Sections — ln-ashlar', 'page title is "Sections — ln-ashlar"');
+		assert(s.title === 'Sections — Ashlar', 'page title is "Sections — Ashlar"');
 		assert(s.breadcrumbItems === 3, 'breadcrumbs: 3 list items');
 		assert(s.current === 'John Smith', 'breadcrumbs: aria-current="page" item is "John Smith"');
 		assert(s.plainSection, 'section.section has header h2 + .section-actions buttons');

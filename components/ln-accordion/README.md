@@ -10,7 +10,7 @@
 
 In traditional frontend architectures, an accordion is a heavy, monolithic component that owns click events, height transitions, ARIA states, active-panel state, and storage persistence. 
 
-In `ln-ashlar`, `ln-accordion` is fundamentally different: **it is a pure coordinator**. It contains only 38 lines of JavaScript, carries zero internal state, and coordinates other highly-specialized primitives.
+In Ashlar, `ln-accordion` is fundamentally different: **it is a pure coordinator**. It contains only 38 lines of JavaScript, carries zero internal state, and coordinates other highly-specialized primitives.
 
 Every accordion is a perfect synchronization of three orthogonal concerns:
 
@@ -123,7 +123,7 @@ Never place `data-ln-toggle` and `data-ln-toggle-for` on the same element. One e
 
 - **Unified Bundle**: Loaded automatically with the main bundle:
   ```html
-  <script src="dist/ln-ashlar.iife.js" defer></script>
+  <script src="dist/ashlar.iife.js" defer></script>
   ```
 - **Standalone IIFE**: For lightweight pages, load the standalone, self-registering IIFE version:
   ```html

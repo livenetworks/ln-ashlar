@@ -1,6 +1,6 @@
 # DocuFlow SPA Demo
 
-A module-per-folder refactored implementation of the DocuFlow SPA Demo on `ln-ashlar` + `ln-router`. You write small, co-located modules; the build concatenates them back into a single deployable `index.html`, `dist/app.js`, and `dist/app.css`. No framework, no per-file bundling, no central `app.js` to edit by hand when you add a feature.
+A module-per-folder refactored implementation of the DocuFlow SPA Demo on Ashlar + `ln-router`. You write small, co-located modules; the build concatenates them back into a single deployable `index.html`, `dist/app.js`, and `dist/app.css`. No framework, no per-file bundling, no central `app.js` to edit by hand when you add a feature.
 
 > **Architecture:** This demo uses the modular design where **one folder = one module = one developer.**
 
@@ -53,7 +53,7 @@ them can be omitted (see `not-found/`).
 ## 2. Build
 
 ```bash
-# 1) Build the library once from the repo root (produces demo/dist/ln-ashlar.iife.js)
+# 1) Build the library once from the repo root (produces demo/dist/ashlar.iife.js)
 npm run build
 
 # 2) Build the SPA demo

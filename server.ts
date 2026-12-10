@@ -180,5 +180,5 @@ const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
 app.listen(PORT, HOST, () => {
-	console.log(`ln-ashlar demo server running at http://${HOST}:${PORT}`);
+	console.log(`Ashlar demo server running at http://${HOST}:${PORT}`);
 });

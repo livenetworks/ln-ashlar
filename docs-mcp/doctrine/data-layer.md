@@ -3,7 +3,7 @@ name: data-layer
 classification: doctrine
 status: stable
 domain: frontend
-summary: 3-Tier offline-first data layer in ln-ashlar - stores, connectors, coordinators, the secure mapper, and dynamic write queues.
+summary: 3-Tier offline-first data layer in Ashlar - stores, connectors, coordinators, the secure mapper, and dynamic write queues.
 source: docs/architecture/data-store-architecture.md, docs/architecture/coordinator.md
 tags: [doctrine, data, store, database, queue, offline-first]
 ---
@@ -12,7 +12,7 @@ tags: [doctrine, data, store, database, queue, offline-first]
 
 ## Summary
 
-This document explains the decoupled 3-tier local-first data architecture of `ln-ashlar`. It maps how storage, transport, and synchronization are isolated using parent coordinators (`data-ln-data-coordinator`, see [`ln-data-coordinator`](../components/ln-data-coordinator.md)), local database caches (`data-ln-data-store`, see [`ln-data-store`](../components/ln-data-store.md)), network connectors (`data-ln-*-connector`), and the persistent offline queue (`data-ln-api-queue`, see [`ln-api-queue`](../components/ln-api-queue.md)). It also details the Ingress/Egress data mapper registry.
+This document explains the decoupled 3-tier local-first data architecture of Ashlar. It maps how storage, transport, and synchronization are isolated using parent coordinators (`data-ln-data-coordinator`, see [`ln-data-coordinator`](../components/ln-data-coordinator.md)), local database caches (`data-ln-data-store`, see [`ln-data-store`](../components/ln-data-store.md)), network connectors (`data-ln-*-connector`), and the persistent offline queue (`data-ln-api-queue`, see [`ln-api-queue`](../components/ln-api-queue.md)). It also details the Ingress/Egress data mapper registry.
 
 ---
 
@@ -89,7 +89,7 @@ Binding is declared in HTML using the mapping reference (where the coordinator i
 
 ## 3. The Optimistic & Offline Write Pipeline
 
-When a user submits a mutation (Create, Update, Delete), `ln-ashlar` routes the transaction through a parallel fan-out pipeline:
+When a user submits a mutation (Create, Update, Delete), Ashlar routes the transaction through a parallel fan-out pipeline:
 
 ```
 Submit Form ──> Document-level Native Submit Intercept (preventDefault)

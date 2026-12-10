@@ -1,4 +1,4 @@
-# CLAUDE.md — ln-ashlar Project (AI Core Rules)
+# CLAUDE.md — Ashlar Project (AI Core Rules)
 
 ## Rule Zero
 

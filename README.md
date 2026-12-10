@@ -1,7 +1,7 @@
-# 🚀 ln-ashlar
+# 🚀 Ashlar
 
 > **AI-Native, DOM-First Web Application Architecture for Long-Lived Systems.**  
-> Unlike mainstream JS frameworks that treat the DOM as a passive output projection of an in-memory JavaScript state tree, `ln-ashlar` leverages the native W3C DOM as an **authoritative runtime state surface**. Built with **zero runtime npm dependencies** for maximum speed, longevity, AI-agent efficiency, and security.
+> Unlike mainstream JS frameworks that treat the DOM as a passive output projection of an in-memory JavaScript state tree, Ashlar leverages the native W3C DOM as an **authoritative runtime state surface**. Built with **zero runtime npm dependencies** for maximum speed, longevity, AI-agent efficiency, and security.
 
 🌐 **Website:** [ashlar.software](https://ashlar.software/) · **Live Demo:** [demo.ashlar.software](https://demo.ashlar.software/) · **Docs:** [docs.ashlar.software](https://docs.ashlar.software/) · **npm:** [@livenetworks/ashlar](https://www.npmjs.com/package/@livenetworks/ashlar)
 
@@ -38,7 +38,7 @@ That is the foundation of Ashlar's DOM-First architecture.
 
 ## 🏛️ The Paradigm: DOM as the Runtime State Surface
 
-`ln-ashlar` rejects the mainstream premise that the UI must be mirrored into a secondary tree in JavaScript memory (Virtual DOM diffing, or a component tree from which the real DOM is re-derived). Instead, it establishes **DOM-First Architecture**:
+Ashlar rejects the mainstream premise that the UI must be mirrored into a secondary tree in JavaScript memory (Virtual DOM diffing, or a component tree from which the real DOM is re-derived). Instead, it establishes **DOM-First Architecture**:
 
 1. 🔍 **Control State Lives on the DOM:** Every piece of state that drives component behavior — open/closed, active, sort direction, mode, validation status — lives openly on the element's `data-ln-*` attributes, never inside a private closure. Application *data* (records, caches, sync queues) lives where data belongs: `ln-data-store` and IndexedDB. The split is deliberate — the control plane is inspectable, the data plane is efficient.
 2. 🎛️ **Zero Virtual DOM Hydration Mismatch:** Because there is only one state store (the DOM) rather than two (the server's HTML output vs. the client's JS memory), the entire class of "server rendered one tree, client hydrated a mismatched tree" errors is structurally eliminated.
@@ -48,7 +48,7 @@ That is the foundation of Ashlar's DOM-First architecture.
 
 ### 🎛️ Beyond CRUD: The Project Coordinator Model (`data-ln-*` + `data-{project}-*`)
 
-A frequent misconception is that DOM-First architecture is restricted to standard form-heavy business portals or admin CRUD. In reality, `ln-ashlar` functions as an **orchestration runtime for complex, highly interactive frontend applications** through its **Three-Layer Architecture**:
+A frequent misconception is that DOM-First architecture is restricted to standard form-heavy business portals or admin CRUD. In reality, Ashlar functions as an **orchestration runtime for complex, highly interactive frontend applications** through its **Three-Layer Architecture**:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -56,7 +56,7 @@ A frequent misconception is that DOM-First architecture is restricted to standar
 ├─────────────────────────────────────────────────────────────┤
 │  Layer 1: Component / Ashlar Infrastructure (data-ln-*)     │  ← Modals, Accordions, Sortable, Forms, Toasts
 ├─────────────────────────────────────────────────────────────┤
-│  Layer 3: ln-ashlar Core (ln-core primitives)               │  ← Registry, fill(), buildDict(), storage & DOM bus
+│  Layer 3: Ashlar Core (ln-core primitives)               │  ← Registry, fill(), buildDict(), storage & DOM bus
 └─────────────────────────────────────────────────────────────┘
         ▲ Built directly on Native W3C DOM & Browser Standards (zero Virtual DOM)
 ```
@@ -64,13 +64,13 @@ A frequent misconception is that DOM-First architecture is restricted to standar
 - **Ashlar Primitives Are Domain-Agnostic:** Generic components (`data-ln-modal`, `data-ln-accordion`, `data-ln-sortable`, `data-ln-form`) manage DOM state, layout mechanics, and ARIA semantics. They neither know nor care what a "DJ deck", "audio track", or "patient chart" is.
 - **Your Project Builds Its Own Language:** Your application implements its own **Project Coordinator** and declarative domain attributes (e.g., `data-mixer-*`, `data-crm-*`, `data-pos-*`). The coordinator mediates between external engines (Web Audio API, specialized libraries, WebSockets), IndexedDB caches, and the DOM.
 - **Real-World Flagship Showcase — `ln-mixer`:**
-  A production-grade, 2-deck DJ audio mixer application featuring real-time audio waveform visualization, drag-and-drop playlist reordering, loop cues, and offline PWA capability. It orchestrates the entire application with `ln-ashlar` and **only one single runtime dependency** ([wavesurfer.js](https://wavesurfer.xyz/)) — with **zero React/Vue, zero Virtual DOM, and zero state-synchronization bloat**.
+  A production-grade, 2-deck DJ audio mixer application featuring real-time audio waveform visualization, drag-and-drop playlist reordering, loop cues, and offline PWA capability. It orchestrates the entire application with Ashlar and **only one single runtime dependency** ([wavesurfer.js](https://wavesurfer.xyz/)) — with **zero React/Vue, zero Virtual DOM, and zero state-synchronization bloat**.
 
 ---
 
 ## 📊 Architectural Positioning & Trade-offs
 
-| Dimension | Component-Tree Frameworks (React / Vue / Angular) | DOM-First Architecture (`ln-ashlar`) |
+| Dimension | Component-Tree Frameworks (React / Vue / Angular) | DOM-First Architecture (Ashlar) |
 | :--- | :--- | :--- |
 | **Primary State Surface** | In-memory JS component tree & reactive state. | **Direct W3C DOM** (`data-ln-*` attribute surface). |
 | **Primary Code Artifact** | JavaScript program (JSX, hooks, signals, state closures). | **Declarative Semantic HTML Contract**. |
@@ -153,7 +153,7 @@ Combine autonomous components directly in semantic HTML — **zero initializatio
 
 ## ⚡ Quick Start
 
-`ln-ashlar` ships **both** prebuilt distribution bundles (`dist/` exported from `package.json`) **and** raw source exports (`theme/*`, `components/*`) so you can either drop in the compiled assets or bundle directly from source.
+Ashlar ships **both** prebuilt distribution bundles (`dist/` exported from `package.json`) **and** raw source exports (`theme/*`, `components/*`) so you can either drop in the compiled assets or bundle directly from source.
 
 ### 1. Install via npm
 ```bash
@@ -169,7 +169,7 @@ import '@livenetworks/ashlar/full.css';       // Full CSS (or ./core.css, ./them
 **Option B — Import from source (for custom SCSS tokens/mixins or selective bundling):**
 ```js
 // main.scss - Import SCSS tokens, mixins, and defaults
-@use '@livenetworks/ashlar/theme/ln-ashlar.scss';
+@use '@livenetworks/ashlar/theme/ashlar.scss';
 
 // main.js - Import and auto-initialize JS components
 import '@livenetworks/ashlar/components/index.js';
@@ -177,15 +177,15 @@ import '@livenetworks/ashlar/components/index.js';
 
 ### 2. Install as a Git Submodule (Alternative)
 ```bash
-git submodule add .../ln-ashlar.git resources/ln-ashlar
+git submodule add .../Ashlar.git resources/Ashlar
 ```
 
 Then reference the submodule paths:
 ```scss
-@use 'resources/ln-ashlar/theme/ln-ashlar.scss';
+@use 'resources/Ashlar/theme/ashlar.scss';
 ```
 ```js
-import 'resources/ln-ashlar/components/index.js';
+import 'resources/ashlar/components/index.js';
 ```
 
 ### 3. Build & Watch (Library Development)
@@ -200,7 +200,7 @@ npm run dev     # Watch mode (automatic compilation on SCSS or JS changes)
 
 ## 🌐 Browser Support
 
-`ln-ashlar` targets evergreen browsers with native support for the **Popover API**, since `ln-modal`, `ln-dropdown`, `ln-tooltip`, `ln-toast`, `ln-popover`, and `ln-router` rely on it (via `dialog.showModal()` and `popover`) for top-layer rendering.
+Ashlar targets evergreen browsers with native support for the **Popover API**, since `ln-modal`, `ln-dropdown`, `ln-tooltip`, `ln-toast`, `ln-popover`, and `ln-router` rely on it (via `dialog.showModal()` and `popover`) for top-layer rendering.
 
 | Browser | Minimum Version |
 |---|---|
@@ -212,7 +212,7 @@ npm run dev     # Watch mode (automatic compilation on SCSS or JS changes)
 
 ## 📐 Core Architecture Specifications
 
-Deep architectural blueprints detailing the engine driving `ln-ashlar`.
+Deep architectural blueprints detailing the engine driving Ashlar.
 
 | Specification | Contents |
 |:---|:---|
@@ -246,7 +246,7 @@ For detailed manual instructions, properties, attributes, and events of individu
 | 📏 **[Layout](docs-mcp/css/layout.md)** | Flexbox, grid utilities, container query states, and collapsible selectors. |
 | 📁 **[Sections](docs-mcp/css/sections.md)** | Visual separation blocks and responsive layout containers. |
 | 🧭 **[Breadcrumbs](docs-mcp/css/breadcrumbs.md)** | Horizontal navigation trail styling mixins. |
-| 📦 **[Container Queries](docs/ln-ashlar-container-queries.md)** | Mobile-first component layouts reacting to the width of their parent container. |
+| 📦 **[Container Queries](docs/ashlar-container-queries.md)** | Mobile-first component layouts reacting to the width of their parent container. |
 
 ### JS Components Reference
 
@@ -316,7 +316,7 @@ For detailed manual instructions, properties, attributes, and events of individu
 
 ## 🎨 Dual CSS Engine Architecture
 
-`ln-ashlar` offers dual-engine visual styling with 100% design parity across all components and layouts:
+Ashlar offers dual-engine visual styling with 100% design parity across all components and layouts:
 
 1. **Native Ashlar SCSS:** Class-free semantic HTML styling and design tokens. Optimized for minimal CSSOM invalidation by eliminating mixin selector explosions and `:not(:has())` bottlenecks.
 2. **Tailwind CSS v4 Engine:** Semantic component visual stylesheet compiled directly with Tailwind v4 `@theme` tokens (`npm run build:tailwind`) with 100% class-free HTML markup parity.
@@ -327,7 +327,7 @@ See [Theme Architecture & SCSS Guidelines](theme/README.md) for details.
 
 ## 🧪 Automated Testing & Performance Suite
 
-`ln-ashlar` includes an automated headless verification and benchmarking harness comparing both CSS engines:
+Ashlar includes an automated headless verification and benchmarking harness comparing both CSS engines:
 
 - **Visual & Design Suite (`npm run test:visual`):** Validates responsive layout, horizontal overflow, and reactive UI across all 67 demo admin pages.
 - **JS Performance Suite (`npm run test:perf`):** Benchmarks execution latency, DOM node churn, and JS heap memory across 46 interactive JS components.
@@ -337,7 +337,7 @@ See [Headless Testing Documentation](tests/headless/README.md) for full usage an
 
 ## 🖥️ Interactive Demo Site
 
-`ln-ashlar` ships with a complete local dashboard environment inside `demo/admin/`. The demo is itself a project consuming `ln-ashlar`, showing real-world layout structures, component setups, and customized semantic SCSS:
+Ashlar ships with a complete local dashboard environment inside `demo/admin/`. The demo is itself a project consuming Ashlar, showing real-world layout structures, component setups, and customized semantic SCSS:
 
 ```
 demo/admin/index.html       ← Dashboard Overview (cards, navigation, timelines)
@@ -350,9 +350,9 @@ demo/admin/{component}.html ← Standalone interactive playground pages for JS c
 
 ## 📄 License
 
-**ln-ashlar** is dual-licensed:
+**Ashlar** is dual-licensed:
 
-- **Open Source Projects:** Free to use under the **[GNU General Public License v3.0 (GPLv3)](LICENSE)**. Any project bundling or distributing ln-ashlar under this license must also make its source code available under GPLv3.
-- **Commercial / Closed-Source Projects:** A commercial license is required to use ln-ashlar in proprietary applications, SaaS platforms, or client products without GPLv3 copyleft obligations.
+- **Open Source Projects:** Free to use under the **[GNU General Public License v3.0 (GPLv3)](LICENSE)**. Any project bundling or distributing Ashlar under this license must also make its source code available under GPLv3.
+- **Commercial / Closed-Source Projects:** A commercial license is required to use Ashlar in proprietary applications, SaaS platforms, or client products without GPLv3 copyleft obligations.
 
 For commercial licensing and enterprise support inquiries, please contact: [licensing@livenetworks.mk](mailto:licensing@livenetworks.mk) — see the [LICENSE](LICENSE) file for full details.

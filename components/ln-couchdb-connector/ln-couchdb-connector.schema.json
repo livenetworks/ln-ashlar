@@ -18,7 +18,7 @@
 				"src/ln-couchdb-connector.js"
 			],
 			"type": "marker",
-			"description": "Mounts CouchDB/PouchDB connector bridging database and ln-ashlar data coordinators"
+			"description": "Mounts CouchDB/PouchDB connector bridging database and Ashlar data coordinators"
 		},
 		"data-ln-couchdb-db": {
 			"direction": null,

@@ -1,15 +1,15 @@
-# ln-ashlar JS Component Guide
+# Ashlar JS Component Guide
 
-> Concrete patterns for building ln-ashlar components.
+> Concrete patterns for building Ashlar components.
 > For the modern **Two-Tier Isolated Domain Model (`*-model.js` + `ln-*.js`) Archetype** → see [Component Authoring & Code Architecture Standards](component-coding-standards.md).
 > For general JS principles (IIFE, CustomEvent, coordinator pattern) → see `js` skill in claude-skills.
-> This document covers ln-ashlar SPECIFIC conventions that go beyond the generic patterns.
+> This document covers Ashlar SPECIFIC conventions that go beyond the generic patterns.
 
 ---
 
 ## Component Skeleton
 
-Every ln-ashlar component uses `registerComponent` from `ln-core` to manage end-to-end component registration, auto-initialization via MutationObserver, and lifecycle binding:
+Every Ashlar component uses `registerComponent` from `ln-core` to manage end-to-end component registration, auto-initialization via MutationObserver, and lifecycle binding:
 
 ```javascript
 import { registerComponent } from '../ln-core';
@@ -108,7 +108,7 @@ All display text comes from outside the component:
 | Dynamic labels (button text, toast messages) | `data-ln-*-dict` attribute | Blade renders JSON with translations |
 | Formatted values (dates, numbers, currency) | `Intl` API | Browser localizes automatically from `<html lang>` |
 
-**Why:** ln-ashlar is a multilingual library. If "No results" is hardcoded in JS, it can't be translated. Templates and dictionaries are rendered by Blade, which has access to Laravel's translation system (`__()`, `@lang`).
+**Why:** Ashlar is a multilingual library. If "No results" is hardcoded in JS, it can't be translated. Templates and dictionaries are rendered by Blade, which has access to Laravel's translation system (`__()`, `@lang`).
 
 **What IS allowed in JS:**
 - Console messages: `console.warn('[ln-time] Missing datetime')` — developer-only, not user-facing

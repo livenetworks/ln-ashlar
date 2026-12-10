@@ -39,7 +39,7 @@
 
 ## CSS custom properties & styling
 
-Included in [ln-typewriter.scss](./ln-typewriter.scss) (bundled in `ln-ashlar-core`):
+Included in [ln-typewriter.scss](./ln-typewriter.scss) (bundled in `ashlar-core`):
 
 | Custom property | Default | Purpose |
 |---|---|---|

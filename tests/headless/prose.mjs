@@ -44,7 +44,7 @@ run('demo/admin/prose.html', async ({ page }) => {
 	assert(await page.evaluate(() => document.querySelector('article.prose pre > code').textContent.includes("fetch('/api/documents/123')")), 'code block contains the fetch sample');
 
 	section('Figure');
-	assert(await count('figure > img[alt="ln-ashlar logo example"]') === 1, 'figure has the logo image');
+	assert(await count('figure > img[alt="Ashlar logo example"]') === 1, 'figure has the logo image');
 	assert(await page.evaluate(() => document.querySelector('article.prose figure > figcaption').textContent.trim()) === 'Figure caption styled with the caption typography role', 'figcaption text matches');
 	await page.waitForFunction(() => {
 		const img = document.querySelector('article.prose figure > img');

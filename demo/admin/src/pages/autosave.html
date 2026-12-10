@@ -1,4 +1,4 @@
-<!-- ln-page: title="Autosave — ln-ashlar" h1="Autosave" -->
+<!-- ln-page: title="Autosave — Ashlar" h1="Autosave" -->
 
 					<!-- Overview / philosophy -->
 					<section class="section-card">
@@ -6,7 +6,7 @@
 						<main class="prose">
 							<p><strong><code>ln-autosave</code></strong> is applied to forms via <code>&lt;form id="..." data-ln-autosave&gt;</code> to protect form drafts against accidental reloads or tab closures. On initialization, it reads stored draft JSON from <code>localStorage</code> and restores field values, dispatching synthetic <code>input</code> and <code>change</code> events so dependent primitives (like <code>ln-validate</code> and <code>ln-autoresize</code>) update in sync. On field <code>focusout</code> or <code>change</code>, it serializes non-sensitive fields—strictly excluding passwords and excluded inputs—and saves the draft, automatically purging storage when the form is submitted or reset.</p>
 
-							<p>In <code>ln-ashlar</code>, this draft buffer primitive handles data persistence entirely on the client without heavy network streaming or concurrency conflicts.</p>
+							<p>In Ashlar, this draft buffer primitive handles data persistence entirely on the client without heavy network streaming or concurrency conflicts.</p>
 
 							<div class="alert-box" style="margin: var(--size-md) 0; padding: var(--size-md); background: var(--bg-sunken); border-left: 4px solid var(--color-primary); border-radius: var(--radius-sm);">
 								<h4 style="margin-top: 0; color: var(--color-primary); display: flex; align-items: center; gap: var(--size-xs);">

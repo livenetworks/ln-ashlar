@@ -3,7 +3,7 @@ name: coordinator-authoring
 classification: guide
 status: stable
 domain: frontend
-summary: Tutorial on authoring project-specific coordinators (Mediators) to orchestrate data-flow and UI feedback in ln-ashlar.
+summary: Tutorial on authoring project-specific coordinators (Mediators) to orchestrate data-flow and UI feedback in Ashlar.
 source: components/COMPONENTS.md, docs/architecture/coordinator.md
 tags: [coordinator, mediator, authoring, developer, guide]
 ---
@@ -12,13 +12,13 @@ tags: [coordinator, mediator, authoring, developer, guide]
 
 ## Summary
 
-This guide explains how to write custom project-level coordinators (Mediators) in `ln-ashlar`. It outlines the core responsibilities of a coordinator, details the command/query separation rules, defines component isolation guidelines, and walks through a complete implementation example.
+This guide explains how to write custom project-level coordinators (Mediators) in Ashlar. It outlines the core responsibilities of a coordinator, details the command/query separation rules, defines component isolation guidelines, and walks through a complete implementation example.
 
 ---
 
 ## 1. What is a Coordinator?
 
-In `ln-ashlar`, **simple components** (like `ln-toggle`, `ln-modal`, and `ln-validate`) are intentionally dumb and isolated. They manage only their own DOM state and accessibility properties and are completely unaware of other components on the page.
+In Ashlar, **simple components** (like `ln-toggle`, `ln-modal`, and `ln-validate`) are intentionally dumb and isolated. They manage only their own DOM state and accessibility properties and are completely unaware of other components on the page.
 
 A **Coordinator** is a component or script that acts as the decoupled "brain" (the Mediator pattern). It coordinates layouts and data flow by bridging these simple components together. 
 

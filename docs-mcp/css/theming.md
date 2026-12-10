@@ -14,7 +14,7 @@ tags: [theming, dark-mode, colors, tokens, brand, scoped-theme]
 
 ## 1. Core Behavior & Responsibility
 
-The `ln-ashlar` theming system enables Dark Mode, custom client branding (`brand.css`), named theme presets (`ocean`, `sunset`, `midnight`, `glass`), a dark `navy` brand region, and arbitrary **Scoped Mode/Theme Islands** by decoupling raw theme **values** (`_palette.scss`) from the unified **derivation chain** (`_theme.scss`):
+The Ashlar theming system enables Dark Mode, custom client branding (`brand.css`), named theme presets (`ocean`, `sunset`, `midnight`, `glass`), a dark `navy` brand region, and arbitrary **Scoped Mode/Theme Islands** by decoupling raw theme **values** (`_palette.scss`) from the unified **derivation chain** (`_theme.scss`):
 
 - **Scoped Mode/Theme Islands:** Any element at any DOM depth can declare `data-mode="dark"` (polarity) or `data-theme="glass"` (palette). Descendant elements render fully in that axis — including background, text, borders, shadows, buttons, and hover/active states — without requiring component-specific overrides.
 - **Surface Elevation Inversion:** In dark mode, elevated surfaces become *lighter* (`--bg-elevated: hsl(var(--color-neutral-150))`, 10%) than the root canvas (`--bg-base: hsl(var(--color-neutral-100))`, 7%), while recessed areas (`--bg-recessed: hsl(var(--color-neutral-50))`, 5%) become darker. In light mode, surfaces are flat by design and separated by shadow. Both polarities bind to the neutral ramp, so rebinding `--color-neutral-*` moves them together. The dark surfaces sit this low deliberately: the three `--fg-*` tiers need the luminance headroom to clear 7:1, and raising the surfaces collapses the ladder.
@@ -29,7 +29,7 @@ The `ln-ashlar` theming system enables Dark Mode, custom client branding (`brand
   3. Automatic system preference: `@media (prefers-color-scheme: dark)` when no explicit root polarity attribute is set.
   4. Structural activation: `<html data-skin="glass">`, `<html data-skin="outline">`, `<html data-skin="hairline">`, or `<html data-skin="enterprise-edge">` globally applies structural overrides like flatter radii, shadows, motion, and container width. A skin can also be scoped to an island (`<section data-skin="glass">`): `[data-skin]` is one of the four axes in the base-defaults block, so `--radius` and the colour primitives re-derive there. Root-level scales the skin rebinds directly (`--radius-*`, `--shadow-*`) still resolve on the skin element itself — see R6 for what does and does not follow an island.
 - **Brand.css Integration:** Custom brand tokens are injected by declaring bare HSL triplets on `:root` in a client stylesheet, without editing library sources. Brand is polarity-free — one declaration serves both modes.
-- **Dual CSS Engine (Tailwind v4 Integration):** All design tokens, theme palettes, and dark mode surfaces map directly into Tailwind CSS v4 via `@theme` bindings in `theme/tailwind/theme.css` (output bundle: `dist/ln-ashlar-tailwind.css`).
+- **Dual CSS Engine (Tailwind v4 Integration):** All design tokens, theme palettes, and dark mode surfaces map directly into Tailwind CSS v4 via `@theme` bindings in `theme/tailwind/theme.css` (output bundle: `dist/ashlar-tailwind.css`).
 
 ---
 

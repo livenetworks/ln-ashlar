@@ -3,7 +3,7 @@ name: component-authoring
 classification: guide
 status: stable
 domain: frontend
-summary: Tutorial on authoring reusable progressive JavaScript components in ln-ashlar.
+summary: Tutorial on authoring reusable progressive JavaScript components in Ashlar.
 source: components/COMPONENTS.md, docs/architecture/component-guide.md, docs/architecture/reference.md
 tags: [component, authoring, developer, guide, js]
 ---
@@ -12,13 +12,13 @@ tags: [component, authoring, developer, guide, js]
 
 ## Summary
 
-This guide provides a step-by-step tutorial on how to author custom, reusable JavaScript components within the `ln-ashlar` framework. It details IIFE encapsulation, the Attribute Bridge pattern, MutationObserver configurations, lifecycle events, templating structures, localization patterns, and resource teardown rules.
+This guide provides a step-by-step tutorial on how to author custom, reusable JavaScript components within the Ashlar framework. It details IIFE encapsulation, the Attribute Bridge pattern, MutationObserver configurations, lifecycle events, templating structures, localization patterns, and resource teardown rules.
 
 ---
 
 ## 1. Component Skeleton and Encapsulation
 
-Every component in `ln-ashlar` is structured as a self-initializing Immediately Invoked Function Expression (IIFE). This encapsulates private helpers, prevents global scope pollution, and allows tree-shaking of imports from [`ln-core`](../components/ln-core.md).
+Every component in Ashlar is structured as a self-initializing Immediately Invoked Function Expression (IIFE). This encapsulates private helpers, prevents global scope pollution, and allows tree-shaking of imports from [`ln-core`](../components/ln-core.md).
 
 > [!IMPORTANT]
 > **Custom Namespace Recommendation:** When authoring custom, project-specific components, it is highly recommended to use your own namespace prefix (e.g. `data-acme-*` and JavaScript `acmeName`) instead of the default core library prefix (`data-ln-*`). This prevents future naming collisions with core library updates and keeps the architecture clean.
@@ -103,7 +103,7 @@ import { registerComponent, dispatch, dispatchCancelable } from '../ln-core';
 
 ## 2. The Attribute Bridge Pattern
 
-In `ln-ashlar`, the DOM is the single source of truth. Direct, in-memory state manipulation inside public API methods is forbidden.
+In Ashlar, the DOM is the single source of truth. Direct, in-memory state manipulation inside public API methods is forbidden.
 
 ### The Rule:
 - **Write to the DOM:** Prototype methods that mutate state must **only** modify HTML attributes (e.g. calling `setAttribute`).

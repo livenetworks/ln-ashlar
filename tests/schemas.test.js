@@ -9,9 +9,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const root = path.resolve(__dirname, '..');
 
-test('schemas: ln-ashlar.html-data.json is valid and covers all attributes', () => {
-	const filePath = path.join(root, 'ln-ashlar.html-data.json');
-	assert.ok(fs.existsSync(filePath), 'ln-ashlar.html-data.json must exist');
+test('schemas: ashlar.html-data.json is valid and covers all attributes', () => {
+	const filePath = path.join(root, 'ashlar.html-data.json');
+	assert.ok(fs.existsSync(filePath), 'ashlar.html-data.json must exist');
 
 	const content = fs.readFileSync(filePath, 'utf8');
 	const data = JSON.parse(content);

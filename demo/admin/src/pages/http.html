@@ -1,8 +1,8 @@
-<!-- ln-page: title="HTTP — ln-ashlar" h1="HTTP" -->
+<!-- ln-page: title="HTTP — Ashlar" h1="HTTP" -->
 
 <!--
 	The mock fetch interceptor MUST be installed before the deferred
-	ln-ashlar.iife.js loads, so ln-http captures the mock as its
+	ashlar.iife.js loads, so ln-http captures the mock as its
 	_origFetch. Inline scripts in the page body run during parsing,
 	before defer scripts execute — this snippet runs first.
 -->
@@ -14,7 +14,7 @@
 						<main class="prose">
 							<p><strong><code>ln-http</code></strong> is a window-level HTTP concurrency supervisor (<code>window.lnHttp</code>). It transparently intercepts browser <code>fetch()</code> requests to automatically abort superseded in-flight GET/HEAD queries targeting the exact same URL via <code>AbortController.abort()</code>. It also provides an event-driven channel listening for <code>ln-http:request</code> CustomEvents with unique keys, instantly canceling stale requests with matching keys before executing the network call and broadcasting <code>ln-http:response</code> or <code>ln-http:error</code>.</p>
 
-							<p>In <code>ln-ashlar</code>, this coordinator prevents race conditions and stale UI states by handling socket cancellations automatically on two parallel channels.</p>
+							<p>In Ashlar, this coordinator prevents race conditions and stale UI states by handling socket cancellations automatically on two parallel channels.</p>
 
 							<div class="alert-box" style="margin: var(--size-md) 0; padding: var(--size-md); background: var(--bg-sunken); border-left: 4px solid var(--color-primary); border-radius: var(--radius-sm);">
 								<h4 style="margin-top: 0; color: var(--color-primary); display: flex; align-items: center; gap: var(--size-xs);">

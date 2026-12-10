@@ -1,4 +1,4 @@
-# ln-ashlar Project Roadmap & Session Backlog
+# Ashlar Project Roadmap & Session Backlog
 
 > 📌 **Purpose:** Centralized, persistent planning document for upcoming development sessions. Tracks performance optimizations, planned components, and showcase demos.
 > ⚖️ **Core Constraint:** Performance optimizations must never overcomplicate CSS architecture or compromise visual design invariants.

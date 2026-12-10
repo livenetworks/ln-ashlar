@@ -4,7 +4,7 @@
  * scripts/generate-llms.mjs
  *
  * Generates `llms.txt` and `llms-full.txt` from authoritative sources in `docs-mcp/`, `DOCTRINE.md`, and `CLAUDE.md`.
- * Adheres to the /llms.txt specification (https://llmstxt.org/) to make ln-ashlar fully understandable to AI agents.
+ * Adheres to the /llms.txt specification (https://llmstxt.org/) to make Ashlar fully understandable to AI agents.
  *
  * Usage:
  *   node scripts/generate-llms.mjs         # Generate both files
@@ -105,11 +105,11 @@ function getCompDoc(name) {
 function buildLlmsTxt() {
   const lines = [];
 
-  lines.push('# ln-ashlar');
+  lines.push('# Ashlar');
   lines.push('');
   lines.push('> LiveNetworks unified frontend library — DOM-First, zero-build-required vanilla JS components and SCSS design system. Eliminates virtual DOM and synthetic state trees by using semantic HTML5, MutationObserver-driven state reactivity in data-ln-* attributes, and local-first architecture.');
   lines.push('');
-  lines.push('ln-ashlar provides a robust, production-proven foundation for web applications. It supports both Progressive Enhancement (Server-Rendered HTML in Laravel, Go, Rails, Django) and Client-Side Single Page Applications (SPAs consuming REST/JSON APIs).');
+  lines.push('Ashlar provides a robust, production-proven foundation for web applications. It supports both Progressive Enhancement (Server-Rendered HTML in Laravel, Go, Rails, Django) and Client-Side Single Page Applications (SPAs consuming REST/JSON APIs).');
   lines.push('');
   lines.push('- Official Website: https://ashlar.software/');
   lines.push('- Live Demo: https://demo.ashlar.software/');
@@ -189,9 +189,9 @@ function buildLlmsTxt() {
   lines.push('');
   lines.push('## Optional');
   lines.push('');
-  lines.push('- [SPA Starter Kit](spa-starter/README.md): Production-ready single page application starter with Vite and ashlar.');
+  lines.push('- [SPA Starter Kit](spa-starter/README.md): Production-ready single page application starter with Vite and Ashlar.');
   lines.push('- [JSON Attribute Schemas](components/): Machine-readable schema definitions (`*.schema.json`) for dev-time attribute contract enforcement.');
-  lines.push('- [HTML Custom Data](ln-ashlar.html-data.json): VS Code custom data provider for autocomplete and attribute hints.');
+  lines.push('- [HTML Custom Data](ashlar.html-data.json): VS Code custom data provider for autocomplete and attribute hints.');
   lines.push('- [JetBrains Web-Types](web-types.json): Web-Types schema for JetBrains IDE integration.');
 
   return lines.join('\n') + '\n';
@@ -203,7 +203,7 @@ function buildLlmsTxt() {
 function buildLlmsFullTxt() {
   const lines = [];
 
-  lines.push('# ln-ashlar — Full Library Context & Architecture Reference');
+  lines.push('# Ashlar — Full Library Context & Architecture Reference');
   lines.push('');
   lines.push('> Consolidated Single-File Reference for AI Agents & Developers  ');
   lines.push('> LiveNetworks unified frontend library — DOM-First, zero-build-required vanilla JS components and SCSS design system.');
@@ -231,7 +231,7 @@ function buildLlmsFullTxt() {
   lines.push('└───────────────────────────┬─────────────────────────────┘');
   lines.push('                            │ Native APIs / Core Helpers');
   lines.push('┌───────────────────────────▼─────────────────────────────┐');
-  lines.push('│ Layer 3: ln-ashlar Core                                 │');
+  lines.push('│ Layer 3: Ashlar Core                                    │');
   lines.push('│ (ln-core primitives, fill(), buildDict, interceptors)   │');
   lines.push('└─────────────────────────────────────────────────────────┘');
   lines.push('```');
@@ -326,8 +326,8 @@ function buildLlmsFullTxt() {
   lines.push('## 🎨 PART 5: SCSS DESIGN SYSTEM & TOKENS');
   lines.push('');
   lines.push('Ashlar styles are organized in a two-layer structure:');
-  lines.push('1. **Core Functional Layer (`ln-ashlar-core.css`)**: Zero tokens, zero colors, zero fonts. Contains only structural transitions, display toggles, and base functional requirements.');
-  lines.push('2. **Theme Visual Layer (`ln-ashlar-theme.css`)**: Contains design tokens, mixin recipes, surfaces, layout primitives, and typography.');
+  lines.push('1. **Core Functional Layer (`ashlar-core.css`)**: Zero tokens, zero colors, zero fonts. Contains only structural transitions, display toggles, and base functional requirements.');
+  lines.push('2. **Theme Visual Layer (`ashlar-theme.css`)**: Contains design tokens, mixin recipes, surfaces, layout primitives, and typography.');
   lines.push('');
   lines.push('### Token Architecture (4 Layers):');
   lines.push('```');

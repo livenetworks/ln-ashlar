@@ -19,7 +19,7 @@ run('demo/admin/tables.html', async ({ page }) => {
 	section('Page shell');
 	const heading = await page.evaluate(() => document.querySelector('h1').textContent.trim());
 	assert(heading === 'Tables', 'h1 is "Tables"');
-	assert((await page.title()) === 'Tables — ln-ashlar', 'document title is "Tables — ln-ashlar"');
+	assert((await page.title()) === 'Tables — Ashlar', 'document title is "Tables — Ashlar"');
 
 	section('Basic table');
 	const basic = await page.evaluate(() => {

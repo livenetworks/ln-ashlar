@@ -1,8 +1,8 @@
 // ==========================================================================
-// ln-ashlar — Master Components Entry (Pure JavaScript)
+// Ashlar — Master Components Entry (Pure JavaScript)
 // ==========================================================================
 // All autonomous components are registered here.
-// Stylesheets are separate and explicit (dist/ln-ashlar.css, dist/ln-ashlar-core.css).
+// Stylesheets are separate and explicit (dist/ashlar.css, dist/ashlar-core.css).
 // ==========================================================================
 
 // JS Components

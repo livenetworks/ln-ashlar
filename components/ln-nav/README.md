@@ -7,9 +7,9 @@
 ## Integration
 
 ### In-Bundle (Standard Integration)
-To load `ln-nav` as part of the unified `ln-ashlar` bundle, include the main script:
+To load `ln-nav` as part of the unified Ashlar bundle, include the main script:
 ```html
-<script src="dist/ln-ashlar.iife.js" defer></script>
+<script src="dist/ashlar.iife.js" defer></script>
 ```
 
 ### Standalone (Zero-Dependency IIFE)

@@ -84,7 +84,7 @@ All four variants share the exact same clean, symmetric `<ul> > <li> > <label> >
 > [!CAUTION]
 > 1. **Maintain Native Checkbox / Radio Semantics:** Never replace native `<input type="checkbox">` or `<input type="radio">` with custom div click handlers. Native inputs ensure standard keyboard navigation (Space/Arrow keys) and assistive technology compatibility.
 > 2. **Symmetric HTML Invariant:** Always place the `<input>` as a direct child inside `<label>`. This avoids requiring explicit `id`/`for` attributes for every option.
-> 3. **Avoid Checkbox Hack for Disclosure Widgets:** Using `<input type="checkbox">` to control panel collapse is strictly forbidden in `ln-ashlar` (use `ln-toggle` and `data-ln-toggle` instead).
+> 3. **Avoid Checkbox Hack for Disclosure Widgets:** Using `<input type="checkbox">` to control panel collapse is strictly forbidden in Ashlar (use `ln-toggle` and `data-ln-toggle` instead).
 
 ---
 

@@ -1,13 +1,13 @@
 # 🏛️ Component Authoring & Code Architecture Standards
 
-> **Developer Reference Guide for `ln-ashlar` JavaScript Components**  
-> This guide establishes the pragmatic coding standards, model separation boundaries, and architectural patterns in `ln-ashlar`.
+> **Developer Reference Guide for Ashlar JavaScript Components**  
+> This guide establishes the pragmatic coding standards, model separation boundaries, and architectural patterns in Ashlar.
 
 ---
 
 ## 1. The Pragmatic Model Principle: When to Split
 
-In `ln-ashlar`, the decision to extract a standalone `src/{component}-model.js` is governed by **algorithmic complexity and testability**, not dogmatic formality:
+In Ashlar, the decision to extract a standalone `src/{component}-model.js` is governed by **algorithmic complexity and testability**, not dogmatic formality:
 
 ```
                  Does the component contain:

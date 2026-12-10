@@ -1,4 +1,4 @@
-# ln-ashlar — Full Library Context & Architecture Reference
+# Ashlar — Full Library Context & Architecture Reference
 
 > Consolidated Single-File Reference for AI Agents & Developers  
 > LiveNetworks unified frontend library — DOM-First, zero-build-required vanilla JS components and SCSS design system.
@@ -26,7 +26,7 @@
 └───────────────────────────┬─────────────────────────────┘
                             │ Native APIs / Core Helpers
 ┌───────────────────────────▼─────────────────────────────┐
-│ Layer 3: ln-ashlar Core                                 │
+│ Layer 3: Ashlar Core                                    │
 │ (ln-core primitives, fill(), buildDict, interceptors)   │
 └─────────────────────────────────────────────────────────┘
 ```
@@ -227,7 +227,7 @@ Only the flags that change a decision. Everything else → `get_attribute`.
 
 ---
 
-*ln-ashlar DOM-First UI Library — Live Networks. Selection only; markup lives in MCP.*
+*Ashlar DOM-First UI Library — Live Networks. Selection only; markup lives in MCP.*
 
 ---
 
@@ -990,7 +990,7 @@ For compact layouts and table rows. Replaces the SVG icon path with `#ln-icon-ch
 
 ### ln-core
 - **Classification:** `service` | **Status:** `stable`
-- **Summary:** Shared utility primitives, DOM binding engines, template cloning, and component initialization helpers for ln-ashlar.
+- **Summary:** Shared utility primitives, DOM binding engines, template cloning, and component initialization helpers for Ashlar.
 
 > **Classification:** ⚙️ Service (Layer 3 - Shared Infrastructure Primitives)
 
@@ -1710,8 +1710,8 @@ Place `data-ln-debug` on `<body>` (or any container whose subtree you wish to de
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="stylesheet" href="dist/ln-ashlar-dev.css" />
-  <script src="dist/ln-ashlar.iife.js" defer></script>
+  <link rel="stylesheet" href="dist/ashlar-dev.css" />
+  <script src="dist/ashlar.iife.js" defer></script>
 </head>
 <body data-ln-debug>
   <!-- Valid connection -->
@@ -2697,7 +2697,7 @@ Used for company logos or custom multi-colored SVGs loaded via a custom CDN conf
 
 ```html
 <script>
-  // Set custom CDN before loading ln-ashlar
+  // Set custom CDN before loading Ashlar
   window.LN_ICON_CUSTOM_CDN = "https://cdn.mycompany.com/assets/icons";
 </script>
 
@@ -6742,8 +6742,8 @@ cache.invalidate({ sort: newSort, filters: {}, search: '' });
 ## 🎨 PART 5: SCSS DESIGN SYSTEM & TOKENS
 
 Ashlar styles are organized in a two-layer structure:
-1. **Core Functional Layer (`ln-ashlar-core.css`)**: Zero tokens, zero colors, zero fonts. Contains only structural transitions, display toggles, and base functional requirements.
-2. **Theme Visual Layer (`ln-ashlar-theme.css`)**: Contains design tokens, mixin recipes, surfaces, layout primitives, and typography.
+1. **Core Functional Layer (`ashlar-core.css`)**: Zero tokens, zero colors, zero fonts. Contains only structural transitions, display toggles, and base functional requirements.
+2. **Theme Visual Layer (`ashlar-theme.css`)**: Contains design tokens, mixin recipes, surfaces, layout primitives, and typography.
 
 ### Token Architecture (4 Layers):
 ```

@@ -56,7 +56,7 @@ run('demo/admin/layout.html', async ({ page }) => {
 			cards: document.querySelectorAll('.section-card').length,
 			codeSamples: document.querySelectorAll('main pre code').length
 		}));
-		assert(info.title === 'Layout & Grid — ln-ashlar', 'Document title is "Layout & Grid — ln-ashlar"');
+		assert(info.title === 'Layout & Grid — Ashlar', 'Document title is "Layout & Grid — Ashlar"');
 		assert(info.h1 === 'Layout & Grid', 'h1 is "Layout & Grid"');
 		assert(info.cards === 7, 'Seven section cards (overview, 4 samples, app layout, grid html)');
 

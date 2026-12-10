@@ -3,7 +3,7 @@ name: html-markup-rules
 classification: doctrine
 status: stable
 domain: frontend
-summary: Semantic HTML requirements, the dictionary pattern, interactive element rules, and DOM structure standards in ln-ashlar.
+summary: Semantic HTML requirements, the dictionary pattern, interactive element rules, and DOM structure standards in Ashlar.
 source: docs/architecture/reference.md, .agents/AGENTS.md
 tags: [doctrine, html, semantic, markup, accessibility]
 ---
@@ -12,13 +12,13 @@ tags: [doctrine, html, semantic, markup, accessibility]
 
 ## Summary
 
-This guide details the mandatory HTML conventions and structure doctrines within `ln-ashlar`. It defines semantic markup expectations, the `ul`/`li` dictionary pattern for internationalization (i18n), the requirements for interactive triggers, search input debouncing, and rules regarding DOM encapsulation and styling separation.
+This guide details the mandatory HTML conventions and structure doctrines within Ashlar. It defines semantic markup expectations, the `ul`/`li` dictionary pattern for internationalization (i18n), the requirements for interactive triggers, search input debouncing, and rules regarding DOM encapsulation and styling separation.
 
 ---
 
 ## 1. Semantic HTML and the "No Bare Div" Doctrine
 
-`ln-ashlar` is designed to be server-renderable, accessible by default, and easy to inspect. To maintain clean DOM trees, developers must prioritize native semantic HTML5 tags over generic `div` elements.
+Ashlar is designed to be server-renderable, accessible by default, and easy to inspect. To maintain clean DOM trees, developers must prioritize native semantic HTML5 tags over generic `div` elements.
 
 ### Rules:
 - **No wrapper `<div>` chains:** Do not wrap components in multiple layers of visual chrome.
@@ -171,7 +171,7 @@ To prevent styling side-effects and maintain clean component configurations, vis
 
 ## 5. Semantic Class Naming and ID-Based Styling
 
-Class names in `ln-ashlar` must represent the semantic purpose of the element, not its physical design implementation.
+Class names in Ashlar must represent the semantic purpose of the element, not its physical design implementation.
 
 ### Prohibited Class Structures:
 - **No Utility Lists (Tailwind style):** Chains of styling utility classes (e.g., `class="flex flex-col p-4 bg-white shadow-md border-red-500"`) are strictly forbidden. Layouts and styles are compiled and maintained in SCSS files, not utility-hacked in HTML.
@@ -215,4 +215,4 @@ Use clean, semantic selectors, and bind styles using SCSS mixin recipes:
 
 ## 7. Forbidden Toggles (No "Checkbox Hack")
 
-Using hidden `<input type="checkbox">` elements to toggle CSS visual state (the "checkbox hack") is strictly forbidden in `ln-ashlar`. See [js-component-model](./js-component-model.md) for the full anti-pattern rationale.
+Using hidden `<input type="checkbox">` elements to toggle CSS visual state (the "checkbox hack") is strictly forbidden in Ashlar. See [js-component-model](./js-component-model.md) for the full anti-pattern rationale.

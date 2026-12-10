@@ -1,16 +1,16 @@
 // ==========================================================================
-// ln-ashlar Landing & Presentation Stylesheet — Visual Design System
+// Ashlar Landing & Presentation Stylesheet — Visual Design System
 // ==========================================================================
 // Modern, high-impact presentation design system for marketing web pages,
 // hero sections, bento grids, pricing tables, fluid display typography, and CTAs.
-// Retains 100% compatibility with ln-ashlar's orthogonal 3-axis architecture:
+// Retains 100% compatibility with Ashlar's orthogonal 3-axis architecture:
 //   data-mode  (light, dark, scoped islands)
 //   data-theme (ocean, sunset, midnight, glass, aurora, violet, cyber)
 //   data-skin  (default, glass, soft, outline, hairline)
 // ==========================================================================
 
 // 1. Core Functional Primitives
-@use 'ln-ashlar-core';
+@use 'ashlar-core';
 
 // 2. Ashlar Configuration & Theming Engine
 @use 'config/tokens';

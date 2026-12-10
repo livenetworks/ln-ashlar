@@ -1,15 +1,15 @@
-# 🎨 ln-ashlar Presentation & Marketing Engineering Doctrine
+# 🎨 Ashlar Presentation & Marketing Engineering Doctrine
 
 > **Official Engineering Standards for High-Impact Presentation Pages, Marketing Sites, and Landing Experiences.**  
 > Complements [DOCTRINE.md](DOCTRINE.md) — while `DOCTRINE.md` governs data-dense application shells, local-first stores, and component models, this document defines the mandatory architectural rules, semantic markup standards, fluid typography models, and styling doctrines for presentation and marketing web applications.
 
 ---
 
-## 🏛️ 1. The Duality of ln-ashlar: Admin Applications vs. Presentation Experiences
+## 🏛️ 1. The Duality of Ashlar: Admin Applications vs. Presentation Experiences
 
-`ln-ashlar` powers two distinct architectural experiences on a single unified, zero-dependency DOM-first foundation:
+Ashlar powers two distinct architectural experiences on a single unified, zero-dependency DOM-first foundation:
 
-| Dimension | Application Shell (`ln-ashlar.css`) | Presentation Experience (`ln-ashlar-landing.css`) |
+| Dimension | Application Shell (`ashlar.css`) | Presentation Experience (`ashlar-landing.css`) |
 |---|---|---|
 | **Primary Goal** | High data density, workflow efficiency, CRUD | Brand elevation, user conversion, storytelling |
 | **Document Flow** | Fixed 100vh app shells (`overflow: hidden` on body) | Natural document scrolling (`overflow-y: auto`, `height: auto`) |
@@ -27,7 +27,7 @@ Both experiences share **100% of the underlying core architecture**:
 
 ## 🎯 2. Orthogonal 3-Axis Theming in Presentation Contexts
 
-Presentation sites in `ln-ashlar` strictly preserve the **3-Axis Orthogonal Theming Engine**:
+Presentation sites in Ashlar strictly preserve the **3-Axis Orthogonal Theming Engine**:
 - **Axis 1: Mode (`data-mode`):** `light` | `dark` (controls luminance ladder, surface polarity, and text contrasts).
 - **Axis 2: Brand Theme (`data-theme`):** Controls primary HSL color ramps. In addition to application palettes (`ocean`, `sunset`, `midnight`, `glass`), presentation pages introduce high-vibrancy presets engineered for marketing conversion while guaranteeing WCAG AAA contrast:
   - `aurora`: Vivid emerald teal.
@@ -93,7 +93,7 @@ The presentation layer strictly enforces semantic HTML5 landmarks and structural
                 <svg class="ln-icon"><use href="#ln-icon-star-filled"></use></svg>
             </div>
             <blockquote>
-                <p>"ln-ashlar revolutionized our marketing site performance."</p>
+                <p>"Ashlar revolutionized our marketing site performance."</p>
             </blockquote>
             <footer>
                 <div class="author-avatar"><img src="..." alt="Elena Kane"></div>
@@ -208,7 +208,7 @@ Presentation pages must achieve perfect **100/100 Core Web Vitals** with zero Cu
 
 ## 🧩 6. Vanilla JS Component Synergy in Presentation
 
-Presentation marketing pages in `ln-ashlar` use the exact same Layer 1 components as application panels, maintaining zero external dependencies:
+Presentation marketing pages in Ashlar use the exact same Layer 1 components as application panels, maintaining zero external dependencies:
 
 - **Interactive FAQs:** Use Ashlar's native `ln-accordion` (`<ul data-ln-accordion="single" class="accordion">`) for accessible keyboard-navigable FAQ sections.
 - **Lead Capture & Inquiries:** Use `<dialog data-ln-modal>` for high-converting contact and demo modals.

@@ -1,6 +1,6 @@
 # Data flow architecture
 
-> Cross-component philosophy for how data moves through ln-ashlar.
+> Cross-component philosophy for how data moves through Ashlar.
 > Component-specific attributes, events, payloads, and APIs live in each
 > component's `components/ln-{component}/README.md`. This document is
 > the rules that span them.
@@ -159,7 +159,7 @@ Knowledge of records or stores.
 Every write reaches `ln-data-coordinator`, which fans it out to the local
 cache and the transport layer **in parallel from one synchronous handler** —
 neither branch is gated on the other. This is the heart of the data layer:
-it is what makes ln-ashlar local-first.
+it is what makes Ashlar local-first.
 
 ```mermaid
 stateDiagram-v2
@@ -447,7 +447,7 @@ submit that already passed the gate.
 
 ## 5. Template syntax — `{{ }}` vs `data-ln-table-cell-attr` vs `data-ln-field`
 
-ln-ashlar has three data-to-DOM mechanisms. They look similar in markup but
+Ashlar has three data-to-DOM mechanisms. They look similar in markup but
 belong to **two different systems with different owners and lifecycles** —
 mixing them up produces silent no-ops, not errors. The deciding question is
 never *"text or element?"* — it is:

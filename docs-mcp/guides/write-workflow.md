@@ -3,7 +3,7 @@ name: write-workflow
 classification: guide
 status: stable
 domain: frontend
-summary: Progressive write pipeline in ln-ashlar - form scopes, native-submit intake, optimistic writes, offline queue, and server confirmation loops.
+summary: Progressive write pipeline in Ashlar - form scopes, native-submit intake, optimistic writes, offline queue, and server confirmation loops.
 source: architecture_docs_draft/write-workflow-guide.md, architecture_docs_draft/form-write-workflow.md
 tags: [form, write, workflow, database, coordinator, sync]
 ---
@@ -12,7 +12,7 @@ tags: [form, write, workflow, database, coordinator, sync]
 
 ## Summary
 
-This guide explains the declarative write pipeline of `ln-ashlar` for local-first CRUD operations. It walks through the three levels of form submission interception, explains the concern boundaries, and detail step-by-step scenarios for creating, editing, and queuing writes offline without custom application JavaScript.
+This guide explains the declarative write pipeline of Ashlar for local-first CRUD operations. It walks through the three levels of form submission interception, explains the concern boundaries, and detail step-by-step scenarios for creating, editing, and queuing writes offline without custom application JavaScript.
 
 ---
 

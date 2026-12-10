@@ -18,7 +18,7 @@
 				"src/ln-api-connector.js"
 			],
 			"type": "marker",
-			"description": "Mounts API connector bridging REST backend and ln-ashlar data coordinators"
+			"description": "Mounts API connector bridging REST backend and Ashlar data coordinators"
 		},
 		"data-ln-api-connector-query-debounce": {
 			"direction": "author",

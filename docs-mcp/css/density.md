@@ -14,7 +14,7 @@ tags: [density, spacing, typography, compact, comfortable, spacious, wcag]
 
 ## 1. Core Behavior & Responsibility
 
-The `ln-ashlar` density architecture (`theme/config/_density.scss`) scales the information density of the UI without altering color semantics or layout structures:
+The Ashlar density architecture (`theme/config/_density.scss`) scales the information density of the UI without altering color semantics or layout structures:
 
 - **Comfortable Default:** The default `:root` state is `comfortable` (16px body, 44px controls, 56px header, 256px sidebar).
 - **Three Tiers via `[data-density]`:** `compact` (14px body, 36px controls, 52px header, 232px sidebar), `comfortable`, and `spacious` (18px body, 54px controls).

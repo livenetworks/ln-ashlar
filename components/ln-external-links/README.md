@@ -59,7 +59,7 @@ Four edits happen on each external link, in this order:
 
 There is no visual state. Decoration is invisible to sighted users
 (target/rel are non-rendering attributes, the hint span is hidden
-by the rule shipped in `ln-ashlar-core.css`). The "before/after" is purely the four mutations
+by the rule shipped in `ashlar-core.css`). The "before/after" is purely the four mutations
 listed above.
 
 | Trigger | What JS does | What the user sees |
@@ -296,17 +296,17 @@ example above.
 
 ### 1. In-Bundle (Standard Integration)
 
-To load `ln-external-links` as part of the unified `ln-ashlar` library, include the main bundle in your HTML document:
+To load `ln-external-links` as part of the unified Ashlar library, include the main bundle in your HTML document:
 
 ```html
-<script src="dist/ln-ashlar.iife.js" defer></script>
+<script src="dist/ashlar.iife.js" defer></script>
 ```
 
 When loaded via the main bundle, the component automatically initializes and registers itself, listening for DOM mutations to scan and attach to matching elements.
 
 ### 2. Standalone (Zero-Dependency IIFE)
 
-If you only need the external links auto-decoration functionality without the rest of the `ln-ashlar` suite, you can load the compiled standalone IIFE version:
+If you only need the external links auto-decoration functionality without the rest of the Ashlar suite, you can load the compiled standalone IIFE version:
 
 ```html
 <script src="components/ln-external-links/ln-external-links.js" defer></script>
@@ -326,7 +326,7 @@ This self-contained script executes immediately and sets up the necessary hooks 
   project SCSS via `a[data-ln-external-link="processed"]::after`.
 - **`[data-ln-external-links-hint]`** (`components/ln-external-links/ln-external-links.scss`) — the
   visually-hidden rule for the appended hint span. It ships in
-  `ln-ashlar-core.css`; no `.sr-only` utility is needed.
+  `ashlar-core.css`; no `.sr-only` utility is needed.
 - **[`ln-modal`](../ln-modal/README.md)** — the demo page composes
   `ln-modal` with this component to show a "leaving the site"
   interstitial. The composition is project code, not library code;

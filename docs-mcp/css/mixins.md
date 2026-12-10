@@ -14,7 +14,7 @@ tags: [mixins, scss, layout, primitives, components, recipes]
 
 ## 1. Core Behavior & Responsibility
 
-The `ln-ashlar` mixin architecture powers the **Visual Theme Layer** (`ln-ashlar-theme.css`), dividing styles into two primary categories:
+The Ashlar mixin architecture powers the **Visual Theme Layer** (`ashlar-theme.css`), dividing styles into two primary categories:
 
 1. **Primitives (`theme/config/mixins/_*.scss`):** Atomic recipes for layout, spacing, sizing, display, borders, shadows, typography, and focus rings. They contain zero selectors and emit only CSS properties.
 2. **Composites (Component Recipes):** Full semantic component recipes (cards, tables, forms, modals, app-shell, toasts, navigation).

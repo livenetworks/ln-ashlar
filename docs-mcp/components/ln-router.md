@@ -17,7 +17,7 @@ tags: [router, spa, routing, navigation, view-transitions]
 
 ## 1. Core Behavior & Responsibility
 
-The `ln-router` component is the client-side SPA routing engine of `ln-ashlar`. It is located in [`components/ln-router/src/ln-router.js`](../../components/ln-router/src/ln-router.js).
+The `ln-router` component is the client-side SPA routing engine of Ashlar. It is located in [`components/ln-router/src/ln-router.js`](../../components/ln-router/src/ln-router.js).
 
 *   **Declarative HTML Template Routes:** Routes are declared directly in HTML using `<template data-ln-route="...">`.
 *   **Route Specificity Ranking:** Routes are ranked automatically based on pattern specificity:

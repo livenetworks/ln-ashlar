@@ -33,7 +33,7 @@ const records = raw.data.map(r => {
 // Minified JSON for compact embedding
 const jsonSeed = JSON.stringify(records);
 
-const html = `<!-- ln-page: title="Table — Injected JSON Seed — ln-ashlar" h1="Table — Injected JSON Seed" -->
+const html = `<!-- ln-page: title="Table — Injected JSON Seed — Ashlar" h1="Table — Injected JSON Seed" -->
 
 <!-- 3 Table Architectures Comparison Banner -->
 <section class="section-card">

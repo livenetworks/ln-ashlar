@@ -1,12 +1,12 @@
-# Philosophy and Architectural Principles Behind `ln-ashlar`
+# Philosophy and Architectural Principles Behind Ashlar
 
-This document elaborates on the philosophical and technical background behind the development of `ln-ashlar`. It explains why we chose a **DOM-First Application Architecture** (supporting both Server-Rendered HTML and Client-Side Single-Page Applications), analyzing performance, execution models, the security risks of mainstream frameworks, and the long-term sustainability of web applications.
+This document elaborates on the philosophical and technical background behind the development of Ashlar. It explains why we chose a **DOM-First Application Architecture** (supporting both Server-Rendered HTML and Client-Side Single-Page Applications), analyzing performance, execution models, the security risks of mainstream frameworks, and the long-term sustainability of web applications.
 
 ---
 
-## 1. The Three Architectural Layers of `ln-ashlar`
+## 1. The Three Architectural Layers of Ashlar
 
-`ln-ashlar` is not merely a UI component library; it is a full **3-Tier Web Application Architecture**:
+Ashlar is not merely a UI component library; it is a full **3-Tier Web Application Architecture**:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -38,7 +38,7 @@ internals, not application state; putting them on attributes would pollute the
 control plane without making anything more debuggable.
 
 **Stratified, Not Reduced State Management**
-`ln-ashlar` does not have *less* state management than a typical React application; rather, the state is strictly **stratified by observability requirements**. This provides two critical benefits:
+Ashlar does not have *less* state management than a typical React application; rather, the state is strictly **stratified by observability requirements**. This provides two critical benefits:
 1. **Blast Radius Containment:** If a state bug occurs in a component, it cannot corrupt a global store or affect sibling components because there is no shared mutable memory structure between them.
 2. **Observable Single Source of Truth:** Layer 1 (Control State) is *more* observable than Redux. DevTools displays the actual truth — the living DOM attribute — instead of an external devtools mirror that might have drifted from the render output.
 
@@ -48,7 +48,7 @@ control plane without making anything more debuggable.
 
 > [!IMPORTANT]
 > **Misconception:** *"DOM-First means returning to 1990s server-rendered web pages and rejecting SPAs."*  
-> **Reality:** `ln-ashlar` is a **Dual-Core Architecture**. It natively supports both **Server-Rendered HTML (Laravel, Go, Django)** and **Client-Side Single-Page Applications (`ln-router`)**. The debate is not *SSR vs. SPA*, but **React SPA vs. Ashlar SPA**.
+> **Reality:** Ashlar is a **Dual-Core Architecture**. It natively supports both **Server-Rendered HTML (Laravel, Go, Django)** and **Client-Side Single-Page Applications (`ln-router`)**. The debate is not *SSR vs. SPA*, but **React SPA vs. Ashlar SPA**.
 
 * **React SPA Execution Model:**  
   `JS State → React Component Tree → Virtual DOM Reconciliation → Real DOM Patch`  
@@ -69,7 +69,7 @@ This axiom yields three fundamental architectural consequences:
 
 Component-tree frameworks couple components in JavaScript memory: for a button to refresh a table, both must import the same context, hook, or store. That coupling is invisible in the markup and permanent in the bundle.
 
-`ln-ashlar` uses the DOM itself as the message bus. A button dispatches `ln-table:request-refresh`. It never learns whether a table is listening, whether that table is an `ln-table`, or whether one exists at all.
+Ashlar uses the DOM itself as the message bus. A button dispatches `ln-table:request-refresh`. It never learns whether a table is listening, whether that table is an `ln-table`, or whether one exists at all.
 
 | Property | Consequence |
 | :--- | :--- |
@@ -90,8 +90,8 @@ To display a single page, a classical SPA executes a waterfall of asynchronous A
 
 > Skeletons are an **architectural cosmetic bandage** designed to mask the latency of client frameworks that lack a local-first caching strategy.
 
-### 3.2 The `ln-ashlar` Solution: Local-First Instant Paint
-In `ln-ashlar`, page transitions (whether SSR or SPA) achieve instant paint:
+### 3.2 The Ashlar Solution: Local-First Instant Paint
+In Ashlar, page transitions (whether SSR or SPA) achieve instant paint:
 1. **SSR Mode:** The browser receives complete, indexable HTML from the backend in milliseconds.
 2. **SPA Mode (`ln-router` + `ln-data-store`):** Views render immediately against local **IndexedDB / Memory** caches without network waterfalls, while background delta-synchronization runs asynchronously via `ln-data-coordinator` FIFO queues.
 
@@ -121,9 +121,9 @@ In `ln-ashlar`, page transitions (whether SSR or SPA) achieve instant paint:
 
 ---
 
-## 5. Application Suitability Matrix: Where `ln-ashlar` Excels
+## 5. Application Suitability Matrix: Where Ashlar Excels
 
-`ln-ashlar` is intentionally engineered for specific application workloads. Understanding where it delivers maximum impact versus where client-side VDOM engines fit is key to architectural decision-making:
+Ashlar is intentionally engineered for specific application workloads. Understanding where it delivers maximum impact versus where client-side VDOM engines fit is key to architectural decision-making:
 
 | Application Workload | **Ashlar Fit** | Why Ashlar Wins | **Mainstream Framework Fit** | Why Frameworks Fit |
 | :--- | :---: | :--- | :---: | :--- |
@@ -143,7 +143,7 @@ In `ln-ashlar`, page transitions (whether SSR or SPA) achieve instant paint:
 
 ## 6. The CTO Decision Matrix: Replacing React for Business Applications
 
-When evaluating tech stacks for enterprise CRUD, admin portals, and long-lived business systems, `ln-ashlar` directly challenges the default choice of React:
+When evaluating tech stacks for enterprise CRUD, admin portals, and long-lived business systems, Ashlar directly challenges the default choice of React:
 
 1. **Lower Runtime Complexity:** Eliminates 1,000+ transitive npm dependencies and Virtual DOM reconciliation overhead.
 2. **DOM-First Observability:** DevTools Inspector is the native Control Plane (no specialized DevTools extension required to inspect hidden hooks/state closures).
@@ -156,8 +156,8 @@ When evaluating tech stacks for enterprise CRUD, admin portals, and long-lived b
 
 ---
 
-## 7. Strategic Summary: The Positioning of `ln-ashlar`
+## 7. Strategic Summary: The Positioning of Ashlar
 
-`ln-ashlar` does not attempt to compete with React for Figma-like canvas editors or 3D web games. Instead, it is purpose-built as the **authoritative architecture for enterprise CRUD, ERP, CRM, admin portals, AI-generated applications, and long-lived business systems**.
+Ashlar does not attempt to compete with React for Figma-like canvas editors or 3D web games. Instead, it is purpose-built as the **authoritative architecture for enterprise CRUD, ERP, CRM, admin portals, AI-generated applications, and long-lived business systems**.
 
 It proves that modern Single-Page Applications can be simpler, faster, supply-chain secure, and sustainable for decades without relying on heavy framework runtimes.

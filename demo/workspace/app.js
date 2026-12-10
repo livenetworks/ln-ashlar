@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ln-ashlar Workspace Coordinator (Layer 2)
+   Ashlar Workspace Coordinator (Layer 2)
    Coordinates:
      - Inline JSON store seeding into ln-data-store (IndexedDB)
      - Data mappers & computed presenters for ws_issues, ws_inbox, ws_teams

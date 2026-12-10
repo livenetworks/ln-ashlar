@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-scripts/serve.py — Zero-dependency local dev server for ln-ashlar demos.
+scripts/serve.py — Zero-dependency local dev server for Ashlar demos.
 
 Serves all static assets (HTML, CSS, JS, fonts, SVGs) from project root,
 and transparently emulates `api.php` endpoints (e.g. table-api.html, list.html)
@@ -190,7 +190,7 @@ def run_server():
     try:
         with socketserver.TCPServer(("", port), AshlarDevHandler) as httpd:
             print("\n" + "=" * 60)
-            print(f"  ln-ashlar Local Dev Server running on port {port}")
+            print(f"  Ashlar Local Dev Server running on port {port}")
             print("=" * 60)
             print(f"  • Root:            http://localhost:{port}/demo/index.html")
             print(f"  • Table API Demo: http://localhost:{port}/demo/admin/table-api.html")

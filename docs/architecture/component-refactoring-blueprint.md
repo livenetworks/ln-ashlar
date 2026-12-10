@@ -1,12 +1,12 @@
 # Component Refactoring Blueprint: Isolated Model & Lazy Lifecycle Pattern
 
-> 📌 **Internal Architecture Note:** This guide documents the engineering blueprint derived from `ln-key` to be used for future component refactoring across `ln-ashlar`.
+> 📌 **Internal Architecture Note:** This guide documents the engineering blueprint derived from `ln-key` to be used for future component refactoring across Ashlar.
 
 ---
 
 ## 1. Executive Summary & Core Objective
 
-The `ln-key` component introduces a refined, high-performance component architecture for `ln-ashlar`. By decoupling pure business/domain logic from DOM lifecycle management, we achieve:
+The `ln-key` component introduces a refined, high-performance component architecture for Ashlar. By decoupling pure business/domain logic from DOM lifecycle management, we achieve:
 1. **100% Isolated Unit Testing** in Node.js without DOM mock overhead (`jsdom`).
 2. **Zero Idle Resource Consumption** via lazy, reference-counted event listeners.
 3. **Strict Adherence to Ashlar Doctrines** (Zero JS display text, Attribute Single Source of Truth, Paired Cancelable Events).

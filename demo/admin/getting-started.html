@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Getting started — ln-ashlar</title>
+	<title>Getting started — Ashlar</title>
 	<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 	<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-dark-32x32.png?v=2" media="(prefers-color-scheme: dark)">
 	<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-dark-16x16.png?v=2" media="(prefers-color-scheme: dark)">
@@ -44,9 +44,9 @@
 	(function () {
 		var KEY = 'ln-demo-engine';
 		var HREF = {
-			ashlar: 'dist/admin.css?v=2.6.0',
-			tailwind: 'dist/admin-tailwind.css?v=2.6.0',
-			relaxed: 'dist/admin-relaxed.css?v=2.6.0'
+			ashlar: 'dist/admin.css?v=2.7.0',
+			tailwind: 'dist/admin-tailwind.css?v=2.7.0',
+			relaxed: 'dist/admin-relaxed.css?v=2.7.0'
 		};
 		var root = document.documentElement;
 		var engine = 'ashlar';
@@ -99,9 +99,9 @@
 		document.addEventListener('DOMContentLoaded', markActive);
 	})();
 	</script>
-	<link rel="stylesheet" href="../themes/enterprise-edge.css?v=2.6.0">
-	<link rel="stylesheet" href="../dist/ln-ashlar-dev.css?v=2.6.0">
-		<script src="../dist/ln-ashlar.iife.js" defer></script>
+	<link rel="stylesheet" href="../themes/enterprise-edge.css?v=2.7.0">
+	<link rel="stylesheet" href="../dist/ashlar-dev.css?v=2.7.0">
+		<script src="../dist/ashlar.iife.js" defer></script>
 	<script src="dist/demo.js" defer></script>
 </head>
 <body data-ln-debug>
@@ -211,8 +211,8 @@
 		<aside class="app-sidebar" id="demo-sidebar" data-ln-toggle="open">
 			<header>
 				<button data-ln-toggle-for="demo-sidebar" data-ln-toggle-action="close" aria-label="Close sidebar"><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-x"></use></svg></button>
-				<img class="logo logo-dark" src="ln-ashlar-logo-dark.png?v=2" alt="ln-ashlar">
-				<img class="logo logo-light" src="ln-ashlar-logo-light.png?v=2" alt="ln-ashlar">
+				<img class="logo logo-dark" src="ashlar-logo-dark.png?v=2" alt="Ashlar">
+				<img class="logo logo-light" src="ashlar-logo-light.png?v=2" alt="Ashlar">
 				<span class="app-name">ashlar-gui</span>
 				<search aria-label="Filter menu">
 					<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-search"></use></svg>
@@ -308,7 +308,7 @@
 			</main>
 
 			<footer>
-				<small>ashlar-gui v2.6.0</small>
+				<small>ashlar-gui v2.7.0</small>
 			</footer>
 		</aside>
 		<script>
@@ -335,7 +335,7 @@
 					<main class="prose">
 						<h4>An ashlar library.</h4>
 						<p>An <em>ashlar</em> is a finely cut block of stone — small, regular, ready to assemble. Cathedrals are built from ashlars. So are walls.</p>
-						<p>ln-ashlar gives you the blocks. Tokens, mixins, components — small primitives, well-formed, predictable. You stack them into the building you actually need.</p>
+						<p>Ashlar gives you the blocks. Tokens, mixins, components — small primitives, well-formed, predictable. You stack them into the building you actually need.</p>
 
 						<h4>How</h4>
 						<p><strong>Token-driven.</strong> Spacing, color, radius, shadow — every value lives in <code>--size-*</code>, <code>--color-*</code>, <code>--radius-*</code>. Change one token, every consumer reacts. No hardcoded literals in components.</p>
@@ -345,7 +345,7 @@
 
 						<h4>Why</h4>
 						<p>A library should give you primitives and get out of the way. Most CSS frameworks give you a finished building — beautiful for one project, awkward for the next.</p>
-						<p>ln-ashlar gives you the stones. Stack them however your project needs. The stones are simple. The buildings can be as complicated as you want.</p>
+						<p>Ashlar gives you the stones. Stack them however your project needs. The stones are simple. The buildings can be as complicated as you want.</p>
 					</main>
 				</section>
 
@@ -617,12 +617,12 @@
 				<section class="section-card">
 					<header><h3>Quick Integration</h3></header>
 					<main>
-						<pre><code>&lt;link rel="stylesheet" href="dist/ln-ashlar.css"&gt;
-&lt;script src="dist/ln-ashlar.iife.js" defer&gt;&lt;/script&gt;
+						<pre><code>&lt;link rel="stylesheet" href="dist/ashlar.css"&gt;
+&lt;script src="dist/ashlar.iife.js" defer&gt;&lt;/script&gt;
 
 &lt;!-- Or as npm module --&gt;
-import 'ln-ashlar';
-import 'ln-ashlar/dist/ln-ashlar.css';</code></pre>
+import '@livenetworks/ashlar';
+import '@livenetworks/ashlar/full.css';</code></pre>
 					</main>
 				</section>
 
@@ -680,7 +680,7 @@ import 'ln-ashlar/dist/ln-ashlar.css';</code></pre>
 		<!-- Footer -->
 		<footer class="app-footer">
 			<span>ashlar-gui &copy; 2026 LiveNetworks</span>
-			<span>ln-ashlar v2.6.0</span>
+			<span>Ashlar v2.7.0</span>
 		</footer>
 		</main>
 	</div><!-- /.app-wrapper -->

@@ -23,9 +23,9 @@ The component creates a hidden input that holds the raw numeric value for form s
 ### Loading the Component
 
 #### 1. In-Bundle (Standard Integration)
-To load `ln-number` as part of the main `ln-ashlar` bundle, include the compiled bundle script:
+To load `ln-number` as part of the main Ashlar bundle, include the compiled bundle script:
 ```html
-<script src="dist/ln-ashlar.iife.js" defer></script>
+<script src="dist/ashlar.iife.js" defer></script>
 ```
 
 #### 2. Standalone (Zero-Dependency IIFE)

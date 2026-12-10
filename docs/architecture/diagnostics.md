@@ -1,17 +1,17 @@
 # Development Diagnostics & DOM Validation (DOM Linter)
 
-To maintain a zero-overhead footprint in production, `ln-ashlar` strictly isolates all developer warnings, structural validation checks, and HTML diagnostics from the production stylesheet `ln-ashlar.css`. 
+To maintain a zero-overhead footprint in production, Ashlar strictly isolates all developer warnings, structural validation checks, and HTML diagnostics from the production stylesheet `ashlar.css`. 
 
 Instead, they are compiled into a dedicated development validation stylesheet:
 
-📂 **Path:** `demo/dist/ln-ashlar-dev.css`  
+📂 **Path:** `demo/dist/ashlar-dev.css`  
 🔧 **Build command:** `npm run build:dev-css` (or automatically via `npm run build`)
 
 ---
 
 ## Core Concept: CSS-Only DOM Linter
 
-During local development, linking `ln-ashlar-dev.css` turns the browser into an active **visual DOM Linter**. Instead of relying on heavy runtime JS validators or browser console warnings that are easily missed, CSS is used to inject alerts directly into the layout where integration mistakes occur.
+During local development, linking `ashlar-dev.css` turns the browser into an active **visual DOM Linter**. Instead of relying on heavy runtime JS validators or browser console warnings that are easily missed, CSS is used to inject alerts directly into the layout where integration mistakes occur.
 
 ### Why this architecture?
 1. **Zero Production Overhead:** Production bundles remain 100% clean and optimized.
@@ -48,7 +48,7 @@ Best for inline elements, labels, or inline warnings. It appends a clean red tex
 
 ## Active Diagnostic Rules & Modular Coverage
 
-The framework implements domain-specific visual validation rules for all interactive components via dedicated modular stylesheets (`components/<component>/<component>-dev.scss`). All rules are aggregated in [`theme/ln-ashlar-dev.scss`](../../theme/ln-ashlar-dev.scss) and activated under `[data-ln-debug]`.
+The framework implements domain-specific visual validation rules for all interactive components via dedicated modular stylesheets (`components/<component>/<component>-dev.scss`). All rules are aggregated in [`theme/ashlar-dev.scss`](../../theme/ashlar-dev.scss) and activated under `[data-ln-debug]`.
 
 ### 1. Tables (`ln-table`)
 * **Missing Table ID:** `[data-ln-table]:not([id])` — Flags interactive table wrappers missing a unique `id` required for search and filter bridging.
@@ -87,17 +87,17 @@ To load diagnostics safely in development while excluding them from production, 
 ### Blade Example (Laravel)
 ```html
 <!-- Main Production Stylesheet -->
-<link rel="stylesheet" href="{{ asset('dist/css/ln-ashlar.css') }}">
+<link rel="stylesheet" href="{{ asset('dist/css/ashlar.css') }}">
 
 <!-- Visual Linter loaded only locally or in staging -->
 @if(app()->environment('local', 'testing'))
-    <link rel="stylesheet" href="{{ asset('dist/css/ln-ashlar-dev.css') }}">
+    <link rel="stylesheet" href="{{ asset('dist/css/ashlar-dev.css') }}">
 @endif
 ```
 
 ### Raw HTML / Local Development
 Simply link both in your test files:
 ```html
-<link rel="stylesheet" href="dist/ln-ashlar.css">
-<link rel="stylesheet" href="dist/ln-ashlar-dev.css">
+<link rel="stylesheet" href="dist/ashlar.css">
+<link rel="stylesheet" href="dist/ashlar-dev.css">
 ```

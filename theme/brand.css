@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * ln-ashlar — Brand Configuration Template (brand.css)
+ * Ashlar — Brand Configuration Template (brand.css)
  * ============================================================================
  *
  * This file allows client applications to override corporate brand colors
@@ -11,8 +11,8 @@
  * HOW TO USE:
  * 1. Copy this file into your project (e.g., as `assets/css/brand.css`).
  * 2. Link this file in your HTML. Thanks to zero-specificity `:where()` selectors
- *    in ln-ashlar, your definitions here will ALWAYS win regardless of stylesheet
- *    loading order (even if loaded before `ln-ashlar.css`).
+ *    in Ashlar, your definitions here will ALWAYS win regardless of stylesheet
+ *    loading order (even if loaded before `ashlar.css`).
  *
  * IMPORTANT RULES:
  * - Bare HSL Triplets: Values for `--brand-primary` and `--brand-secondary` MUST

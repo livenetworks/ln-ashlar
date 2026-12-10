@@ -1,7 +1,7 @@
-# ln-ashlar SPA starter
+# Ashlar SPA starter
 
 A module-per-folder authoring scaffold for building complex SPAs on
-`ln-ashlar` + `ln-router`. You write small, co-located modules; the build
+Ashlar + `ln-router`. You write small, co-located modules; the build
 concatenates them back into a single deployable `index.html`, `app.js`, and
 `app.css`. No framework, no per-file bundling, no central `app.js` to edit by
 hand when you add a feature.
@@ -46,7 +46,7 @@ them can be omitted (see `about/`).
 ## 2. Build
 
 ```bash
-# 1) Build the library once from the repo root (produces demo/dist/ln-ashlar.iife.js)
+# 1) Build the library once from the repo root (produces demo/dist/ashlar.iife.js)
 npm run build
 
 # 2) Build the starter

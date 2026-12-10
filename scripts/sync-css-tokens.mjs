@@ -3,7 +3,7 @@
 /**
  * scripts/sync-css-tokens.mjs
  *
- * Source-first CSS token extractor and table generator for ln-ashlar.
+ * Source-first CSS token extractor and table generator for Ashlar.
  * Derives token values directly from:
  *  - theme/config/_tokens.scss
  *  - theme/config/_palette.scss

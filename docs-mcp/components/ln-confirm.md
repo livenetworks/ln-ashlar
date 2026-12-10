@@ -124,7 +124,7 @@ For compact layouts and table rows. Replaces the SVG icon path with `#ln-icon-ch
 
 `ln-confirm` ships almost no styling of its own. Two co-located rules in
 `components/ln-confirm/ln-confirm.scss` are functional rather than decorative, and reach the
-page through `ln-ashlar-core.css`:
+page through `ashlar-core.css`:
 
 ```scss
 [data-ln-confirm] [hidden]  { display: none; }   /* §4 hiding contract */

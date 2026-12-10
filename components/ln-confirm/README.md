@@ -171,7 +171,7 @@ announced twice. The two-element branch does still set `aria-live="polite"`, bec
 the button's own content changes (`hidden` flips) and nothing is injected.
 
 The announcer is hidden by a co-located rule on `[data-ln-confirm-announcer]` rather than
-by `.sr-only`: this component's SCSS ships in `ln-ashlar-core.css` and `.sr-only` does not,
+by `.sr-only`: this component's SCSS ships in `ashlar-core.css` and `.sr-only` does not,
 so a core-only consumer would otherwise see the prompt printed inside the button.
 
 Text mode needs neither: `textContent` *is* the accessible name, and changing it is itself

@@ -1,7 +1,7 @@
 import { run, assert, BASE_URL } from './_harness.mjs';
 
 // Every fact below is read from demo/admin/src/pages/diagnostics.html and the dev
-// stylesheet it loads (theme/ln-ashlar-dev.scss + components/ln-table|ln-modal|ln-tooltip
+// stylesheet it loads (theme/ashlar-dev.scss + components/ln-table|ln-modal|ln-tooltip
 // /*-dev.scss, theme/config/mixins/_diagnostics.scss). The page's live demos are CSS
 // diagnostics gated by <body data-ln-debug>; the only JS-driven part is the ln-sort
 // control in demo 6 (#correct-demo-table).
@@ -52,7 +52,7 @@ run('demo/admin/diagnostics.html', async ({ page }) => {
 	section('Dev diagnostics are active');
 
 	assert(await page.evaluate(() => document.body.hasAttribute('data-ln-debug')), '<body> carries data-ln-debug');
-	assert(await page.evaluate(() => !!document.querySelector('link[href*="ln-ashlar-dev.css"]')), 'ln-ashlar-dev.css is linked');
+	assert(await page.evaluate(() => !!document.querySelector('link[href*="ashlar-dev.css"]')), 'ashlar-dev.css is linked');
 
 	// ─── Demo 1: table wrapper without id ──────────────────────
 	section('1. Missing table wrapper id');
@@ -97,7 +97,7 @@ run('demo/admin/diagnostics.html', async ({ page }) => {
 	const negatives = await page.evaluate(() => {
 		const host = document.querySelector('main');
 		const probe = document.createElement('section');
-		probe.innerHTML = '<img id="probe-img" alt="" src="ln-ashlar-logo.png">'
+		probe.innerHTML = '<img id="probe-img" alt="" src="ashlar-logo.png">'
 			+ '<abbr id="probe-abbr" title="National Aeronautics and Space Administration">NASA</abbr>'
 			+ '<button type="button" id="probe-tip" data-ln-tooltip="" title="Fallback">Tip</button>'
 			+ '<div data-ln-table></div>';

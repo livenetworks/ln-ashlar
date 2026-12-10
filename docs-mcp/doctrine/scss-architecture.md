@@ -3,7 +3,7 @@ name: scss-architecture
 classification: doctrine
 status: stable
 domain: frontend
-summary: Two-layer SCSS design system, tokens, mixins vs components, theming strategy, and z-index stacking layers in ln-ashlar.
+summary: Two-layer SCSS design system, tokens, mixins vs components, theming strategy, and z-index stacking layers in Ashlar.
 source: docs/architecture/reference.md, docs-mcp/css/theming.md, docs-mcp/css/tokens.md
 tags: [doctrine, scss, css, theming, design-tokens]
 ---
@@ -12,45 +12,45 @@ tags: [doctrine, scss, css, theming, design-tokens]
 
 ## Summary
 
-This document explains the styling architecture of `ln-ashlar`. It covers the 3-tier stylesheet distribution (Core Functional, Visual Theme, Full Bundle), the two-layer SCSS design system (mixins vs. components), design token structures, the CSS/JS hook boundary rules, how dark mode and custom tenant themes are compiled, and the z-index stacking context strategies.
+This document explains the styling architecture of Ashlar. It covers the 3-tier stylesheet distribution (Core Functional, Visual Theme, Full Bundle), the two-layer SCSS design system (mixins vs. components), design token structures, the CSS/JS hook boundary rules, how dark mode and custom tenant themes are compiled, and the z-index stacking context strategies.
 
 ---
 
 ## 1. The Three-Tier Stylesheet Distribution
 
-To support headless usage, custom brand themes, and standard turnkey applications, `ln-ashlar` compiles into three distinct stylesheet artifacts:
+To support headless usage, custom brand themes, and standard turnkey applications, Ashlar compiles into three distinct stylesheet artifacts:
 
 ```
 ┌────────────────────────────────────────────────────────┐
-│ 1. Core Functional CSS (ln-ashlar-core.css)            │
+│ 1. Core Functional CSS (ashlar-core.css)            │
 │ (State-only, behavioral, ZERO tokens, ZERO theme skin) │
 │ Aggregates co-located: components/ln-*/src/*.scss      │
 └──────────────────────────┬─────────────────────────────┘
                            │ + (Combine for turnkey)
 ┌──────────────────────────▼─────────────────────────────┐
-│ 2. Visual Theme CSS (ln-ashlar-theme.css)              │
+│ 2. Visual Theme CSS (ashlar-theme.css)              │
 │ (Design tokens, resets, typography, mixins, visual skin)│
 │ Source: theme/config/, theme/base/, theme/components/  │
 └──────────────────────────┬─────────────────────────────┘
                            │ =
 ┌──────────────────────────▼─────────────────────────────┐
-│ 3. Master Full Bundle (ln-ashlar.css)                  │
+│ 3. Master Full Bundle (ashlar.css)                  │
 │ (Core Functional CSS + Visual Theme CSS)               │
 └────────────────────────────────────────────────────────┘
 ```
 
-### A. Core Functional Stylesheet (`dist/ln-ashlar-core.css` / `./core.css`)
+### A. Core Functional Stylesheet (`dist/ashlar-core.css` / `./core.css`)
 - Master aggregator of all component-specific behavioral/state SCSS modules located in `components/ln-{name}/src/ln-{name}.scss`.
 - **Zero design tokens, zero theme colors, zero typography, zero decorative borders.**
 - Manages purely functional mechanics: `[data-ln-toggle-hide] { display: none !important; }`, top-layer promotion (`popover="manual"`), dialog cancel behavior, absolute positioning anchors, and scroll containers.
 - **Headless Mode:** Consumers building with external frameworks (Tailwind, Bootstrap, or custom CSS) can import `./core.css` alone to get full JS component functionality with zero visual styling interference.
 
-### B. Visual Theme Stylesheet (`dist/ln-ashlar-theme.css` / `./theme.css`)
+### B. Visual Theme Stylesheet (`dist/ashlar-theme.css` / `./theme.css`)
 - Contains the complete design system: design tokens (`theme/config/_tokens.scss`), resets (`theme/base/`), typography, and visual chrome (`theme/config/mixins/` and `theme/components/`).
 - Governs all decorative presentation: cards, tables, buttons, colors, borders, elevation shadows, density modes, and dark-mode theming.
 
-### C. Master Full Bundle (`dist/ln-ashlar.css` / `./full.css`)
-- Turnkey bundle combining `@use 'ln-ashlar-core'` and `@use 'ln-ashlar-theme'`.
+### C. Master Full Bundle (`dist/ashlar.css` / `./full.css`)
+- Turnkey bundle combining `@use 'ashlar-core'` and `@use 'ashlar-theme'`.
 
 ---
 
@@ -85,8 +85,8 @@ Derived mixins add only what differs from the base. Test: if the base changes a 
 
 Each functional JavaScript component folder (e.g., `components/ln-toggle/`, see [`ln-toggle`](../components/ln-toggle.md)) contains a co-located `.scss` file:
 
-- **Co-located SCSS (State only):** Used *only* to govern active functional state styling controlled by JS (e.g., `[data-ln-toggle-hide] { display: none !important; }` or timing transitions). These are compiled into `ln-ashlar-core.css`.
-- **Global Mixins/Components (Visual chrome):** All visual design details (padding, font sizes, borders, colors, shadow values) must live under the main SCSS directories (`theme/config/mixins/` or `theme/components/`), compiled into `ln-ashlar-theme.css`.
+- **Co-located SCSS (State only):** Used *only* to govern active functional state styling controlled by JS (e.g., `[data-ln-toggle-hide] { display: none !important; }` or timing transitions). These are compiled into `ashlar-core.css`.
+- **Global Mixins/Components (Visual chrome):** All visual design details (padding, font sizes, borders, colors, shadow values) must live under the main SCSS directories (`theme/config/mixins/` or `theme/components/`), compiled into `ashlar-theme.css`.
 
 ### Helper-Class Convention
 Unprefixed helper classes are thin mixin bindings (`.pills { @include pills; }`) — visual, static presentation. Component state is never a class — it lives in `data-ln-*` attributes (DOCTRINE.md §3).
@@ -200,7 +200,7 @@ When styling custom, project-specific components (e.g. by unique IDs like `#user
 
 ## 6. Theming and Dark Mode Strategy
 
-`ln-ashlar` supports dark mode and custom consumer themes through a **vocabulary re-binding layer**.
+Ashlar supports dark mode and custom consumer themes through a **vocabulary re-binding layer**.
 
 ### A. Non-Destructive Dark Mode
 Dark mode is activated via:
@@ -263,12 +263,12 @@ Certain visual behaviors are fixed library-wide defaults, not per-component choi
 
 ## 10. Dual CSS Engine Architecture (Ashlar SCSS vs. Tailwind CSS v4)
 
-`ln-ashlar` supports two interoperable visual engines with 100% design and layout parity across all components:
+Ashlar supports two interoperable visual engines with 100% design and layout parity across all components:
 
-1. **Native Ashlar SCSS (`ln-ashlar.css`):**
+1. **Native Ashlar SCSS (`ashlar.css`):**
    - Class-free, semantic HTML5 markup with design tokens and SCSS mixins.
    - Ideal for long-lived systems, minimal markup pollution, and semantic design systems.
-2. **Tailwind CSS v4 Engine (`dist/ln-ashlar-tailwind.css`):**
+2. **Tailwind CSS v4 Engine (`dist/ashlar-tailwind.css`):**
    - Utility-first stylesheet compiled with Tailwind v4 `@theme` directives mapping to Ashlar design tokens (`theme/tailwind/`).
    - Ideal for teams preferring utility classes or micro-adjustments directly in markup.
    - Compiled via `npm run build:tailwind`.
@@ -281,7 +281,7 @@ Certain visual behaviors are fixed library-wide defaults, not per-component choi
 - Ashlar is recipes (mixins), a binding layer (`theme/components/*`), and three runtime axes (`data-mode`, `data-theme`, `data-skin`).
 - A design is an alternative binding layer compiled as its own bundle: same markup, mixins, tokens and axes; only the composition differs. A design adds no tokens and rebinds none.
 - Designs vs skins: a skin rebinds tokens at runtime on an element; a design swaps bindings at build time.
-- `relaxed`: the entry `theme/ln-ashlar-relaxed.scss` mirrors `ln-ashlar-theme.scss`, swaps `components/card` for `designs/relaxed/card`, and adds `designs/relaxed/layout` after it. It shares the base palette and tokens. `.section-card` is a transparent titled group on the canvas (`section-card($group: true)`: no surface, border, shadow, or radius; header as a title row). It also adds grid/flex groupings (`.section-card > main:has(> .card)` as an auto-fit grid, stat-card lists as a wrapping flat row). `section-card($group: true)` and `panel-header($group: true)` render a transparent titled group on the canvas.
+- `relaxed`: the entry `theme/ashlar-relaxed.scss` mirrors `ashlar-theme.scss`, swaps `components/card` for `designs/relaxed/card`, and adds `designs/relaxed/layout` after it. It shares the base palette and tokens. `.section-card` is a transparent titled group on the canvas (`section-card($group: true)`: no surface, border, shadow, or radius; header as a title row). It also adds grid/flex groupings (`.section-card > main:has(> .card)` as an auto-fit grid, stat-card lists as a wrapping flat row). `section-card($group: true)` and `panel-header($group: true)` render a transparent titled group on the canvas.
 - Loading: the demo admin loads exactly one engine bundle as a render-blocking `<link>` and swaps it atomically on a pick (`ln-demo-engine`: `ashlar` | `tailwind` | `relaxed`; `data-css-engine` on `<html>`).
 
 ---

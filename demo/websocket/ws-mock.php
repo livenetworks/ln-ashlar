@@ -12,7 +12,7 @@
  * REST or socket, is pushed too. `synced_at` is one change counter shared by
  * the REST delta and the pushes.
  *
- * State lives in <system temp>/ln-ashlar-ws-mock.json, so a restart continues
+ * State lives in <system temp>/ashlar-ws-mock.json, so a restart continues
  * the counter. Deleting that file starts a fresh list — clear the demo page's
  * site data too, or its cached sync token points past the new counter.
  *
@@ -198,7 +198,7 @@ final class Tasks
 	}
 }
 
-$tasks = new Tasks(sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'ln-ashlar-ws-mock.json', 20);
+$tasks = new Tasks(sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'ashlar-ws-mock.json', 20);
 $clients = []; // int id => ['sock' => resource, 'buf' => string, 'ws' => bool]
 
 function out(string $line): void

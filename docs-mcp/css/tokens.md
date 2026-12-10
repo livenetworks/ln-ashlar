@@ -14,10 +14,10 @@ tags: [tokens, css-variables, theme, foundations, brand]
 
 ## 1. Core Behavior & Responsibility
 
-The `ln-ashlar` design token architecture lives within the **Visual Theme Layer** (`ln-ashlar-theme.css` / `theme/config/_tokens.scss`, `_palette.scss`, and `_theme.scss`). 
+The Ashlar design token architecture lives within the **Visual Theme Layer** (`ashlar-theme.css` / `theme/config/_tokens.scss`, `_palette.scss`, and `_theme.scss`). 
 
 > [!NOTE]
-> The **Core Functional Layer** (`ln-ashlar-core.css`) is completely **token-free** (zero colors, zero typography, zero theme variables). Tokens only govern the visual presentation layer.
+> The **Core Functional Layer** (`ashlar-core.css`) is completely **token-free** (zero colors, zero typography, zero theme variables). Tokens only govern the visual presentation layer.
 
 Within the theme system, design values flow through four strictly defined layers (see [`scss-architecture`](../doctrine/scss-architecture.md) for the complete doctrine):
 

@@ -1,4 +1,4 @@
-# ln-ashlar — Component Router
+# Ashlar — Component Router
 
 > **Purpose:** pick the right component. Nothing else.
 > This file contains **no markup**. Do not write HTML from it.
@@ -147,4 +147,4 @@ Only the flags that change a decision. Everything else → `get_attribute`.
 
 ---
 
-*ln-ashlar DOM-First UI Library — Live Networks. Selection only; markup lives in MCP.*
+*Ashlar DOM-First UI Library — Live Networks. Selection only; markup lives in MCP.*

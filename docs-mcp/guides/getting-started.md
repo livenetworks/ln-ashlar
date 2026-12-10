@@ -3,7 +3,7 @@ name: getting-started
 classification: guide
 status: stable
 domain: frontend
-summary: Quickstart guide covering every way to install ln-ashlar — CDN, npm, self-hosted build, and git submodule — then building your first progressive DOM-First interface.
+summary: Quickstart guide covering every way to install Ashlar — CDN, npm, self-hosted build, and git submodule — then building your first progressive DOM-First interface.
 source:
 tags: [installation, setup, quickstart, cdn, npm, submodule, html]
 ---
@@ -12,15 +12,15 @@ tags: [installation, setup, quickstart, cdn, npm, submodule, html]
 
 ## Summary
 
-This guide walks you through the four supported ways to bring `ln-ashlar` into any project — from a zero-build static HTML page to a bundler-driven application — then building your first fully-functional, progressive DOM-First interface with zero application JavaScript. Pick the installation path that matches your project's needs; they all end at the same two assets referenced from your HTML shell.
+This guide walks you through the four supported ways to bring Ashlar into any project — from a zero-build static HTML page to a bundler-driven application — then building your first fully-functional, progressive DOM-First interface with zero application JavaScript. Pick the installation path that matches your project's needs; they all end at the same two assets referenced from your HTML shell.
 
 ---
 
 ## 1. Installation
 
-`ln-ashlar` distributes two forms of the library:
+Ashlar distributes two forms of the library:
 
-- **Compiled drop-in assets** — `ln-ashlar.css` and `ln-ashlar.iife.js` (zero-dependency, self-initializing). Just link them; no build needed.
+- **Compiled drop-in assets** — `ashlar.css` and `ashlar.iife.js` (zero-dependency, self-initializing). Just link them; no build needed.
 - **SCSS / JS source** — `scss/` partials and `js/` ES modules, for projects that compile ashlar inside their own build pipeline.
 
 Choose the path that fits your project. Every path finishes at the same two references in your HTML shell (§2).
@@ -37,11 +37,11 @@ Choose the path that fits your project. Every path finishes at the same two refe
 Reference the precompiled bundle straight from jsDelivr, pinned to a published release tag. Nothing to install:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/livenetworks/ln-ashlar@1.5.3/demo/dist/ln-ashlar.css">
-<script src="https://cdn.jsdelivr.net/gh/livenetworks/ln-ashlar@1.5.3/demo/dist/ln-ashlar.iife.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@livenetworks/ashlar@2.7.0/dist/ashlar.css">
+<script src="https://cdn.jsdelivr.net/npm/@livenetworks/ashlar@2.7.0/dist/ashlar.iife.js" defer></script>
 ```
 
-Always pin to a released tag (e.g. `@1.5.3`) — never a moving branch — so production builds stay reproducible.
+Always pin to a released version (e.g. `@2.7.0`) — never an unpinned tag — so production builds stay reproducible.
 
 ### Path B: npm (you have a build pipeline)
 
@@ -67,17 +67,17 @@ Bundlers resolving `package.json` exports map subpaths automatically:
 @use "@livenetworks/ashlar/theme.css";
 
 // Option 4: Direct SCSS source compilation
-@use "@livenetworks/ashlar/theme/ln-ashlar";
+@use "@livenetworks/ashlar/theme/ashlar";
 ```
 
 #### Sass CLI / Direct Load-Path (`sass --load-path=node_modules`)
 When compiling with standalone Sass CLI without package exports resolution, reference the direct distribution paths:
 
 ```scss
-@use "@livenetworks/ashlar/dist/ln-ashlar.css";      // Master bundle
-@use "@livenetworks/ashlar/dist/ln-ashlar-core.css"; // Core functional only
-@use "@livenetworks/ashlar/dist/ln-ashlar-theme.css";// Visual theme only
-@use "@livenetworks/ashlar/theme/ln-ashlar";         // Direct SCSS source
+@use "@livenetworks/ashlar/dist/ashlar.css";       // Master bundle
+@use "@livenetworks/ashlar/dist/ashlar-core.css";  // Core functional only
+@use "@livenetworks/ashlar/dist/ashlar-theme.css"; // Visual theme only
+@use "@livenetworks/ashlar/theme/ashlar";          // Direct SCSS source
 ```
 
 ```js
@@ -90,25 +90,25 @@ import "@livenetworks/ashlar/components/index.js";
 For consumers who want the compiled files on their own server with no runtime build step. The compiled bundle is committed in the repository under `demo/dist/`, so a clone gives you working assets immediately:
 
 ```bash
-git clone https://github.com/livenetworks/ln-ashlar.git
-cd ln-ashlar
+git clone https://github.com/livenetworks/ln-ashlar.git ashlar
+cd ashlar
 npm install && npm run build   # optional — demo/dist/ is already committed; rebuild only to pick up latest source
 ```
 
 Copy these two files into your project's public assets folder and reference them with local paths in §2:
 
-- `demo/dist/ln-ashlar.css` — all layout grid, typography, tokens, variables, and component styles.
-- `demo/dist/ln-ashlar.iife.js` — the compiled, zero-dependency, self-initializing component library.
+- `demo/dist/ashlar.css` — all layout grid, typography, tokens, variables, and component styles.
+- `demo/dist/ashlar.iife.js` — the compiled, zero-dependency, self-initializing component library.
 
 ### Path D: Git submodule
 
 For monorepos or projects that vendor dependencies pinned to an exact commit:
 
 ```bash
-git submodule add https://github.com/livenetworks/ln-ashlar.git vendor/ln-ashlar
+git submodule add https://github.com/livenetworks/ln-ashlar.git vendor/ashlar
 ```
 
-Because the compiled bundle is committed, reference `vendor/ln-ashlar/demo/dist/ln-ashlar.css` and `vendor/ln-ashlar/demo/dist/ln-ashlar.iife.js` directly — no build required. Run `npm install && npm run build` inside `vendor/ln-ashlar/` only if you modify the source and need to recompile.
+Because the compiled bundle is committed, reference `vendor/ashlar/demo/dist/ashlar.css` and `vendor/ashlar/demo/dist/ashlar.iife.js` directly — no build required. Run `npm install && npm run build` inside `vendor/ashlar/` only if you modify the source and need to recompile.
 
 ---
 
@@ -127,7 +127,7 @@ Make sure to set the `lang` attribute on the `<html>` element so that number, da
     <title>My First Ashlar App</title>
 
     <!-- Link the base design system & components style -->
-    <link rel="stylesheet" href="/dist/ln-ashlar.css">
+    <link rel="stylesheet" href="/dist/ashlar.css">
 </head>
 <body>
 
@@ -137,7 +137,7 @@ Make sure to set the `lang` attribute on the `<html>` element so that number, da
     </main>
 
     <!-- Load the progressive self-initializing component bundle -->
-    <script src="/dist/ln-ashlar.iife.js" defer></script>
+    <script src="/dist/ashlar.iife.js" defer></script>
 </body>
 </html>
 ```
@@ -146,7 +146,7 @@ Make sure to set the `lang` attribute on the `<html>` element so that number, da
 
 ## 3. Creating Your First Component
 
-Let's build a simple, responsive collapsable sidebar menu. In `ln-ashlar`, interactive states are handled declaratively in HTML attributes rather than writing custom JS event click listeners.
+Let's build a simple, responsive collapsable sidebar menu. In Ashlar, interactive states are handled declaratively in HTML attributes rather than writing custom JS event click listeners.
 
 ### The Markup Recipe:
 Add the following markup inside the `<body>` of your shell:
@@ -176,7 +176,7 @@ Add the following markup inside the `<body>` of your shell:
 ```
 
 ### How it behaves:
-1. On page load, the `ln-ashlar` global `MutationObserver` scans the DOM, discovers the `data-ln-toggle` attribute on `aside#my-sidebar`, and automatically instantiates the `lnToggle` component on it.
+1. On page load, the Ashlar global `MutationObserver` scans the DOM, discovers the `data-ln-toggle` attribute on `aside#my-sidebar`, and automatically instantiates the `lnToggle` component on it.
 2. Clicking the trigger button writes `data-ln-toggle="open"` to the sidebar element.
 3. The sidebar's local `MutationObserver` detects this attribute change, slides the menu into view, updates screen reader attributes (`aria-expanded="true"`), and dispatches lifecycle events.
 4. Clicking the trigger again toggles the state back to `"close"`.
@@ -192,7 +192,7 @@ To verify that your installation is working correctly:
 4. Verify that no console errors or warnings are shown.
 
 > [!TIP]
-> **Try Inspector Initialization:** Because of `ln-ashlar`'s reactive `MutationObserver` architecture, you can dynamically add `data-ln-toggle="close"` directly to *any* HTML element in the browser's developer console or elements inspector, and it will immediately start working as a toggle component without requiring a page reload or manual initialization scripts!
+> **Try Inspector Initialization:** Because of Ashlar's reactive `MutationObserver` architecture, you can dynamically add `data-ln-toggle="close"` directly to *any* HTML element in the browser's developer console or elements inspector, and it will immediately start working as a toggle component without requiring a page reload or manual initialization scripts!
 
 ---
 

@@ -12,13 +12,13 @@ tags: [doctrine, accessibility, wcag, aria, keyboard]
 
 ## Summary
 
-This document defines the accessibility position of `ln-ashlar` for library users, engineering teams, and automated agents. It articulates the library's design target, itemizes the concrete accessible primitives and defaults shipped in the codebase, outlines the consuming application's mandatory responsibilities, and establishes the required multi-step verification process.
+This document defines the accessibility position of Ashlar for library users, engineering teams, and automated agents. It articulates the library's design target, itemizes the concrete accessible primitives and defaults shipped in the codebase, outlines the consuming application's mandatory responsibilities, and establishes the required multi-step verification process.
 
 ---
 
 ## 1. The Claim
 
-> **`ln-ashlar` adopts WCAG 2.2 Level AA as an engineering design target, and meets 1.4.6 Contrast (Enhanced) — the Level AAA criterion — on every color pair it ships.**
+> **Ashlar adopts WCAG 2.2 Level AA as an engineering design target, and meets 1.4.6 Contrast (Enhanced) — the Level AAA criterion — on every color pair it ships.**
 
 The design target stays AA because Level AAA conformance turns on many criteria a component library cannot determine: reading level, sign language interpretation, and context-sensitive help all belong to authored content. Contrast is the exception — it is decided entirely by the values in the palette, so the library settles it rather than deferring it.
 
@@ -38,7 +38,7 @@ Consuming applications may quote this position directly. Conformance is a proper
 
 ### The Boundary This Claim Stops At
 
-The budget covers the values `ln-ashlar` itself ships. A brand supplied through [`theme/brand.css`](../../theme/brand.css) arrives at runtime, after the build-time solve has already run, so **no contrast guarantee extends to a custom `--brand-primary`**. A project that rebinds the brand owns the resulting pair — see the consumer contract in [`../css/theming.md`](../css/theming.md).
+The budget covers the values Ashlar itself ships. A brand supplied through [`theme/brand.css`](../../theme/brand.css) arrives at runtime, after the build-time solve has already run, so **no contrast guarantee extends to a custom `--brand-primary`**. A project that rebinds the brand owns the resulting pair — see the consumer contract in [`../css/theming.md`](../css/theming.md).
 
 ### What the Library Does Not Claim
 
@@ -74,7 +74,7 @@ The library provides baseline accessibility mechanisms embedded across its HTML 
 
 ## 3. What Remains The Consuming Project's Responsibility
 
-While `ln-ashlar` provides accessible component primitives, the consuming project holds full responsibility for the following application-level requirements:
+While Ashlar provides accessible component primitives, the consuming project holds full responsibility for the following application-level requirements:
 
 - **Alternative Text Content:** Authoring meaningful, context-appropriate `alt` attributes for informative images and providing empty `alt=""` for purely decorative images.
 - **Heading Order & Hierarchy:** Maintaining a single `<h1>` per page, following sequential levels (`<h2>` through `<h6>`) without skipping steps, and never utilizing heading elements solely for visual text sizing or KPI metrics.

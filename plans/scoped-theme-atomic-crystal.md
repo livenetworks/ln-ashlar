@@ -57,7 +57,7 @@ diff.
 свои `--style=compressed` скрипти и остануваат минифицирани — не ги пипај.
 
 **Accept:** `git diff --stat demo/dist/` покажува четири `.css` фајла и ништо
-друго; `wc -l demo/dist/ln-ashlar.css` > 10000.
+друго; `wc -l demo/dist/ashlar.css` > 10000.
 
 ---
 
@@ -115,7 +115,7 @@ diff.
 **Accept — позитивно:** `grep -n 'btn-border-hover: hsl(from var(--color-accent)' theme/config/_theme.scss` → 1.
 `grep -c 'Root-Resolvability' docs-mcp/doctrine/scss-architecture.md docs/architecture/reference.md` → ≥1 секој.
 **Accept — негативно:** `grep -n 'var(--color-accent-hover)' theme/config/_theme.scss` → 0.
-По билд: `grep -c 'btn-border-hover: var(--color-accent-hover)' demo/dist/ln-ashlar-theme.css` → 0.
+По билд: `grep -c 'btn-border-hover: var(--color-accent-hover)' demo/dist/ashlar-theme.css` → 0.
 
 ---
 
@@ -152,7 +152,7 @@ diff.
 Дериватниот селектор на `:50-54` **останува** на нормална специфичност — тоа е
 деривација, не паинт (R2/R3).
 
-**Accept — позитивно:** компилирано `grep -c ':where(\[data-mode\]){color:var(--color-fg)}' demo/dist/ln-ashlar-theme.css` → 1.
+**Accept — позитивно:** компилирано `grep -c ':where(\[data-mode\]){color:var(--color-fg)}' demo/dist/ashlar-theme.css` → 1.
 **Accept — негативно:** `grep -nE '^\[data-mode\] \{' theme/config/_theme.scss` → 0.
 `grep -n '\[data-mode\],' theme/config/_theme.scss` → сè уште 1 (линија 52,
 дериватниот — **не** смее да се завитка).

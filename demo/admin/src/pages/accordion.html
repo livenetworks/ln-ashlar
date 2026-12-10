@@ -1,4 +1,4 @@
-<!-- ln-page: title="Accordion — ln-ashlar" h1="Accordion" -->
+<!-- ln-page: title="Accordion — Ashlar" h1="Accordion" -->
 
 					<!-- Overview / philosophy -->
 					<section class="section-card">
@@ -6,7 +6,7 @@
 						<main class="prose">
 							<p><strong><code>ln-accordion</code></strong> is applied to a parent container via <code>data-ln-accordion</code> wrapping multiple independent <code>ln-toggle</code> panels. It carries zero internal state and listens solely for bubbling <code>ln-toggle:open</code> events from its children. When one panel opens, it enforces mutual exclusivity by setting <code>data-ln-toggle="close"</code> on all open siblings—leaving all ARIA management, click handling, and smooth CSS transitions entirely to <code>ln-toggle</code>.</p>
 
-							<p>In <code>ln-ashlar</code>, an accordion is a pure <strong>Coordinator</strong>: a lightweight, stateless ruleset (only 38 lines of JavaScript) that sits back, listens to the DOM, and mediates between independent, highly-specialized primitives.</p>
+							<p>In Ashlar, an accordion is a pure <strong>Coordinator</strong>: a lightweight, stateless ruleset (only 38 lines of JavaScript) that sits back, listens to the DOM, and mediates between independent, highly-specialized primitives.</p>
 
 							<div class="alert-box" style="margin: var(--size-md) 0; padding: var(--size-md); background: var(--bg-sunken); border-left: 4px solid var(--color-primary); border-radius: var(--radius-sm);">
 								<h4 style="margin-top: 0; color: var(--color-primary); display: flex; align-items: center; gap: var(--size-xs);">
@@ -126,12 +126,12 @@
 							<ul data-ln-accordion>
 								<li>
 									<header data-ln-toggle-for="panel1">
-										<strong>What is ln-ashlar?</strong>
+										<strong>What is Ashlar?</strong>
 									<svg class="ln-icon ln-chevron" aria-hidden="true"><use href="#ln-icon-arrow-down"></use></svg>
 					</header>
 									<section id="panel1" data-ln-toggle="open" class="collapsible">
 										<article class="collapsible-body">
-											<p>ln-ashlar is a unified frontend library for LiveNetworks projects. It contains an SCSS CSS framework + vanilla JS components, with zero dependencies.</p>
+											<p>Ashlar is a unified frontend library for LiveNetworks projects. It contains an SCSS CSS framework + vanilla JS components, with zero dependencies.</p>
 										</article>
 									</section>
 								</li>
@@ -143,8 +143,8 @@
 									<section id="panel2" data-ln-toggle class="collapsible">
 										<article class="collapsible-body">
 											<p>You can use it as an npm package, via git submodule, or directly with <code>&lt;link&gt;</code> and <code>&lt;script&gt;</code> tags.</p>
-											<pre><code>import 'ln-ashlar';
-import 'ln-ashlar/dist/ln-ashlar.css';</code></pre>
+											<pre><code>import '@livenetworks/ashlar';
+import '@livenetworks/ashlar/full.css';</code></pre>
 										</article>
 									</section>
 								</li>
@@ -155,7 +155,7 @@ import 'ln-ashlar/dist/ln-ashlar.css';</code></pre>
 					</header>
 									<section id="panel3" data-ln-toggle class="collapsible">
 										<article class="collapsible-body">
-											<p>ln-ashlar is fully independent. All JS components are written in vanilla JavaScript using the IIFE pattern.</p>
+											<p>Ashlar is fully independent. All JS components are written in vanilla JavaScript using the IIFE pattern.</p>
 										</article>
 									</section>
 								</li>

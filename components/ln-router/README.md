@@ -6,7 +6,7 @@
 
 ## 1. Philosophy & The Primitive Mindset
 
-In `ln-ashlar`, the core design principle is **orthogonality**. Rather than creating a heavy router that handles data fetching, state management, and HTML sanitization, `ln-router` separates these concerns:
+In Ashlar, the core design principle is **orthogonality**. Rather than creating a heavy router that handles data fetching, state management, and HTML sanitization, `ln-router` separates these concerns:
 
 1. **The Route Mounter (JavaScript)**: The `ln-router` component only manages path matching, history states (`pushState`/`popstate`), accessibility focus shifting, and DOM swapping. It does not fetch data, sanitise markup, or touch database stores.
 2. **The Declarative Layout (HTML)**: Route configurations and view templates live in HTML as `<template data-ln-route="...">` tags. The router never constructs HTML inside JS. It simply clones the templates into the designated outlet.
@@ -308,7 +308,7 @@ document.addEventListener('ln-router:navigated', function (e) {
 
 ## 10. Integration & Source Files
 
-`ln-ashlar` is a source-only package. Products should bundle it from source using their asset compilation pipelines (Vite, Laravel Mix, Webpack, etc.):
+Ashlar is a source-only package. Products should bundle it from source using their asset compilation pipelines (Vite, Laravel Mix, Webpack, etc.):
 
 - **Vite / ES Modules**:
   ```js
@@ -316,10 +316,10 @@ document.addEventListener('ln-router:navigated', function (e) {
   ```
 - **Git Submodule ESM import**:
   ```js
-  import 'resources/ln-ashlar/components/ln-router/src/ln-router.js';
+  import 'resources/ashlar/components/ln-router/src/ln-router.js';
   ```
 - **Development Demo**:
-  The compiled build in `demo/dist/ln-ashlar.iife.js` exists solely for running the local repository demo environment and should not be referenced in production consumer applications.
+  The compiled build in `demo/dist/ashlar.iife.js` exists solely for running the local repository demo environment and should not be referenced in production consumer applications.
 
 ---
 

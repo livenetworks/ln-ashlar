@@ -3,8 +3,8 @@ name: presentation
 classification: doctrine
 status: stable
 domain: frontend
-summary: Architectural and semantic authoring doctrines for marketing pages, presentation landing sites, hero sections, and bento grids in ln-ashlar.
-source: theme/ln-ashlar-landing.scss, theme/presentation/, demo/landing/index.html, PRESENTATION-DOCTRINE.md
+summary: Architectural and semantic authoring doctrines for marketing pages, presentation landing sites, hero sections, and bento grids in Ashlar.
+source: theme/ashlar-landing.scss, theme/presentation/, demo/landing/index.html, PRESENTATION-DOCTRINE.md
 tags: [doctrine, presentation, marketing, landing, semantic, bento, typography]
 ---
 
@@ -12,15 +12,15 @@ tags: [doctrine, presentation, marketing, landing, semantic, bento, typography]
 
 ## Summary
 
-This document defines the architectural guidelines, semantic HTML markup contracts, SCSS mixin composition models, and performance standards for building high-impact presentation websites and marketing landing pages with `ln-ashlar`. It establishes the duality between data-dense application shells and presentation experiences, details the anti-BEM semantic doctrine, explains 3-axis theming in marketing contexts, and outlines compositor-thread animation rules.
+This document defines the architectural guidelines, semantic HTML markup contracts, SCSS mixin composition models, and performance standards for building high-impact presentation websites and marketing landing pages with Ashlar. It establishes the duality between data-dense application shells and presentation experiences, details the anti-BEM semantic doctrine, explains 3-axis theming in marketing contexts, and outlines compositor-thread animation rules.
 
 ---
 
-## 1. The Duality of ln-ashlar: Applications vs. Presentation
+## 1. The Duality of Ashlar: Applications vs. Presentation
 
-`ln-ashlar` powers two distinct architectural experiences on a single unified, zero-dependency DOM-first foundation:
+Ashlar powers two distinct architectural experiences on a single unified, zero-dependency DOM-first foundation:
 
-| Architectural Dimension | Application Shell (`ln-ashlar.css`) | Presentation Experience (`ln-ashlar-landing.css`) |
+| Architectural Dimension | Application Shell (`ashlar.css`) | Presentation Experience (`ashlar-landing.css`) |
 |---|---|---|
 | **Primary Focus** | High data density, workflow efficiency, CRUD | Brand elevation, user conversion, storytelling |
 | **Document Flow** | Fixed 100vh app shells (`overflow: hidden` on body) | Natural document scrolling (`overflow-y: auto`, `height: auto`) |
@@ -38,7 +38,7 @@ Both experiences share **100% of the underlying core architecture**:
 
 ## 2. Orthogonal 3-Axis Theming in Presentation Contexts
 
-Presentation sites in `ln-ashlar` strictly preserve the **3-Axis Orthogonal Theming Engine**:
+Presentation sites in Ashlar strictly preserve the **3-Axis Orthogonal Theming Engine**:
 - **Axis 1: Mode (`data-mode`):** `light` | `dark` (controls luminance ladder, surface polarity, and text contrasts).
 - **Axis 2: Brand Theme (`data-theme`):** Controls primary HSL color ramps. In addition to application palettes (`ocean`, `sunset`, `midnight`, `glass`), presentation pages introduce high-vibrancy presets engineered for marketing conversion while guaranteeing WCAG AAA contrast:
   - `aurora`: Vivid emerald teal.
@@ -104,7 +104,7 @@ The presentation layer strictly enforces semantic HTML5 landmarks and structural
                 <svg class="ln-icon"><use href="#ln-icon-star-filled"></use></svg>
             </div>
             <blockquote>
-                <p>"ln-ashlar revolutionized our marketing site performance."</p>
+                <p>"Ashlar revolutionized our marketing site performance."</p>
             </blockquote>
             <footer>
                 <div class="author-avatar"><img src="..." alt="Elena Kane"></div>
@@ -220,7 +220,7 @@ Presentation pages must achieve perfect **100/100 Core Web Vitals** with zero Cu
 
 ## 6. Vanilla JS Component Synergy in Presentation
 
-Presentation marketing pages in `ln-ashlar` use the exact same Layer 1 components as application panels, maintaining zero external dependencies:
+Presentation marketing pages in Ashlar use the exact same Layer 1 components as application panels, maintaining zero external dependencies:
 
 - **Interactive FAQs:** Use Ashlar's native [`ln-accordion`](../components/ln-accordion.md) (`<ul data-ln-accordion="single" class="accordion">`) for accessible keyboard-navigable FAQ sections.
 - **Lead Capture & Inquiries:** Use [`ln-modal`](../components/ln-modal.md) (`<dialog data-ln-modal>`) for high-converting contact and demo modals.

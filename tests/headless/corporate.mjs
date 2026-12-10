@@ -1,6 +1,6 @@
 import { run, assert } from './_harness.mjs';
 
-// demo/corporate/index.html — HAS LIVE COMPONENTS. Mounted by dist/ln-ashlar.iife.js:
+// demo/corporate/index.html — HAS LIVE COMPONENTS. Mounted by dist/ashlar.iife.js:
 //   ln-popover (theme picker), ln-number (4 metrics), ln-date (3 <time>), ln-modal + ln-form
 //   (advisory dialog), ln-toggle / ln-icon markup. Plus one inline <script> in the page that
 //   wires the mode toggle, theme/skin presets and the insights filter buttons.
@@ -56,7 +56,7 @@ run('demo/corporate/index.html', async ({ page }) => {
 		const res = await page.goto(PAGE_URL, { waitUntil: 'load' });
 		assert(res.status() === 200, `page responds 200 at ${PAGE_URL}`);
 		assert((await page.title()) === 'Ashlar Global Partners — Strategic Advisory & Capital Markets', 'document title matches source');
-		for (const tail of ['/dist/ln-ashlar.iife.js', '/dist/ln-ashlar-landing.css', '/dist/ln-ashlar-dev.css', '/corporate/corporate.css']) {
+		for (const tail of ['/dist/ashlar.iife.js', '/dist/ashlar-landing.css', '/dist/ashlar-dev.css', '/corporate/corporate.css']) {
 			assert(loaded.some(r => r.url().endsWith(tail) && r.status() === 200), `${tail} loaded with 200`);
 		}
 		await page.waitForFunction(() => {

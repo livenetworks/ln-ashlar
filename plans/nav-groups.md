@@ -137,7 +137,7 @@ instead of its full text alone.
 
 ## 3. Executor prompt
 
-> **Context.** ln-ashlar (vanilla JS + SCSS UI library) at `/mnt/c/laragon/www/ln-ashlar` (Windows mount under WSL; git is slow, so do **not** run git at all). Implement nested, collapsible nav groups, most-specific matching in `ln-nav`, and ancestor-aware nested filtering in `ln-search`, per `plans/nav-groups.md` §2 (read it fully first; §2.1 is the canonical markup).
+> **Context.** Ashlar (vanilla JS + SCSS UI library) at `/mnt/c/laragon/www/Ashlar` (Windows mount under WSL; git is slow, so do **not** run git at all). Implement nested, collapsible nav groups, most-specific matching in `ln-nav`, and ancestor-aware nested filtering in `ln-search`, per `plans/nav-groups.md` §2 (read it fully first; §2.1 is the canonical markup).
 >
 > **Read first:** `CLAUDE.md`, `DOCTRINE.md`. Then the precedents:
 > - `theme/config/mixins/_nav.scss`, `theme/config/mixins/_dropdown.scss` (`@mixin menu-items`), `theme/config/mixins/_collapsible.scss`, `theme/components/_toggle.scss`;

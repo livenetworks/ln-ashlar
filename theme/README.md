@@ -1,8 +1,8 @@
-# 🎨 ln-ashlar Theme & CSS Architecture
+# 🎨 Ashlar Theme & CSS Architecture
 
-`ln-ashlar` provides a high-performance visual layer with **Dual CSS Engine Support**:
+Ashlar provides a high-performance visual layer with **Dual CSS Engine Support**:
 1. **Ashlar SCSS (Native):** Semantic class-free, design token-driven stylesheet system optimized for minimal CSSOM invalidation and modern W3C standards.
-2. **Tailwind CSS v4:** Utility-first engine compiling into a standalone bundle (`dist/ln-ashlar-tailwind.css`) with comprehensive layout and interaction parity verified across all 67 demo pages.
+2. **Tailwind CSS v4:** Utility-first engine compiling into a standalone bundle (`dist/ashlar-tailwind.css`) with comprehensive layout and interaction parity verified across all 67 demo pages.
 
 ---
 
@@ -21,9 +21,9 @@ theme/
 │   ├── theme.css              # Design token mappings to Tailwind v4 @theme directive
 │   ├── components.css         # Component utility recipes
 │   └── entry.css              # Entrypoint bundle
-├── ln-ashlar.scss             # Master bundle (Core + Theme)
-├── ln-ashlar-relaxed.scss     # Relaxed design bundle (Core + Theme + designs/relaxed/*)
-└── ln-ashlar-theme.scss       # Theme-only visual design system bundle
+├── ashlar.scss             # Master bundle (Core + Theme)
+├── ashlar-relaxed.scss     # Relaxed design bundle (Core + Theme + designs/relaxed/*)
+└── ashlar-theme.scss       # Theme-only visual design system bundle
 ```
 
 ---
@@ -64,9 +64,9 @@ npm run build:tailwind
 ```
 
 The output bundle is generated at:
-- `dist/ln-ashlar-tailwind.css`
+- `dist/ashlar-tailwind.css`
 - `demo/admin/dist/admin-tailwind.css`
-- `demo/dist/ln-ashlar-tailwind.css`
+- `demo/dist/ashlar-tailwind.css`
 
 Consumers can toggle between engines dynamically in the browser or via:
 ```javascript

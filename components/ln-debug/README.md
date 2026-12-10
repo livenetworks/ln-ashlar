@@ -16,7 +16,7 @@ The `ln-debug` component solves this by providing:
    - Flags duplicate `[data-ln-data-store]` instances across the document.
    - Detects misspelled `data-ln-*` attributes against the schema-generated attribute manifest.
 3. **Console Observation Layer**: Logs every `ln-*` CustomEvent dispatched through `ln-core`, and every library attribute mutation, to the console — the library's whole runtime life, visible on demand.
-4. **Zero Production Overhead**: Runs strictly in dev mode (`data-ln-debug` attribute or `dist/ln-ashlar-dev.js`).
+4. **Zero Production Overhead**: Runs strictly in dev mode (`data-ln-debug` attribute or `dist/ashlar-dev.js`).
 
 ---
 
@@ -30,7 +30,7 @@ subtree should be observed:
 <html lang="en">
 <head>
     <!-- Core library and Dev Verifier -->
-    <script src="dist/ln-ashlar.iife.js" defer></script>
+    <script src="dist/ashlar.iife.js" defer></script>
 </head>
 <body data-ln-debug>
     <!-- Broken references or typos will be reported clearly in the console -->

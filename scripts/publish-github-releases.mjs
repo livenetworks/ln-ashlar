@@ -3,7 +3,7 @@
 /**
  * scripts/publish-github-releases.mjs
  *
- * Publishes GitHub Releases for `ln-ashlar` tags using authoritative notes
+ * Publishes GitHub Releases for Ashlar tags using authoritative notes
  * from `releases/vX.Y.Z.md` or milestone summaries in `releases/README.md`.
  *
  * Usage:
@@ -155,7 +155,7 @@ function runGh(args) {
 
 /** Create or update a single GitHub Release. */
 function publishSingleRelease({ tag, highestTag, overwrite, dryRun, notesInfo }) {
-  const title = `ln-ashlar ${tag}`;
+  const title = `Ashlar ${tag}`;
   const isLatest = tag === highestTag;
   const latestFlag = isLatest ? '--latest' : '--latest=false';
   const sourceLabel = notesInfo ? notesInfo.source : '--generate-notes';

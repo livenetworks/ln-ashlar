@@ -2,7 +2,7 @@
 
 URL fragments are the right place to store client-side UI state that should
 be shareable, deep-linkable, or Back/Forward-dismissable — which tab is
-active, which modal is open. This doctrine defines how ln-ashlar components
+active, which modal is open. This doctrine defines how Ashlar components
 put state in the URL fragment, coexist in a compound hash, and work with the
 browser's history API in both SPA and plain SSR pages.
 

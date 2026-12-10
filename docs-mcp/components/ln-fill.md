@@ -17,7 +17,7 @@ tags: [forms, data-binding, programmatic-fill]
 
 ## 1. Core Behavior & Responsibility
 
-The `ln-fill` component is a global DOM population behavior in `ln-ashlar`. It listens for triggers in the DOM (clicks or request events), extracts record datasets, and populates form fields.
+The `ln-fill` component is a global DOM population behavior in Ashlar. It listens for triggers in the DOM (clicks or request events), extracts record datasets, and populates form fields.
 
 The JavaScript source is located at [ln-fill.js](../../components/ln-fill/src/ln-fill.js).
 

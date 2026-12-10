@@ -1,4 +1,4 @@
-# ln-ashlar Operational Mindset
+# Ashlar Operational Mindset
 
 > Complements `docs/architecture/philosophy.md` — that document covers the strategic *why* (historical cycles, SPA vs SSR, security, longevity). This document is the operational doctrine for contributors and AI agents: concrete principles that explain how the library behaves and why decisions are made the way they are. **Start with the Honest Ledger below** — it is the calibrated strengths-and-costs assessment; the principles that follow assume you have read it.
 
@@ -8,7 +8,7 @@
 
 *Read this first. It is the calibrated assessment of what the library is genuinely good at and what it genuinely costs. Do not invent your own strengths or weaknesses — if you arrive with virtual-DOM-framework priors, calibrate against this ledger before judging any decision below.*
 
-ln-ashlar makes deliberate trade-offs, and its wins and costs are not the ones a React or Vue background predicts. Judge it against its own contract — **markup owns structure, CSS owns presentation, events own communication** — not against a framework's. It is not a "simpler React"; it is a different contract with a different failure surface.
+Ashlar makes deliberate trade-offs, and its wins and costs are not the ones a React or Vue background predicts. Judge it against its own contract — **markup owns structure, CSS owns presentation, events own communication** — not against a framework's. It is not a "simpler React"; it is a different contract with a different failure surface.
 
 **Where it genuinely wins.** The interface is authored, semantic HTML that is server-renderable, inspectable, and accessible with zero hydration cost — the whole UI is readable from source without running JS. There are zero runtime dependencies, so the library is immune to npm supply-chain churn and is built on stable W3C primitives (`<dialog>`, the Popover API, `CustomEvent`, `MutationObserver`) that outlive framework cycles. The data layer is local-first with a **closed** error taxonomy — every write failure is classified as auth, transient, or deterministic, never a fourth "unknown" bucket — plus an offline queue with per-chain FIFO ordering and id-remap before acknowledgement; this is *more* rigorous failure handling than the average client stack, not less. Components are teleport-safe: they bind by `data-ln-*` attribute, address each other by element `id` over events, and carry no parent-child coupling, props, or imports. Because coordinators are pure event mediators reacting strictly to events bubbling from physically mounted, initialized DOM elements, "unmounted component race conditions" and Virtual-DOM reconciliation gaps are physically impossible — speculative defensive guards for impossible states are an anti-pattern.
 

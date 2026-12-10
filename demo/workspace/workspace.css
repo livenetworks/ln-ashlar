@@ -1,9 +1,9 @@
 /* ==========================================================================
-   ln-ashlar — Enterprise Edge Skin & Workspace Demo
+   Ashlar — Enterprise Edge Skin & Workspace Demo
    ==========================================================================
    Layer 1: Reusable [data-skin="enterprise-edge"] token overrides
    Layer 2: 3-column workspace shell & minimal component polish
-   All colors/surfaces flow through ln-ashlar semantic tokens so Light & Dark
+   All colors/surfaces flow through Ashlar semantic tokens so Light & Dark
    mode cascade automatically without polarity overrides.
    ========================================================================== */
 

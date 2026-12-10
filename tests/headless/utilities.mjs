@@ -37,7 +37,7 @@ run('demo/admin/utilities.html', async ({ page }) => {
 	const q = (fn, ...args) => page.evaluate(fn, CONTENT, ...args);
 
 	section('Page structure');
-	assert((await page.title()) === 'Utilities — ln-ashlar', 'Document title is "Utilities — ln-ashlar"');
+	assert((await page.title()) === 'Utilities — Ashlar', 'Document title is "Utilities — Ashlar"');
 	assert((await page.$eval('h1', el => el.textContent.trim())) === 'Utilities', 'h1 is "Utilities"');
 	const headings = await q(c => Array.from(document.querySelectorAll(c + ' section.section-card > header > h3'))
 		.map(h => h.textContent.trim()));

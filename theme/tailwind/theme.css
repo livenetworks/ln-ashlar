@@ -1,14 +1,14 @@
 /* ==========================================================================
-   ln-ashlar Tailwind v4 Theme Specification
+   Ashlar Tailwind v4 Theme Specification
    ==========================================================================
-   Pure Tailwind v4 styling layer for ln-ashlar headless components.
+   Pure Tailwind v4 styling layer for Ashlar headless components.
    Zero dependency on Ashlar SCSS tokens.
    ========================================================================== */
 
 @import "tailwindcss";
 
 /* --------------------------------------------------------------------------
-   Custom Variants for ln-ashlar Data Attributes
+   Custom Variants for Ashlar Data Attributes
    -------------------------------------------------------------------------- */
 @custom-variant ln-open (&[data-ln-toggle="open"]);
 @custom-variant ln-modal-open (&[data-ln-modal="open"]);

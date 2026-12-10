@@ -17,7 +17,7 @@
 		},
 		{
 			"name": "data-ln-api-connector",
-			"description": "Mounts API connector bridging REST backend and ln-ashlar data coordinators",
+			"description": "Mounts API connector bridging REST backend and Ashlar data coordinators",
 			"valueSet": "v"
 		},
 		{
@@ -237,7 +237,7 @@
 		},
 		{
 			"name": "data-ln-couchdb-connector",
-			"description": "Mounts CouchDB/PouchDB connector bridging database and ln-ashlar data coordinators",
+			"description": "Mounts CouchDB/PouchDB connector bridging database and Ashlar data coordinators",
 			"valueSet": "v"
 		},
 		{

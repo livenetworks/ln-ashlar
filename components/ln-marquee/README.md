@@ -41,7 +41,7 @@ Cloned items automatically receive `data-ln-marquee-clone`, `aria-hidden="true"`
 
 ## CSS custom properties & styling
 
-Included in [ln-marquee.scss](./ln-marquee.scss) (bundled in `ln-ashlar-core`):
+Included in [ln-marquee.scss](./ln-marquee.scss) (bundled in `ashlar-core`):
 
 | Custom property | Default | Purpose |
 |---|---|---|

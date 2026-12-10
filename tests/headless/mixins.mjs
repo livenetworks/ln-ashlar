@@ -64,7 +64,7 @@ run('demo/admin/mixins.html', async ({ page }) => {
 	assert(h1 === 'Mixins Reference', `h1 is "Mixins Reference" (got ${JSON.stringify(h1)})`);
 
 	const title = await page.title();
-	assert(title === 'Mixins Reference — ln-ashlar', `document title is "Mixins Reference — ln-ashlar" (got ${JSON.stringify(title)})`);
+	assert(title === 'Mixins Reference — Ashlar', `document title is "Mixins Reference — Ashlar" (got ${JSON.stringify(title)})`);
 
 	const headings = await page.evaluate(() => Array.from(document.querySelectorAll('section.section-card > header > h3'))
 		.map(h => h.textContent.trim()));

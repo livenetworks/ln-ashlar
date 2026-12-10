@@ -3,7 +3,7 @@ name: spa-routing
 classification: guide
 status: stable
 domain: frontend
-summary: Client-side routing and hash-state architecture in ln-ashlar - compound URL fragments, navigation lifecycles, and view teardowns.
+summary: Client-side routing and hash-state architecture in Ashlar - compound URL fragments, navigation lifecycles, and view teardowns.
 source: docs/architecture/hash-state.md, components/ln-router/README.md
 tags: [router, navigation, hash-state, spa, history]
 ---
@@ -12,13 +12,13 @@ tags: [router, navigation, hash-state, spa, history]
 
 ## Summary
 
-This guide explains how `ln-ashlar` coordinates client-side routing with page-level UI state representation. It covers the difference between URL path navigation ([`ln-router`](../components/ln-router.md)) and fragment states (`hash-state`), details the compound hash grammar and codec, outlines the five core hash rules, and walks through the client-side navigation pipeline.
+This guide explains how Ashlar coordinates client-side routing with page-level UI state representation. It covers the difference between URL path navigation ([`ln-router`](../components/ln-router.md)) and fragment states (`hash-state`), details the compound hash grammar and codec, outlines the five core hash rules, and walks through the client-side navigation pipeline.
 
 ---
 
 ## 1. Navigation Path vs. Component Hash State
 
-To provide a seamless browser history experience, `ln-ashlar` divides URL tracking into two distinct concerns:
+To provide a seamless browser history experience, Ashlar divides URL tracking into two distinct concerns:
 
 | State Type | URL Layer | Component / Handler | Behavior |
 |---|---|---|---|

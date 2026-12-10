@@ -20,7 +20,7 @@ tags: [tables, data-grid, virtual-scrolling, sorting, selection]
 
 ## 1. Core Behavior & Responsibility
 
-`ln-table` is a high-performance presenter component in the `ln-ashlar` design system, built for tabular data display. It operates in multiple specialized modes:
+`ln-table` is a high-performance presenter component in the Ashlar design system, built for tabular data display. It operates in multiple specialized modes:
 
 1. **Server-Rendered (SSR) Seed Mode (0ms Boot Lag):** Instead of emitting thousands of bulky HTML `<tr><td>` tags from the server, the backend injects an authoritative JSON array inside `<script type="application/json">` (or pairs with a seeded `ln-data-store`). `ln-table` parses the seed instantly with zero network latency.
 2. **Cheetah / Glide Style DOM Row Recycling Pool (60 FPS Virtualization):** Instead of destroying and recreating DOM rows during scroll, `ln-table` allocates a fixed pool of ~30-40 `<tr>` elements and updates values in-place via pre-compiled binding descriptors. Zero Garbage Collection pauses, constant memory footprint, and rock-solid 60 FPS scrolling even with 50,000+ records.

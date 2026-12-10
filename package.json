@@ -1,6 +1,6 @@
 {
   "name": "@livenetworks/ashlar",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "AI-native, DOM-first frontend framework built with Vanilla JavaScript and SCSS",
   "license": "GPL-3.0-or-later",
   "author": "Live Networks",
@@ -30,8 +30,8 @@
     "ai-native",
     "zero-dependencies"
   ],
-  "main": "./dist/ln-ashlar.js",
-  "style": "./dist/ln-ashlar.css",
+  "main": "./dist/ashlar.js",
+  "style": "./dist/ashlar.css",
   "web-types": "./web-types.json",
   "files": [
     "dist/",
@@ -40,24 +40,24 @@
     "assets/",
     "releases/",
     "CHANGELOG.md",
-    "ln-ashlar.html-data.json",
+    "ashlar.html-data.json",
     "web-types.json"
   ],
   "exports": {
     ".": {
-      "import": "./dist/ln-ashlar.js",
-      "default": "./dist/ln-ashlar.js"
+      "import": "./dist/ashlar.js",
+      "default": "./dist/ashlar.js"
     },
-    "./core.css": "./dist/ln-ashlar-core.css",
-    "./theme.css": "./dist/ln-ashlar-theme.css",
-    "./full.css": "./dist/ln-ashlar.css",
-    "./landing.css": "./dist/ln-ashlar-landing.css",
-    "./presentation.css": "./dist/ln-ashlar-landing.css",
-    "./dev.css": "./dist/ln-ashlar-dev.css",
-    "./dev.js": "./dist/ln-ashlar-dev.js",
+    "./core.css": "./dist/ashlar-core.css",
+    "./theme.css": "./dist/ashlar-theme.css",
+    "./full.css": "./dist/ashlar.css",
+    "./landing.css": "./dist/ashlar-landing.css",
+    "./presentation.css": "./dist/ashlar-landing.css",
+    "./dev.css": "./dist/ashlar-dev.css",
+    "./dev.js": "./dist/ashlar-dev.js",
     "./theme/*": "./theme/*",
     "./components/*": "./components/*",
-    "./tailwind.css": "./dist/ln-ashlar-tailwind.css"
+    "./tailwind.css": "./dist/ashlar-tailwind.css"
   },
   "scripts": {
     "test": "npm run check:doc-links && npm run sync:ln-schemas:check && npm run sync:ln-events:check && npm run sync:css-tokens:check && npm run sync:changelog:check && node --test \"tests/*.test.js\"",
@@ -76,7 +76,7 @@
     "build": "npm run build:dist && npm run build:dev-css && npm run build:demos",
     "build:tailwind": "node scripts/build-tailwind.mjs",
     "build:demos": "npm run build:demo-index && npm run build:demo-admin && npm run build:demo-docuflow && npm run build:demo-spa && npm run build:demo-landing && npm run build:demo-corporate",
-    "build:dev-css": "sass theme/ln-ashlar-dev.scss demo/dist/ln-ashlar-dev.css --no-source-map --style=compressed",
+    "build:dev-css": "sass theme/ashlar-dev.scss demo/dist/ashlar-dev.css --no-source-map --style=compressed",
     "generate:brand-assets": "powershell -ExecutionPolicy Bypass -File scripts/generate-brand-assets.ps1 && node scripts/generate-svg-favicon.mjs",
     "build:demo-index": "sass demo/index.scss demo/index.css --no-source-map --style=compressed",
     "build:demo-admin": "sass demo/admin/src/admin.scss demo/admin/dist/admin.css --no-source-map --style=compressed && sass demo/admin/src/admin-relaxed.scss demo/admin/dist/admin-relaxed.css --no-source-map --style=compressed && node -e \"const fs = require('fs'); fs.copyFileSync('demo/admin/src/demo.js', 'demo/admin/dist/demo.js')\" && node demo/admin/src/build-pages.mjs",

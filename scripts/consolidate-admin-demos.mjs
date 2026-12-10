@@ -9,7 +9,7 @@ const SIDEBAR_CANONICAL = `		<!-- Sidebar -->
 		<aside class="sidebar open" id="demo-sidebar" data-ln-toggle="open">
 			<div class="sidebar-header">
 				<button data-ln-toggle-for="demo-sidebar" data-ln-toggle-action="close" aria-label="Close sidebar"><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-x"></use></svg></button>
-				<img class="logo" src="ln-ashlar-logo.png" alt="ln-ashlar">
+				<img class="logo" src="ashlar-logo.png" alt="Ashlar">
 				<span class="app-name">ashlar-gui</span>
 			</div>
 

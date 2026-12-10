@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Time — ln-ashlar</title>
+	<title>Time — Ashlar</title>
 	<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 	<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-dark-32x32.png?v=2" media="(prefers-color-scheme: dark)">
 	<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-dark-16x16.png?v=2" media="(prefers-color-scheme: dark)">
@@ -44,9 +44,9 @@
 	(function () {
 		var KEY = 'ln-demo-engine';
 		var HREF = {
-			ashlar: 'dist/admin.css?v=2.6.0',
-			tailwind: 'dist/admin-tailwind.css?v=2.6.0',
-			relaxed: 'dist/admin-relaxed.css?v=2.6.0'
+			ashlar: 'dist/admin.css?v=2.7.0',
+			tailwind: 'dist/admin-tailwind.css?v=2.7.0',
+			relaxed: 'dist/admin-relaxed.css?v=2.7.0'
 		};
 		var root = document.documentElement;
 		var engine = 'ashlar';
@@ -99,9 +99,9 @@
 		document.addEventListener('DOMContentLoaded', markActive);
 	})();
 	</script>
-	<link rel="stylesheet" href="../themes/enterprise-edge.css?v=2.6.0">
-	<link rel="stylesheet" href="../dist/ln-ashlar-dev.css?v=2.6.0">
-		<script src="../dist/ln-ashlar.iife.js" defer></script>
+	<link rel="stylesheet" href="../themes/enterprise-edge.css?v=2.7.0">
+	<link rel="stylesheet" href="../dist/ashlar-dev.css?v=2.7.0">
+		<script src="../dist/ashlar.iife.js" defer></script>
 	<script src="dist/demo.js" defer></script>
 </head>
 <body data-ln-debug>
@@ -211,8 +211,8 @@
 		<aside class="app-sidebar" id="demo-sidebar" data-ln-toggle="open">
 			<header>
 				<button data-ln-toggle-for="demo-sidebar" data-ln-toggle-action="close" aria-label="Close sidebar"><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-x"></use></svg></button>
-				<img class="logo logo-dark" src="ln-ashlar-logo-dark.png?v=2" alt="ln-ashlar">
-				<img class="logo logo-light" src="ln-ashlar-logo-light.png?v=2" alt="ln-ashlar">
+				<img class="logo logo-dark" src="ashlar-logo-dark.png?v=2" alt="Ashlar">
+				<img class="logo logo-light" src="ashlar-logo-light.png?v=2" alt="Ashlar">
 				<span class="app-name">ashlar-gui</span>
 				<search aria-label="Filter menu">
 					<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-search"></use></svg>
@@ -308,7 +308,7 @@
 			</main>
 
 			<footer>
-				<small>ashlar-gui v2.6.0</small>
+				<small>ashlar-gui v2.7.0</small>
 			</footer>
 		</aside>
 		<script>
@@ -335,7 +335,7 @@
 					<main class="prose">
 						<p><strong><code>ln-time</code></strong> is applied to semantic HTML5 <code>&lt;time data-ln-time="..." datetime="..."&gt;</code> elements, where <code>datetime</code> contains a Unix timestamp in seconds. On boot and whenever attributes change, it formats the timestamp into a localized string using native browser <code>Intl.DateTimeFormat</code> or <code>Intl.RelativeTimeFormat</code> APIs without external date libraries. When configured for relative display (e.g. <code>data-ln-time="relative"</code>), a shared, single-interval timer periodically updates visible text in place without polling the server.</p>
 
-						<p>In <code>ln-ashlar</code>, this zero-dependency progressive enhancement layer upgrades native HTML <code>&lt;time&gt;</code> elements into timezone-aware, localized date displays.</p>
+						<p>In Ashlar, this zero-dependency progressive enhancement layer upgrades native HTML <code>&lt;time&gt;</code> elements into timezone-aware, localized date displays.</p>
 
 							<div class="alert-box" style="margin: var(--size-md) 0; padding: var(--size-md); background: var(--bg-sunken); border-left: 4px solid var(--color-primary); border-radius: var(--radius-sm);">
 								<h4 style="margin-top: 0; color: var(--color-primary); display: flex; align-items: center; gap: var(--size-xs);">
@@ -700,7 +700,7 @@ el.setAttribute('data-ln-time', 'date');  // switch mode</code></pre>
 		<!-- Footer -->
 		<footer class="app-footer">
 			<span>ashlar-gui &copy; 2026 LiveNetworks</span>
-			<span>ln-ashlar v2.6.0</span>
+			<span>Ashlar v2.7.0</span>
 		</footer>
 		</main>
 	</div><!-- /.app-wrapper -->

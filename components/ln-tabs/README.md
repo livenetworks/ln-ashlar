@@ -9,7 +9,7 @@
 
 ## 1. Philosophy & The Tabs Mindset
 
-In `ln-ashlar`, the core design principle is **orthogonality**. Rather than creating heavy components that mix state, visual presentation, and layout, `ln-tabs` separates them into isolated concerns:
+In Ashlar, the core design principle is **orthogonality**. Rather than creating heavy components that mix state, visual presentation, and layout, `ln-tabs` separates them into isolated concerns:
 
 1. **State & ARIA (JavaScript)**: The `ln-tabs` component (145 lines) only manages the active tab key in the DOM, maps namespace URL hashes, handles optional `localStorage` persistence, and synchronizes ARIA accessibility. It possesses zero visual styles.
 2. **Visual Presentation (CSS)**: Visual layouts, borders, alignments, and active indicator designs are handled in Vanilla CSS. The library ships mixins like `@mixin tabs-nav`, `@mixin tabs-tab`, and `@mixin tabs-panel` to handle this elegantly.
@@ -160,7 +160,7 @@ Use **button triggers** and add `data-ln-persist="key"` to remember the active t
 
 - **Unified Bundle**: Loaded automatically with the main bundle:
   ```html
-  <script src="dist/ln-ashlar.iife.js" defer></script>
+  <script src="dist/ashlar.iife.js" defer></script>
   ```
 - **Standalone IIFE**: For lightweight pages, load the standalone, self-registering IIFE version:
   ```html

@@ -185,8 +185,8 @@ if (-not (Test-Path $LightSourcePath)) {
 # Copy canonical originals
 $sourceDir = Join-Path $repoRoot "assets\brand\source"
 New-Item -ItemType Directory -Path $sourceDir -Force | Out-Null
-Copy-Item -Path $DarkSourcePath -Destination (Join-Path $sourceDir "ln-ashlar-icon-dark-uncropped-1024.png") -Force
-Copy-Item -Path $LightSourcePath -Destination (Join-Path $sourceDir "ln-ashlar-icon-light-uncropped-1024.png") -Force
+Copy-Item -Path $DarkSourcePath -Destination (Join-Path $sourceDir "ashlar-icon-dark-uncropped-1024.png") -Force
+Copy-Item -Path $LightSourcePath -Destination (Join-Path $sourceDir "ashlar-icon-light-uncropped-1024.png") -Force
 Write-Host "Canonical uncropped source images saved to $sourceDir"
 
 $darkRawBmp = [System.Drawing.Bitmap]::FromFile($DarkSourcePath)
@@ -200,8 +200,8 @@ $lightCroppedBmp = Get-TightCroppedSquare -source $lightRawBmp -isDark $false -p
 $darkMaster1024 = Resize-Image -source $darkCroppedBmp -width 1024 -height 1024
 $lightMaster1024 = Resize-Image -source $lightCroppedBmp -width 1024 -height 1024
 
-Save-Png -bitmap $darkMaster1024 -filePath (Join-Path $sourceDir "ln-ashlar-icon-dark-1024.png")
-Save-Png -bitmap $lightMaster1024 -filePath (Join-Path $sourceDir "ln-ashlar-icon-light-1024.png")
+Save-Png -bitmap $darkMaster1024 -filePath (Join-Path $sourceDir "ashlar-icon-dark-1024.png")
+Save-Png -bitmap $lightMaster1024 -filePath (Join-Path $sourceDir "ashlar-icon-light-1024.png")
 
 $sizes = @(16, 32, 48, 64, 128, 180, 192, 256, 512)
 
@@ -261,36 +261,36 @@ foreach ($dir in $targetDirs) {
     Save-Ico -bitmaps @($darkBmps[16], $darkBmps[32], $darkBmps[48]) -outputPath (Join-Path $dir "favicon.ico")
 
     # 4. Brand emblems (dark & light)
-    Save-Png -bitmap $darkBmps[16] -filePath (Join-Path $dir "ln-ashlar-emblem-dark-16.png")
-    Save-Png -bitmap $darkBmps[32] -filePath (Join-Path $dir "ln-ashlar-emblem-dark-32.png")
-    Save-Png -bitmap $darkBmps[64] -filePath (Join-Path $dir "ln-ashlar-emblem-dark-64.png")
-    Save-Png -bitmap $darkBmps[128] -filePath (Join-Path $dir "ln-ashlar-emblem-dark-128.png")
-    Save-Png -bitmap $darkBmps[256] -filePath (Join-Path $dir "ln-ashlar-emblem-dark-256.png")
-    Save-Png -bitmap $darkBmps[256] -filePath (Join-Path $dir "ln-ashlar-emblem-dark.png")
+    Save-Png -bitmap $darkBmps[16] -filePath (Join-Path $dir "ashlar-emblem-dark-16.png")
+    Save-Png -bitmap $darkBmps[32] -filePath (Join-Path $dir "ashlar-emblem-dark-32.png")
+    Save-Png -bitmap $darkBmps[64] -filePath (Join-Path $dir "ashlar-emblem-dark-64.png")
+    Save-Png -bitmap $darkBmps[128] -filePath (Join-Path $dir "ashlar-emblem-dark-128.png")
+    Save-Png -bitmap $darkBmps[256] -filePath (Join-Path $dir "ashlar-emblem-dark-256.png")
+    Save-Png -bitmap $darkBmps[256] -filePath (Join-Path $dir "ashlar-emblem-dark.png")
 
-    Save-Png -bitmap $lightBmps[16] -filePath (Join-Path $dir "ln-ashlar-emblem-light-16.png")
-    Save-Png -bitmap $lightBmps[32] -filePath (Join-Path $dir "ln-ashlar-emblem-light-32.png")
-    Save-Png -bitmap $lightBmps[64] -filePath (Join-Path $dir "ln-ashlar-emblem-light-64.png")
-    Save-Png -bitmap $lightBmps[128] -filePath (Join-Path $dir "ln-ashlar-emblem-light-128.png")
-    Save-Png -bitmap $lightBmps[256] -filePath (Join-Path $dir "ln-ashlar-emblem-light-256.png")
-    Save-Png -bitmap $lightBmps[256] -filePath (Join-Path $dir "ln-ashlar-emblem-light.png")
+    Save-Png -bitmap $lightBmps[16] -filePath (Join-Path $dir "ashlar-emblem-light-16.png")
+    Save-Png -bitmap $lightBmps[32] -filePath (Join-Path $dir "ashlar-emblem-light-32.png")
+    Save-Png -bitmap $lightBmps[64] -filePath (Join-Path $dir "ashlar-emblem-light-64.png")
+    Save-Png -bitmap $lightBmps[128] -filePath (Join-Path $dir "ashlar-emblem-light-128.png")
+    Save-Png -bitmap $lightBmps[256] -filePath (Join-Path $dir "ashlar-emblem-light-256.png")
+    Save-Png -bitmap $lightBmps[256] -filePath (Join-Path $dir "ashlar-emblem-light.png")
 
     # 5. Brand logos (dark & light)
-    Save-Png -bitmap $darkBmps[128] -filePath (Join-Path $dir "ln-ashlar-logo-dark-128.png")
-    Save-Png -bitmap $darkBmps[256] -filePath (Join-Path $dir "ln-ashlar-logo-dark-256.png")
-    Save-Png -bitmap $darkBmps[512] -filePath (Join-Path $dir "ln-ashlar-logo-dark-512.png")
-    Save-Png -bitmap $darkBmps[512] -filePath (Join-Path $dir "ln-ashlar-logo-dark.png")
+    Save-Png -bitmap $darkBmps[128] -filePath (Join-Path $dir "ashlar-logo-dark-128.png")
+    Save-Png -bitmap $darkBmps[256] -filePath (Join-Path $dir "ashlar-logo-dark-256.png")
+    Save-Png -bitmap $darkBmps[512] -filePath (Join-Path $dir "ashlar-logo-dark-512.png")
+    Save-Png -bitmap $darkBmps[512] -filePath (Join-Path $dir "ashlar-logo-dark.png")
 
-    Save-Png -bitmap $lightBmps[128] -filePath (Join-Path $dir "ln-ashlar-logo-light-128.png")
-    Save-Png -bitmap $lightBmps[256] -filePath (Join-Path $dir "ln-ashlar-logo-light-256.png")
-    Save-Png -bitmap $lightBmps[512] -filePath (Join-Path $dir "ln-ashlar-logo-light-512.png")
-    Save-Png -bitmap $lightBmps[512] -filePath (Join-Path $dir "ln-ashlar-logo-light.png")
+    Save-Png -bitmap $lightBmps[128] -filePath (Join-Path $dir "ashlar-logo-light-128.png")
+    Save-Png -bitmap $lightBmps[256] -filePath (Join-Path $dir "ashlar-logo-light-256.png")
+    Save-Png -bitmap $lightBmps[512] -filePath (Join-Path $dir "ashlar-logo-light-512.png")
+    Save-Png -bitmap $lightBmps[512] -filePath (Join-Path $dir "ashlar-logo-light.png")
 }
 
 # Deploy to repo root
 Write-Host "Deploying to repository root..."
-Save-Png -bitmap $darkBmps[512] -filePath (Join-Path $repoRoot "ln-ashlar-logo-dark.png")
-Save-Png -bitmap $lightBmps[512] -filePath (Join-Path $repoRoot "ln-ashlar-logo-light.png")
+Save-Png -bitmap $darkBmps[512] -filePath (Join-Path $repoRoot "ashlar-logo-dark.png")
+Save-Png -bitmap $lightBmps[512] -filePath (Join-Path $repoRoot "ashlar-logo-light.png")
 Save-Png -bitmap $darkBmps[32] -filePath (Join-Path $repoRoot "favicon.png")
 Save-Ico -bitmaps @($darkBmps[16], $darkBmps[32], $darkBmps[48]) -outputPath (Join-Path $repoRoot "favicon.ico")
 
@@ -305,9 +305,9 @@ Write-Host "Deploying to demo/admin..."
 $demoAdminDir = Join-Path $repoRoot "demo\admin"
 Save-Png -bitmap $darkBmps[32] -filePath (Join-Path $demoAdminDir "favicon.png")
 Save-Ico -bitmaps @($darkBmps[16], $darkBmps[32], $darkBmps[48]) -outputPath (Join-Path $demoAdminDir "favicon.ico")
-Save-Png -bitmap $darkBmps[256] -filePath (Join-Path $demoAdminDir "ln-ashlar-logo-dark.png")
-Save-Png -bitmap $lightBmps[256] -filePath (Join-Path $demoAdminDir "ln-ashlar-logo-light.png")
-Save-Png -bitmap $darkBmps[256] -filePath (Join-Path $demoAdminDir "ln-ashlar-logo.png")
+Save-Png -bitmap $darkBmps[256] -filePath (Join-Path $demoAdminDir "ashlar-logo-dark.png")
+Save-Png -bitmap $lightBmps[256] -filePath (Join-Path $demoAdminDir "ashlar-logo-light.png")
+Save-Png -bitmap $darkBmps[256] -filePath (Join-Path $demoAdminDir "ashlar-logo.png")
 
 # Cleanup bitmaps
 foreach ($k in $darkBmps.Keys) {

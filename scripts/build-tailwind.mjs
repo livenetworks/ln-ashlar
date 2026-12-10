@@ -17,18 +17,18 @@ const twBin = process.platform === 'win32'
 	? join(REPO_ROOT, 'node_modules/.bin/tailwindcss.cmd')
 	: join(REPO_ROOT, 'node_modules/.bin/tailwindcss');
 
-execSync(`"${twBin}" -i theme/tailwind/entry.css -o dist/ln-ashlar-tailwind.css --minify`, {
+execSync(`"${twBin}" -i theme/tailwind/entry.css -o dist/ashlar-tailwind.css --minify`, {
 	stdio: 'inherit',
 	cwd: REPO_ROOT
 });
 
-const builtFile = join(distDir, 'ln-ashlar-tailwind.css');
+const builtFile = join(distDir, 'ashlar-tailwind.css');
 if (existsSync(builtFile)) {
-	copyFileSync(builtFile, join(demoDistDir, 'ln-ashlar-tailwind.css'));
+	copyFileSync(builtFile, join(demoDistDir, 'ashlar-tailwind.css'));
 	copyFileSync(builtFile, join(adminDistDir, 'admin-tailwind.css'));
 	const bytes = statSync(builtFile).size;
 	console.log(`✓ Tailwind v4 bundle built & mirrored (${(bytes / 1024).toFixed(1)} KB)`);
 } else {
-	console.error('❌ Failed to find dist/ln-ashlar-tailwind.css after build.');
+	console.error('❌ Failed to find dist/ashlar-tailwind.css after build.');
 	process.exit(1);
 }

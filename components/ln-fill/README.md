@@ -182,7 +182,7 @@ Decision rule:
 
 - **Unified Bundle** — loaded automatically with the main bundle:
   ```html
-  <script src="dist/ln-ashlar.iife.js" defer></script>
+  <script src="dist/ashlar.iife.js" defer></script>
   ```
 - **Standalone IIFE** — for lightweight pages:
   ```html

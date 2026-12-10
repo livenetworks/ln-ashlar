@@ -8,7 +8,7 @@
 
 ## 1. Philosophy & Mindset
 
-In `ln-ashlar`, the core design principle is **orthogonality**. Rather than creating a heavy component that bundles state, positioning algorithms, LIFO click stacks, and styles, `ln-popover` splits them cleanly:
+In Ashlar, the core design principle is **orthogonality**. Rather than creating a heavy component that bundles state, positioning algorithms, LIFO click stacks, and styles, `ln-popover` splits them cleanly:
 
 1. **State & Positioning (JavaScript + native Popover API)**: The `ln-popover` script handles binary `open` / `closed` states in the DOM, bridged to the native Popover API (`popover="manual"`, `showPopover()`/`hidePopover()`) purely for top-layer rendering — no ancestor `overflow`/`z-index` can clip or bury it. Because `manual` mode has no native light-dismiss, the script still owns 100% of the behavior: viewport-boundary flip placement, keyboard focus save/restore, and the LIFO (Last-In, First-Out) ESC dismissal stack.
 2. **Visual Presentation (CSS)**: Visual layouts, background shadows, and borders are handled in Vanilla CSS. The library ships a premium `@mixin popover` to style popover cards.
@@ -117,7 +117,7 @@ Opening B from inside A leaves A open. Pressing `ESC` once closes B first, and t
 
 - **Unified Bundle**: Loaded automatically with the main bundle:
   ```html
-  <script src="dist/ln-ashlar.iife.js" defer></script>
+  <script src="dist/ashlar.iife.js" defer></script>
   ```
 - **Standalone IIFE**: For lightweight pages, load the standalone, self-registering IIFE version:
   ```html

@@ -1,7 +1,7 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
-	"title": "ln-ashlar Declarative Attributes Schema Catalog",
-	"description": "Machine-readable JSON schema catalog of all real data-ln-* attributes across ln-ashlar components for AI models.",
+	"title": "Ashlar Declarative Attributes Schema Catalog",
+	"description": "Machine-readable JSON schema catalog of all real data-ln-* attributes across Ashlar components for AI models.",
 	"components": {
 		"ln-core": {
 			"element": {

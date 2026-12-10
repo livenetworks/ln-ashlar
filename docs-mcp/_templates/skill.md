@@ -28,7 +28,7 @@ not implementation reference. Conventions:
   Anti-pattern lists are encouraged.
 - **Standalone.** Skills are library-agnostic — naming a concrete component,
   attribute, event, mixin, or source path of any library is forbidden. Rules
-  must hold outside ln-ashlar. No aspirational markers — a rule is stated
+  must hold outside Ashlar. No aspirational markers — a rule is stated
   normatively or not at all.
 - `domain:` is `frontend` | `backend` | `process` (absent = `frontend`).
 - `context` is not frontmatter — it is the subfolder the file lives in

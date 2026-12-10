@@ -1,4 +1,4 @@
-<!-- ln-page: title="Diagnostics & Linter — ln-ashlar" h1="Diagnostics (DOM Linter)" -->
+<!-- ln-page: title="Diagnostics & Linter — Ashlar" h1="Diagnostics (DOM Linter)" -->
 
 <!-- Overview -->
 <section class="section-card">
@@ -9,7 +9,7 @@
 
 		<div class="alert warning" style="margin-block-start: var(--size-md);">
 			<h5>Development-Only Warning</h5>
-			<p>These warnings are powered by the <code>ln-ashlar-dev.css</code> stylesheet. In production environments, this stylesheet is excluded, guaranteeing zero layout overrides and zero performance penalty.</p>
+			<p>These warnings are powered by the <code>ashlar-dev.css</code> stylesheet. In production environments, this stylesheet is excluded, guaranteeing zero layout overrides and zero performance penalty.</p>
 		</div>
 	</main>
 </section>
@@ -76,7 +76,7 @@
 	</header>
 	<main>
 		<!-- ERROR: img has no alt attribute -->
-		<img src="ln-ashlar-logo.png">
+		<img src="ashlar-logo.png">
 	</main>
 	<script type="text/plain" data-demo-scss>
 // Replaced elements can't show ::after labels, so this uses dev-replaced-error:
@@ -167,7 +167,7 @@ abbr:not([title]) {
 <section class="section-card">
 	<header>
 		<h3>Writing Your Own Diagnostic Rules</h3>
-		<p>You can easily extend the linter by writing your own CSS selectors in <code>scss/ln-ashlar-dev.scss</code> and using the shared DRY mixins.</p>
+		<p>You can easily extend the linter by writing your own CSS selectors in <code>theme/ashlar-dev.scss</code> and using the shared DRY mixins.</p>
 	</header>
 	<main class="prose">
 		<p>The system provides two shared mixins in <code>config/mixins/_diagnostics.scss</code>:</p>

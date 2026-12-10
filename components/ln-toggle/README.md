@@ -8,7 +8,7 @@
 
 ## 1. Philosophy & The Primitive Mindset
 
-In `ln-ashlar`, the core design principle is **orthogonality**. Rather than creating heavy components that mix state, visual presentation, and layout, we separate them into isolated concerns:
+In Ashlar, the core design principle is **orthogonality**. Rather than creating heavy components that mix state, visual presentation, and layout, we separate them into isolated concerns:
 
 1. **The State Machine (JavaScript)**: The `ln-toggle` component (145 lines) only manages binary `open` / `close` state in the DOM and synchronizes ARIA accessibility. It does not own animations or visual geometries.
 2. **The Visual Presentation (CSS)**: Visual transitions are handled in Vanilla CSS. The component synchronizes the `.open` class and `[data-ln-toggle="open"]` on the panel. CSS reads these selectors and runs transitions (e.g. height collapse or sliding drawers).
@@ -124,7 +124,7 @@ Combine the alert card with `data-ln-persist` so that once the user closes the a
 
 - **Unified Bundle**: Loaded automatically with the main bundle:
   ```html
-  <script src="dist/ln-ashlar.iife.js" defer></script>
+  <script src="dist/ashlar.iife.js" defer></script>
   ```
 - **Standalone IIFE**: For lightweight pages, load the standalone, self-registering IIFE version:
   ```html

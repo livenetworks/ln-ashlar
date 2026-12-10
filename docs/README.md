@@ -1,4 +1,4 @@
-# ln-ashlar Documentation
+# Ashlar Documentation
 
 Unified frontend library — SCSS CSS framework + vanilla JS components.
 
@@ -28,7 +28,7 @@ Unified frontend library — SCSS CSS framework + vanilla JS components.
 | Layout | `theme/config/mixins/_layout.scss` | [layout.md](../docs-mcp/css/layout.md) |
 | Mixins Reference | `theme/config/mixins/` | [mixins.md](../docs-mcp/css/mixins.md) |
 | Icons (CSS) | `theme/config/_icons.scss` | [../components/ln-icon/README.md](../components/ln-icon/README.md) |
-| Container Queries | — | [ln-ashlar-container-queries.md](ln-ashlar-container-queries.md) |
+| Container Queries | — | [ashlar-container-queries.md](ashlar-container-queries.md) |
 
 **Components** (alphabetical)
 
@@ -114,7 +114,7 @@ Each component ships one file — usage guide plus architecture reference
 | Component Coding Standards (Two-Tier Model) | [architecture/component-coding-standards.md](architecture/component-coding-standards.md) |
 | JS Component Patterns | [architecture/component-guide.md](architecture/component-guide.md) |
 | Reactive Architecture | [reactive.md](reactive.md) |
-| Container Queries | [ln-ashlar-container-queries.md](ln-ashlar-container-queries.md) |
+| Container Queries | [ashlar-container-queries.md](ashlar-container-queries.md) |
 | Core Component & Styling Specs | [architecture/reference.md](architecture/reference.md) |
 | Security Architecture & Best Practices | [architecture/security.md](architecture/security.md) |
 | Dev Diagnostics & DOM Linter | [architecture/diagnostics.md](architecture/diagnostics.md) |

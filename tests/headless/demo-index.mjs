@@ -1,6 +1,6 @@
 import { run, assert } from './_harness.mjs';
 
-// demo/index.html — STATIC page. It loads only dist/ln-ashlar.css and index.css: no script tag,
+// demo/index.html — STATIC page. It loads only dist/ashlar.css and index.css: no script tag,
 // no data-ln-* attribute, nothing mounts. Smoke test: loads, hub structure, every card link
 // resolves (HTTP 200 fetched from the page), zero uncaught page errors.
 //
@@ -36,8 +36,8 @@ run('demo/index.html', async ({ page }) => {
 		page.on('response', r => loaded.push(r));
 		const res = await page.goto(PAGE_URL, { waitUntil: 'load' });
 		assert(res.status() === 200, `page responds 200 at ${PAGE_URL}`);
-		assert((await page.title()) === 'ln-ashlar — Demos', 'document title matches source');
-		assert(loaded.some(r => r.url().endsWith('/dist/ln-ashlar.css') && r.status() === 200), 'dist/ln-ashlar.css loaded with 200');
+		assert((await page.title()) === 'Ashlar — Demos', 'document title matches source');
+		assert(loaded.some(r => r.url().endsWith('/dist/ashlar.css') && r.status() === 200), 'dist/ashlar.css loaded with 200');
 		assert(loaded.some(r => r.url().endsWith('/index.css') && r.status() === 200), 'index.css loaded with 200');
 		const scripts = await page.evaluate(() => document.querySelectorAll('script').length);
 		assert(scripts === 0, 'static page: no <script> element');
@@ -47,12 +47,12 @@ run('demo/index.html', async ({ page }) => {
 
 	await section('Structure', async () => {
 		const h1 = await page.evaluate(() => document.querySelector('.container > header h1')?.textContent.trim());
-		assert(h1 === 'ln-ashlar Demos', `header h1 "ln-ashlar Demos", got ${h1}`);
+		assert(h1 === 'Ashlar Demos', `header h1 "Ashlar Demos", got ${h1}`);
 		const logo = await page.evaluate(() => {
 			const img = document.querySelector('header .brand-logo img');
 			return img ? { alt: img.alt, ok: img.complete && img.naturalWidth > 0 } : null;
 		});
-		assert(logo && logo.alt === 'ln-ashlar logo' && logo.ok, 'logo <img alt="ln-ashlar logo"> decoded');
+		assert(logo && logo.alt === 'Ashlar logo' && logo.ok, 'logo <img alt="Ashlar logo"> decoded');
 
 		const cards = await page.evaluate(() => Array.from(document.querySelectorAll('main.demo-grid > a.demo-card')).map(a => ({
 			href: a.getAttribute('href'),

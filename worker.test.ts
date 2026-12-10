@@ -24,7 +24,7 @@ function createMockEnv(files: Record<string, string>): WorkerEnv {
 }
 
 const MOCK_ENV = createMockEnv({
-	'/index.html': '<h1>ln-ashlar Demos</h1>',
+	'/index.html': '<h1>Ashlar Demos</h1>',
 	'/spa/index.html': '<h1>DocuFlow SPA</h1>',
 	'/docuflow/index.html': '<h1>DocuFlow Admin</h1>',
 	'/admin/data/documents.json': JSON.stringify({

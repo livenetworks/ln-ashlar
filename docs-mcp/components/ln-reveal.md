@@ -60,7 +60,7 @@ Source: [`components/ln-reveal/src/ln-reveal.js`](../../components/ln-reveal/src
 
 ## 4. CSS Styling & Behavioral Concept
 
-`components/ln-reveal/ln-reveal.scss` (in `ln-ashlar-core`):
+`components/ln-reveal/ln-reveal.scss` (in `ashlar-core`):
 
 ```scss
 @media (prefers-reduced-motion: no-preference) {

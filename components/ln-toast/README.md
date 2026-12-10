@@ -8,7 +8,7 @@
 
 ## 1. Philosophy & The Toast Mindset
 
-In `ln-ashlar`, the core design principle is **decoupling**. Toasts are a pure application-level service.
+In Ashlar, the core design principle is **decoupling**. Toasts are a pure application-level service.
 
 1. **Zero-Markup Dispatch (JavaScript)**: Components and pages never import toast files or call imperative layout methods directly. To show a notification, any script or controller simply dispatches an `ln-toast:enqueue` event to the global `window` object.
 2. **Central Coordination (The Service)**: A single viewport container (`[data-ln-toast]`) listens for these window-level events, builds card elements dynamically from templates, coordinates automatic 6-second exit timers, pauses timers on mouse hover, and destroys elements after animations.
@@ -155,7 +155,7 @@ not found')` at clone time, no silent fallback.
 
 - **Unified Bundle**: Loaded automatically with the main bundle:
   ```html
-  <script src="dist/ln-ashlar.iife.js" defer></script>
+  <script src="dist/ashlar.iife.js" defer></script>
   ```
 - **Standalone IIFE**: For lightweight pages, load the standalone, self-registering IIFE version:
   ```html

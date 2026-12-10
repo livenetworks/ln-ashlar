@@ -130,7 +130,7 @@ This component can be loaded either as part of the unified Ashlar bundle or as a
 ### 1. In-Bundle (Standard Integration)
 Include the main Ashlar bundle in your HTML. This bundle registers all Ashlar components, including `ln-circular-progress`:
 ```html
-<script src="dist/ln-ashlar.iife.js" defer></script>
+<script src="dist/ashlar.iife.js" defer></script>
 ```
 
 ### 2. Standalone (Zero-Dependency IIFE)

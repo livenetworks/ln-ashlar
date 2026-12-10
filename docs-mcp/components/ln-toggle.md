@@ -19,7 +19,7 @@ tags: [collapsible, state, accessibility, persistent]
 
 ## 1. Core Behavior & Responsibility
 
-The `ln-toggle` component serves as the smallest reactive state machine in `ln-ashlar`. Its sole responsibility is managing binary (`open` / `close`) states in the DOM and synchronizing accessibility indicators.
+The `ln-toggle` component serves as the smallest reactive state machine in Ashlar. Its sole responsibility is managing binary (`open` / `close`) states in the DOM and synchronizing accessibility indicators.
 
 The JavaScript source is located at [ln-toggle.js](../../components/ln-toggle/src/ln-toggle.js).
 

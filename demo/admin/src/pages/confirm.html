@@ -1,4 +1,4 @@
-<!-- ln-page: title="Confirm — ln-ashlar" h1="Confirm" -->
+<!-- ln-page: title="Confirm — Ashlar" h1="Confirm" -->
 
 					<!-- Overview / philosophy -->
 					<section class="section-card">
@@ -6,7 +6,7 @@
 						<main class="prose">
 							<p><strong><code>ln-confirm</code></strong> is applied directly to action controls via <code>&lt;button data-ln-confirm&gt;</code> or <code>&lt;a data-ln-confirm&gt;</code>. On the first click, it intercepts the event via <code>e.preventDefault()</code>, transitions the control to <code>data-ln-confirm-state="confirming"</code>, reveals the armed confirmation prompt (or activates <code>[data-ln-confirm-active]</code>), and starts an auto-revert timer. If the user clicks a second time before timeout, it releases the native platform event—allowing the form to submit, link to navigate, or AJAX handler to execute naturally—while reverting to idle if the timer expires.</p>
 
-							<p>In <code>ln-ashlar</code>, this serves as an in-place interaction gate for single-element, low-impact actions, avoiding disruptive modals or blocking browser dialogue windows.</p>
+							<p>In Ashlar, this serves as an in-place interaction gate for single-element, low-impact actions, avoiding disruptive modals or blocking browser dialogue windows.</p>
 
 							<div class="alert-box" style="margin: var(--size-md) 0; padding: var(--size-md); background: var(--bg-sunken); border-left: 4px solid var(--color-primary); border-radius: var(--radius-sm);">
 								<h4 style="margin-top: 0; color: var(--color-primary); display: flex; align-items: center; gap: var(--size-xs);">
@@ -213,7 +213,7 @@ button[data-ln-confirm-timeout] {
 									Clear server cache
 								</button>
 							</div>
-							<p><strong>Listener attachment order matters.</strong> <code>stopImmediatePropagation</code> only blocks listeners on the SAME element that have not yet run. <code>ln-confirm</code> attaches at construction time (typically <code>DOMContentLoaded</code> or shortly after); listeners attached BEFORE then will fire on the first click too. In normal flow this is rarely an issue because ln-ashlar loads early.</p>
+							<p><strong>Listener attachment order matters.</strong> <code>stopImmediatePropagation</code> only blocks listeners on the SAME element that have not yet run. <code>ln-confirm</code> attaches at construction time (typically <code>DOMContentLoaded</code> or shortly after); listeners attached BEFORE then will fire on the first click too. In normal flow this is rarely an issue because Ashlar loads early.</p>
 						</main>
 						<script type="text/plain" data-demo-scss>
 // Semantic AJAX destructive buttons:

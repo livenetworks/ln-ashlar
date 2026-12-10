@@ -1,6 +1,6 @@
 # 🧪 Headless Testing & Performance Benchmark Suite
 
-This directory contains the headless Puppeteer automated testing, visual regression, and performance benchmarking infrastructure for `ln-ashlar`, comparing **Ashlar SCSS** and **Tailwind CSS v4** across all 67 demo admin pages.
+This directory contains the headless Puppeteer automated testing, visual regression, and performance benchmarking infrastructure for Ashlar, comparing **Ashlar SCSS** and **Tailwind CSS v4** across all 67 demo admin pages.
 
 ---
 

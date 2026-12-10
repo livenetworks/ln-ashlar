@@ -3,7 +3,7 @@ name: ln-core
 classification: service
 status: stable
 domain: frontend
-summary: Shared utility primitives, DOM binding engines, template cloning, and component initialization helpers for ln-ashlar.
+summary: Shared utility primitives, DOM binding engines, template cloning, and component initialization helpers for Ashlar.
 source: components/ln-core/index.js
 tags: [core, helpers, dom-binding, templates, service]
 ---
@@ -16,7 +16,7 @@ tags: [core, helpers, dom-binding, templates, service]
 
 ## 1. Core Behavior & Responsibility
 
-`ln-core` serves as the base layer of the `ln-ashlar` architecture. It exports common DOM utilities, template rendering functions, event dispatchers, form serialization, component registration, dictionary builders, and reactive state management primitives.
+`ln-core` serves as the base layer of the Ashlar architecture. It exports common DOM utilities, template rendering functions, event dispatchers, form serialization, component registration, dictionary builders, and reactive state management primitives.
 
 The JavaScript source is entry-pointed at [index.js](../../components/ln-core/index.js) and implemented across modular sub-files in [components/ln-core/](../../components/ln-core/).
 

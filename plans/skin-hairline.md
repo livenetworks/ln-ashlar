@@ -7,7 +7,7 @@ Flat, quiet, fast structural skin. Token rebinds only, in one new block in
 ## Findings that shape the plan (all verified against source)
 
 - Cascade order: `[data-skin]` (0,1,0) ties with `_tokens.scss` `:root` (0,1,0)
-  for `--transition-*` / `--easing-spring`. `theme/ln-ashlar-theme.scss`,
+  for `--transition-*` / `--easing-spring`. `theme/ashlar-theme.scss`,
   `-landing.scss`, `-relaxed.scss` all `@use 'config/tokens'` before
   `'config/theme'`, so the skin wins by source order. (Outline's shadow rebinds
   do not prove this: the shadow defaults live in `:where()`.) Acceptance step 7
@@ -34,7 +34,7 @@ Flat, quiet, fast structural skin. Token rebinds only, in one new block in
 ## Files touched
 
 1. `theme/config/_theme.scss` (activation comment + new block)
-2. `theme/ln-ashlar-landing.scss` (comment line 9)
+2. `theme/ashlar-landing.scss` (comment line 9)
 3. `demo/admin/src/shell.html` (valid lists x2 + picker button)
 4. `demo/admin/src/scss/_theme-picker.scss` (swatch + active checkmark)
 5. `PRESENTATION-DOCTRINE.md` (line 36)
@@ -46,7 +46,7 @@ Flat, quiet, fast structural skin. Token rebinds only, in one new block in
 
 ### Context
 
-ln-ashlar has orthogonal activation axes. `data-skin` is the structural axis;
+Ashlar has orthogonal activation axes. `data-skin` is the structural axis;
 today `glass` and `outline` exist as blocks at the end of
 `theme/config/_theme.scss`. You are adding a third skin, `hairline`: flat (no
 elevation shadows), quiet (default borders untouched), fast (shorter
@@ -75,7 +75,7 @@ a few docs that enumerate skins must list it.
 - `demo/admin/src/shell.html` lines 23-29, 150-160, 373-411.
 - `demo/admin/src/scss/_theme-picker.scss` lines 10-18 and 73-95.
 
-### What ln-ashlar already provides (do not rewrite)
+### What Ashlar already provides (do not rewrite)
 
 Default borders (`--border-subtle`), solid primary buttons, all radii, all
 type and density tokens, `--shadow-inner` (recessed tracks), the
@@ -129,7 +129,7 @@ by one blank line:
 Acceptance: block present once, after the outline block, no other property
 names than those listed (13 declarations).
 
-**Step 3. `theme/ln-ashlar-landing.scss` (1 file, 1 edit).**
+**Step 3. `theme/ashlar-landing.scss` (1 file, 1 edit).**
 Line 9: `//   data-skin  (default, glass, soft, outline)` becomes
 `//   data-skin  (default, glass, soft, outline, hairline)`.
 
@@ -199,9 +199,9 @@ Acceptance: `grep -n hairline` on each of the three files returns the one line.
 1. `npm run build` (required: compiled demo pages are committed; deploy is
    pull-only). It must exit 0.
 2. Order check, so the skin wins the (0,1,0) tie:
-   `grep -bo 'transition-base:[^;}]*' demo/dist/ln-ashlar-theme.css`
+   `grep -bo 'transition-base:[^;}]*' demo/dist/ashlar-theme.css`
    The `0.15s`/`.15s` hairline entry must have a LARGER byte offset than the
-   `0.25s`/`.25s` `:root` entry. Repeat for `demo/dist/ln-ashlar.css`.
+   `0.25s`/`.25s` `:root` entry. Repeat for `demo/dist/ashlar.css`.
 3. Positive: `grep -L 'data-demo-skin="hairline"' demo/admin/*.html` lists only
    pages that do not carry the shell (expected: none of the 73 shell pages).
    `grep -c "'glass', 'outline', 'hairline'" demo/admin/index.html` returns 2.

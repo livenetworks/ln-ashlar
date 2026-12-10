@@ -9789,7 +9789,7 @@ function Rn(t) {
     return f.getAttribute("data-ln-api-path") || f.getAttribute("data-ln-api-endpoint") || "";
   }
   const p = {
-    "data-ln-api-connector": { type: "marker", description: "Mounts API connector bridging REST backend and ln-ashlar data coordinators" },
+    "data-ln-api-connector": { type: "marker", description: "Mounts API connector bridging REST backend and Ashlar data coordinators" },
     "data-ln-api-base-url": { prop: "baseUrl", read: V, type: "string", fallback: "", effect: c, description: "Base URL endpoint for API requests" },
     "data-ln-api-path": { prop: "path", read: m, type: "string", fallback: "", effect: c, description: "Resource path appended to base URL" },
     "data-ln-api-endpoint": { read: m, type: "string", fallback: "", effect: c, description: "Alias for data-ln-api-path" },
@@ -10062,7 +10062,7 @@ function Rn(t) {
     r && r.refreshConfig();
   }
   const m = {
-    "data-ln-couchdb-connector": { type: "marker", description: "Mounts CouchDB/PouchDB connector bridging database and ln-ashlar data coordinators" },
+    "data-ln-couchdb-connector": { type: "marker", description: "Mounts CouchDB/PouchDB connector bridging database and Ashlar data coordinators" },
     "data-ln-couchdb-url": { prop: "url", read: V, type: "string", fallback: "", effect: c, description: "CouchDB server base endpoint URL" },
     "data-ln-couchdb-db": { prop: "db", read: V, type: "string", fallback: "", effect: c, description: "Target CouchDB database name" },
     "data-ln-couchdb-auth": { prop: "auth", read: V, type: "string", fallback: "", effect: c, description: "Authentication credentials for CouchDB requests" },

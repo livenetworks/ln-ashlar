@@ -1,6 +1,6 @@
 # Data Store & Coordinator Architecture Reference
 
-This document outlines the core architecture of the 3-Tier Local-First Data Layer in `ln-ashlar`. It defines how data storage, transport, and schema mapping are decoupled and orchestrated using the **`ln-ashlar` Coordinator Doctrine**. For a comprehensive guide on what coordinators are and how they operate across the entire library, see the [Coordinator Doctrine Reference](coordinator.md).
+This document outlines the core architecture of the 3-Tier Local-First Data Layer in Ashlar. It defines how data storage, transport, and schema mapping are decoupled and orchestrated using the **Ashlar Coordinator Doctrine**. For a comprehensive guide on what coordinators are and how they operate across the entire library, see the [Coordinator Doctrine Reference](coordinator.md).
 
 In this model, a parent **Data Coordinator Component (`data-ln-data-coordinator`)** wraps its child components—a pure **Storage Cache (`data-ln-data-store`, optional)** and a **Transport Gateway (`data-ln-*-connector`)**—and coordinates the entire data lifecycle with whichever of them are present.
 
@@ -106,7 +106,7 @@ flowchart TD
 All transport-specific connection properties (base URLs, endpoints, and path configs) are kept strictly inside the **Transport child component**, completely removing connectivity configuration from the parent Coordinator.
 
 > [!WARNING]
-> **Credential Safety**: Never hardcode credentials, session tokens, or authentication headers inside HTML attributes. `ln-ashlar` transport components are designed to use secure, browser-managed HttpOnly session cookies (by implicitly sending `credentials: 'same-origin'`). Alternatively, use a secure Same-Origin backend API Proxy Gateway. See [Security Architecture & Best Practices](security.md) for full context.
+> **Credential Safety**: Never hardcode credentials, session tokens, or authentication headers inside HTML attributes. Ashlar transport components are designed to use secure, browser-managed HttpOnly session cookies (by implicitly sending `credentials: 'same-origin'`). Alternatively, use a secure Same-Origin backend API Proxy Gateway. See [Security Architecture & Best Practices](security.md) for full context.
 
 ### Scenario A: REST API Resource Coordinator
 ```html

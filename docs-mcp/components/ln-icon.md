@@ -51,7 +51,7 @@ Used for company logos or custom multi-colored SVGs loaded via a custom CDN conf
 
 ```html
 <script>
-  // Set custom CDN before loading ln-ashlar
+  // Set custom CDN before loading Ashlar
   window.LN_ICON_CUSTOM_CDN = "https://cdn.mycompany.com/assets/icons";
 </script>
 

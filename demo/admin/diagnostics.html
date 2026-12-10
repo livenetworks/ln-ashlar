@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Diagnostics & Linter — ln-ashlar</title>
+	<title>Diagnostics & Linter — Ashlar</title>
 	<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 	<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-dark-32x32.png?v=2" media="(prefers-color-scheme: dark)">
 	<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-dark-16x16.png?v=2" media="(prefers-color-scheme: dark)">
@@ -44,9 +44,9 @@
 	(function () {
 		var KEY = 'ln-demo-engine';
 		var HREF = {
-			ashlar: 'dist/admin.css?v=2.6.0',
-			tailwind: 'dist/admin-tailwind.css?v=2.6.0',
-			relaxed: 'dist/admin-relaxed.css?v=2.6.0'
+			ashlar: 'dist/admin.css?v=2.7.0',
+			tailwind: 'dist/admin-tailwind.css?v=2.7.0',
+			relaxed: 'dist/admin-relaxed.css?v=2.7.0'
 		};
 		var root = document.documentElement;
 		var engine = 'ashlar';
@@ -99,9 +99,9 @@
 		document.addEventListener('DOMContentLoaded', markActive);
 	})();
 	</script>
-	<link rel="stylesheet" href="../themes/enterprise-edge.css?v=2.6.0">
-	<link rel="stylesheet" href="../dist/ln-ashlar-dev.css?v=2.6.0">
-		<script src="../dist/ln-ashlar.iife.js" defer></script>
+	<link rel="stylesheet" href="../themes/enterprise-edge.css?v=2.7.0">
+	<link rel="stylesheet" href="../dist/ashlar-dev.css?v=2.7.0">
+		<script src="../dist/ashlar.iife.js" defer></script>
 	<script src="dist/demo.js" defer></script>
 </head>
 <body data-ln-debug>
@@ -211,8 +211,8 @@
 		<aside class="app-sidebar" id="demo-sidebar" data-ln-toggle="open">
 			<header>
 				<button data-ln-toggle-for="demo-sidebar" data-ln-toggle-action="close" aria-label="Close sidebar"><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-x"></use></svg></button>
-				<img class="logo logo-dark" src="ln-ashlar-logo-dark.png?v=2" alt="ln-ashlar">
-				<img class="logo logo-light" src="ln-ashlar-logo-light.png?v=2" alt="ln-ashlar">
+				<img class="logo logo-dark" src="ashlar-logo-dark.png?v=2" alt="Ashlar">
+				<img class="logo logo-light" src="ashlar-logo-light.png?v=2" alt="Ashlar">
 				<span class="app-name">ashlar-gui</span>
 				<search aria-label="Filter menu">
 					<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-search"></use></svg>
@@ -308,7 +308,7 @@
 			</main>
 
 			<footer>
-				<small>ashlar-gui v2.6.0</small>
+				<small>ashlar-gui v2.7.0</small>
 			</footer>
 		</aside>
 		<script>
@@ -338,7 +338,7 @@
 
 		<div class="alert warning" style="margin-block-start: var(--size-md);">
 			<h5>Development-Only Warning</h5>
-			<p>These warnings are powered by the <code>ln-ashlar-dev.css</code> stylesheet. In production environments, this stylesheet is excluded, guaranteeing zero layout overrides and zero performance penalty.</p>
+			<p>These warnings are powered by the <code>ashlar-dev.css</code> stylesheet. In production environments, this stylesheet is excluded, guaranteeing zero layout overrides and zero performance penalty.</p>
 		</div>
 	</main>
 </section>
@@ -405,7 +405,7 @@
 	</header>
 	<main>
 		<!-- ERROR: img has no alt attribute -->
-		<img src="ln-ashlar-logo.png">
+		<img src="ashlar-logo.png">
 	</main>
 	<script type="text/plain" data-demo-scss>
 // Replaced elements can't show ::after labels, so this uses dev-replaced-error:
@@ -496,7 +496,7 @@ abbr:not([title]) {
 <section class="section-card">
 	<header>
 		<h3>Writing Your Own Diagnostic Rules</h3>
-		<p>You can easily extend the linter by writing your own CSS selectors in <code>scss/ln-ashlar-dev.scss</code> and using the shared DRY mixins.</p>
+		<p>You can easily extend the linter by writing your own CSS selectors in <code>theme/ashlar-dev.scss</code> and using the shared DRY mixins.</p>
 	</header>
 	<main class="prose">
 		<p>The system provides two shared mixins in <code>config/mixins/_diagnostics.scss</code>:</p>
@@ -518,7 +518,7 @@ abbr:not([title]) {
 		<!-- Footer -->
 		<footer class="app-footer">
 			<span>ashlar-gui &copy; 2026 LiveNetworks</span>
-			<span>ln-ashlar v2.6.0</span>
+			<span>Ashlar v2.7.0</span>
 		</footer>
 		</main>
 	</div><!-- /.app-wrapper -->

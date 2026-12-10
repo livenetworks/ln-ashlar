@@ -16,7 +16,7 @@ tags: [helpers, dom, forms, templates, serialization, registration, service]
 
 ## 1. Core Behavior & Responsibility
 
-`ln-helpers` implements the core DOM utility functions, component registration pipeline, form processing tools, and template engines used across all `ln-ashlar` components and project coordinators.
+`ln-helpers` implements the core DOM utility functions, component registration pipeline, form processing tools, and template engines used across all Ashlar components and project coordinators.
 
 The JavaScript source is located at [helpers.js](../../components/ln-core/helpers.js) (named barrel re-exporting modular domain sub-files: `events.js`, `dom.js`, `form.js`, `http.js`, `locale.js`, `template.js`, `lifecycle.js`).
 

@@ -17,7 +17,7 @@ tags: [debug, diagnostics, verifier, contracts, linter, dev-tooling]
 
 ## 1. Core Behavior & Responsibility
 
-`ln-debug` provides runtime developer diagnostics, cross-element contract verification, and visual HTML linting for `ln-ashlar`. It fulfills four primary functions:
+`ln-debug` provides runtime developer diagnostics, cross-element contract verification, and visual HTML linting for Ashlar. It fulfills four primary functions:
 
 1. **Global Warning Suppressor / Filter:** Intercepts console warnings prefixed with `[ln-` or `[lnCore`. By default, these warnings are suppressed to keep production browser logs clean. When `data-ln-debug` is placed on `<body>`, warnings are logged to the console. When placed on a nested container, warnings and event logs are strictly scoped to that container's subtree.
 2. **Generic Cross-Reference Contract Verifier:**
@@ -26,14 +26,14 @@ tags: [debug, diagnostics, verifier, contracts, linter, dev-tooling]
    - **Store Uniqueness:** Flags duplicate `[data-ln-data-store]` instances with identical names.
    - **Attribute Typo Detection:** Compares unknown `data-ln-*` attributes against the schema-generated attribute manifest via Levenshtein distance and suggests closest matches.
 3. **Lifecycle Timing Coordination:** Waits for asynchronous boot holds (`pendingCount() === 0` via `queueBoot`) and debounces rapid DOM mutations so newly mounted elements and templates settle before running assertions.
-4. **Visual HTML Linter (Dev CSS):** In conjunction with `ln-ashlar-dev.css`, visually highlights local HTML structural errors and un-semantic markup directly in the browser UI.
+4. **Visual HTML Linter (Dev CSS):** In conjunction with `ashlar-dev.css`, visually highlights local HTML structural errors and un-semantic markup directly in the browser UI.
 
 JavaScript source: [`ln-debug.js`](../../components/ln-debug/src/ln-debug.js) and [`debug-verifier.js`](../../components/ln-debug/src/debug-verifier.js).
 
 > [!IMPORTANT]
 > **Zero Production Overhead Guarantee:**
 > - **Production Mode:** When `data-ln-debug` is omitted and `window.lnDebug` is falsy, the `hasActiveDebug()` gate bypasses attribute collection and validation immediately.
-> - **Standalone Dev Bundle:** The verifier is compiled into `dist/ln-ashlar-dev.js` and `demo/dist/ln-ashlar-dev.js`, maintaining 0 bytes in pure production bundles.
+> - **Standalone Dev Bundle:** The verifier is compiled into `dist/ashlar-dev.js` and `demo/dist/ashlar-dev.js`, maintaining 0 bytes in pure production bundles.
 
 ---
 
@@ -47,8 +47,8 @@ Place `data-ln-debug` on `<body>` (or any container whose subtree you wish to de
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="stylesheet" href="dist/ln-ashlar-dev.css" />
-  <script src="dist/ln-ashlar.iife.js" defer></script>
+  <link rel="stylesheet" href="dist/ashlar-dev.css" />
+  <script src="dist/ashlar.iife.js" defer></script>
 </head>
 <body data-ln-debug>
   <!-- Valid connection -->
@@ -105,7 +105,7 @@ window.lnDebug.schedule(document.body, 50, (report) => {
 
 ## 4. CSS Styling & Behavioral Concept
 
-The visual diagnostic styling lives strictly within `ln-ashlar-dev.css` (compiled from [ln-ashlar-dev.scss](../../theme/ln-ashlar-dev.scss)):
+The visual diagnostic styling lives strictly within `ashlar-dev.css` (compiled from [ashlar-dev.scss](../../theme/ashlar-dev.scss)):
 - **Scope Isolation:** All CSS lint rules are nested under `:is(html, body)[data-ln-debug]`.
 - **Structural Errors:** Outlines invalid nesting (e.g. form controls outside form wrappers) with high-visibility dashed borders and warning badges.
 - **Separation of Concerns:** Pure visual/local validation is performed by CSS, while cross-element resolution (IDs, store providers) is handled by `debug-verifier.js`.
@@ -116,7 +116,7 @@ The visual diagnostic styling lives strictly within `ln-ashlar-dev.css` (compile
 
 - **Broken Target Detection:** Identifies missing target IDs on triggers (`data-ln-toggle-for`, `data-ln-modal-for`, `data-ln-tabs-for`) which would otherwise break keyboard focus and screen reader navigation.
 - **Common Pitfalls:**
-  - **Shipping `ln-ashlar-dev.css` / `ln-ashlar-dev.js` to Production:** Include only `ln-ashlar.css` and `ln-ashlar.js` in production builds.
+  - **Shipping `ashlar-dev.css` / `ashlar-dev.js` to Production:** Include only `ashlar.css` and `ashlar.js` in production builds.
   - **Expecting Instant Scans During SSR/Boot:** The verifier deliberately defers assertions until `queueBoot` holds are released to prevent false positives while partial DOM trees load.
 
 ---

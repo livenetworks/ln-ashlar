@@ -1,6 +1,6 @@
 import { run, assert } from './_harness.mjs';
 
-// demo/scoped-theme.html — CSS-ONLY page. It loads dist/ln-ashlar.iife.js but carries no
+// demo/scoped-theme.html — CSS-ONLY page. It loads dist/ashlar.iife.js but carries no
 // data-ln-* attribute, so no component mounts; the demo is pure data-mode (polarity) and
 // data-theme (brand palette) scoping. Expected values are read from
 // theme/config/_theme.scss (named presets, activation, derivations) and
@@ -71,11 +71,11 @@ run('demo/scoped-theme.html', async ({ page }) => {
 		assert(res.status() === 200, `page responds 200 at ${PAGE_URL}`);
 		await page.waitForFunction(() => document.readyState === 'complete');
 		const title = await page.title();
-		assert(title === 'ln-ashlar — Scoped Theme Islands', 'document title matches source');
-		const cssOk = loaded.some(r => r.url().endsWith('/dist/ln-ashlar.css') && r.status() === 200);
-		const jsOk = loaded.some(r => r.url().endsWith('/dist/ln-ashlar.iife.js') && r.status() === 200);
-		assert(cssOk, 'dist/ln-ashlar.css loaded with 200');
-		assert(jsOk, 'dist/ln-ashlar.iife.js loaded with 200');
+		assert(title === 'Ashlar — Scoped Theme Islands', 'document title matches source');
+		const cssOk = loaded.some(r => r.url().endsWith('/dist/ashlar.css') && r.status() === 200);
+		const jsOk = loaded.some(r => r.url().endsWith('/dist/ashlar.iife.js') && r.status() === 200);
+		assert(cssOk, 'dist/ashlar.css loaded with 200');
+		assert(jsOk, 'dist/ashlar.iife.js loaded with 200');
 		const mode = await page.evaluate(() => document.documentElement.getAttribute('data-mode'));
 		assert(mode === 'light', 'root <html data-mode="light">');
 	});

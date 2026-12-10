@@ -37,7 +37,7 @@ run('demo/admin/ajax.html', async ({ page }) => {
 
 	section('Page shell');
 	const title = await page.title();
-	assert(title === 'AJAX — ln-ashlar', `Document title is "AJAX — ln-ashlar" (got "${title}")`);
+	assert(title === 'AJAX — Ashlar', `Document title is "AJAX — Ashlar" (got "${title}")`);
 	const h1 = await page.evaluate(() => (document.querySelector('h1') || {}).textContent);
 	assert(h1 && h1.trim() === 'AJAX', 'h1 reads "AJAX"');
 

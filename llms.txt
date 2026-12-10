@@ -1,8 +1,8 @@
-# ln-ashlar
+# Ashlar
 
 > LiveNetworks unified frontend library — DOM-First, zero-build-required vanilla JS components and SCSS design system. Eliminates virtual DOM and synthetic state trees by using semantic HTML5, MutationObserver-driven state reactivity in data-ln-* attributes, and local-first architecture.
 
-ln-ashlar provides a robust, production-proven foundation for web applications. It supports both Progressive Enhancement (Server-Rendered HTML in Laravel, Go, Rails, Django) and Client-Side Single Page Applications (SPAs consuming REST/JSON APIs).
+Ashlar provides a robust, production-proven foundation for web applications. It supports both Progressive Enhancement (Server-Rendered HTML in Laravel, Go, Rails, Django) and Client-Side Single Page Applications (SPAs consuming REST/JSON APIs).
 
 - Official Website: https://ashlar.software/
 - Live Demo: https://demo.ashlar.software/
@@ -107,7 +107,7 @@ ln-ashlar provides a robust, production-proven foundation for web applications. 
 
 ## Utilities & Core Services
 
-- [ln-core](docs-mcp/components/ln-core.md): Shared utility primitives, DOM binding engines, template cloning, and component initialization helpers for ln-ashlar.
+- [ln-core](docs-mcp/components/ln-core.md): Shared utility primitives, DOM binding engines, template cloning, and component initialization helpers for Ashlar.
 - [ln-helpers](docs-mcp/components/ln-helpers.md): Direct DOM manipulation, declarative attribute binding, template interpolation, form serialization, link interception, and component registration helpers.
 - [ln-http](docs-mcp/components/ln-http.md): A transparent fetch wrapper and explicit-key network request deduplicator.
 - [ln-icon](docs-mcp/components/ln-icon.md): An on-demand SVG sprite loader and localStorage caching service.
@@ -143,7 +143,7 @@ ln-ashlar provides a robust, production-proven foundation for web applications. 
 
 ## Optional
 
-- [SPA Starter Kit](spa-starter/README.md): Production-ready single page application starter with Vite and ashlar.
+- [SPA Starter Kit](spa-starter/README.md): Production-ready single page application starter with Vite and Ashlar.
 - [JSON Attribute Schemas](components/): Machine-readable schema definitions (`*.schema.json`) for dev-time attribute contract enforcement.
-- [HTML Custom Data](ln-ashlar.html-data.json): VS Code custom data provider for autocomplete and attribute hints.
+- [HTML Custom Data](ashlar.html-data.json): VS Code custom data provider for autocomplete and attribute hints.
 - [JetBrains Web-Types](web-types.json): Web-Types schema for JetBrains IDE integration.

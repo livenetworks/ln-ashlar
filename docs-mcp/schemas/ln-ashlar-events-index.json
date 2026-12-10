@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
-	"title": "ln-ashlar Flat Events Index",
+	"title": "Ashlar Flat Events Index",
 	"description": "Flat index of all ln-* events for lookup. Generated — do not hand-edit. The detail field is a human-readable signature, not a machine-checkable type. The source field is 'static' (all occurrences proven statically), 'dynamic-allowlist' (all occurrences from allowlist), or 'mixed' (different provenance across emitting/listening sides).",
 	"generator": "scripts/sync-ln-events.mjs",
 	"events": {

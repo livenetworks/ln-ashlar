@@ -1,4 +1,4 @@
-<!-- ln-page: title="Mixins Reference — ln-ashlar" h1="Mixins Reference" -->
+<!-- ln-page: title="Mixins Reference — Ashlar" h1="Mixins Reference" -->
 
 				<!-- Overview / philosophy -->
 				<section class="section-card">
@@ -150,8 +150,8 @@ table {
 						<h4>Example: overriding btn in a project</h4>
 						<div class="demo-split">
 							<article>
-								<h4>ln-ashlar default</h4>
-								<pre><code>// scss/config/_mixins.scss (ln-ashlar)
+								<h4>Ashlar default</h4>
+								<pre><code>// scss/config/_mixins.scss (Ashlar)
 @mixin btn {
   @include flex;
   @include items-center;
@@ -188,10 +188,10 @@ table {
 
 						<h4>How to set up the override</h4>
 						<pre><code>// project/scss/main.scss
-// 1. Import ln-ashlar (loads default mixins)
-@use 'ln-ashlar/scss/ln-ashlar';
+// 1. Import Ashlar (loads default mixins)
+@use '@livenetworks/ashlar/theme/ashlar';
 
-// 2. Import project overrides AFTER ln-ashlar
+// 2. Import project overrides AFTER Ashlar
 //    This file redefines mixins with the same name
 @use 'overrides';
 

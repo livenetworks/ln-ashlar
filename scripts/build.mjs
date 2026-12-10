@@ -40,9 +40,9 @@ const masterConfig = {
 		emptyOutDir: false,
 		lib: {
 			entry: resolve(__dirname, 'components/index.js'),
-			name: 'LnAshlar',
+			name: 'Ashlar',
 			formats: ['es', 'iife'],
-			fileName: (format) => format === 'es' ? 'ln-ashlar.js' : 'ln-ashlar.iife.js'
+			fileName: (format) => format === 'es' ? 'ashlar.js' : 'ashlar.iife.js'
 		},
 		watch: isWatch ? {} : null
 	}
@@ -58,7 +58,7 @@ function getComponentConfig(entryName, srcPath) {
 			lib: {
 				entry: { [entryName]: srcPath },
 				formats: ['iife'],
-				name: 'LnAshlarComponent',
+				name: 'AshlarComponent',
 				fileName: (format, name) => `${name}.js`
 			},
 			watch: isWatch ? {} : null
@@ -81,12 +81,12 @@ function compileSassFiles() {
 	console.log('Compiling Modular SCSS bundles (Core, Theme, Full, Dev)...');
 
 	const stylesheets = [
-		{ src: 'ln-ashlar-core.scss', out: 'ln-ashlar-core.css' },
-		{ src: 'ln-ashlar-theme.scss', out: 'ln-ashlar-theme.css' },
-		{ src: 'ln-ashlar-landing.scss', out: 'ln-ashlar-landing.css' },
-		{ src: 'ln-ashlar.scss', out: 'ln-ashlar.css' },
-		{ src: 'ln-ashlar-relaxed.scss', out: 'ln-ashlar-relaxed.css' },
-		{ src: 'ln-ashlar-dev.scss', out: 'ln-ashlar-dev.css' }
+		{ src: 'ashlar-core.scss', out: 'ashlar-core.css' },
+		{ src: 'ashlar-theme.scss', out: 'ashlar-theme.css' },
+		{ src: 'ashlar-landing.scss', out: 'ashlar-landing.css' },
+		{ src: 'ashlar.scss', out: 'ashlar.css' },
+		{ src: 'ashlar-relaxed.scss', out: 'ashlar-relaxed.css' },
+		{ src: 'ashlar-dev.scss', out: 'ashlar-dev.css' }
 	];
 
 	for (const { src, out } of stylesheets) {
@@ -116,11 +116,11 @@ async function run() {
 	await build(masterConfig);
 
 	// Also copy built JS to dist/
-	if (fs.existsSync(join(demoDistDir, 'ln-ashlar.js'))) {
-		fs.copyFileSync(join(demoDistDir, 'ln-ashlar.js'), join(distDir, 'ln-ashlar.js'));
+	if (fs.existsSync(join(demoDistDir, 'ashlar.js'))) {
+		fs.copyFileSync(join(demoDistDir, 'ashlar.js'), join(distDir, 'ashlar.js'));
 	}
-	if (fs.existsSync(join(demoDistDir, 'ln-ashlar.iife.js'))) {
-		fs.copyFileSync(join(demoDistDir, 'ln-ashlar.iife.js'), join(distDir, 'ln-ashlar.iife.js'));
+	if (fs.existsSync(join(demoDistDir, 'ashlar.iife.js'))) {
+		fs.copyFileSync(join(demoDistDir, 'ashlar.iife.js'), join(distDir, 'ashlar.iife.js'));
 	}
 
 	const devJsConfig = {
@@ -130,21 +130,21 @@ async function run() {
 			emptyOutDir: false,
 			lib: {
 				entry: resolve(__dirname, 'components/ln-debug/src/ln-debug.js'),
-				name: 'LnAshlarDev',
+				name: 'AshlarDev',
 				formats: ['es', 'iife'],
-				fileName: (format) => format === 'es' ? 'ln-ashlar-dev.js' : 'ln-ashlar-dev.iife.js'
+				fileName: (format) => format === 'es' ? 'ashlar-dev.js' : 'ashlar-dev.iife.js'
 			},
 			watch: isWatch ? {} : null
 		}
 	};
 
-	console.log('Building Dev JS Bundle (ln-ashlar-dev)...');
+	console.log('Building Dev JS Bundle (ashlar-dev)...');
 	await build(devJsConfig);
-	if (fs.existsSync(join(demoDistDir, 'ln-ashlar-dev.js'))) {
-		fs.copyFileSync(join(demoDistDir, 'ln-ashlar-dev.js'), join(distDir, 'ln-ashlar-dev.js'));
+	if (fs.existsSync(join(demoDistDir, 'ashlar-dev.js'))) {
+		fs.copyFileSync(join(demoDistDir, 'ashlar-dev.js'), join(distDir, 'ashlar-dev.js'));
 	}
-	if (fs.existsSync(join(demoDistDir, 'ln-ashlar-dev.iife.js'))) {
-		fs.copyFileSync(join(demoDistDir, 'ln-ashlar-dev.iife.js'), join(distDir, 'ln-ashlar-dev.iife.js'));
+	if (fs.existsSync(join(demoDistDir, 'ashlar-dev.iife.js'))) {
+		fs.copyFileSync(join(demoDistDir, 'ashlar-dev.iife.js'), join(distDir, 'ashlar-dev.iife.js'));
 	}
 
 	compileSassFiles();

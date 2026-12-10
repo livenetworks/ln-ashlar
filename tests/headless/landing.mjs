@@ -1,6 +1,6 @@
 import { run, assert } from './_harness.mjs';
 
-// demo/landing/index.html — HAS LIVE COMPONENTS. Mounted by dist/ln-ashlar.iife.js:
+// demo/landing/index.html — HAS LIVE COMPONENTS. Mounted by dist/ashlar.iife.js:
 //   ln-popover (theme picker), ln-number (4 stats), ln-accordion + ln-toggle (FAQ),
 //   ln-icon markup. Plus one inline <script> that wires the mode toggle and the theme/skin
 //   presets. The rest (bento grid, pricing, testimonials, scoped violet island) is CSS-only.
@@ -71,8 +71,8 @@ run('demo/landing/index.html', async ({ page }) => {
 		page.on('response', r => loaded.push(r));
 		const res = await page.goto(PAGE_URL, { waitUntil: 'load' });
 		assert(res.status() === 200, `page responds 200 at ${PAGE_URL}`);
-		assert((await page.title()) === 'ln-ashlar — Modern Presentation & Marketing Design System', 'document title matches source');
-		for (const tail of ['/dist/ln-ashlar.iife.js', '/dist/ln-ashlar-landing.css', '/dist/ln-ashlar-dev.css', '/landing/landing.css']) {
+		assert((await page.title()) === 'Ashlar — Modern Presentation & Marketing Design System', 'document title matches source');
+		for (const tail of ['/dist/ashlar.iife.js', '/dist/ashlar-landing.css', '/dist/ashlar-dev.css', '/landing/landing.css']) {
 			assert(loaded.some(r => r.url().endsWith(tail) && r.status() === 200), `${tail} loaded with 200`);
 		}
 		await page.waitForFunction(() => {

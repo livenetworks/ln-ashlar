@@ -3,7 +3,7 @@
 /**
  * scripts/sync-ln-events.mjs
  *
- * Source-first event extraction, reconciliation, and catalog generator for ln-ashlar.
+ * Source-first event extraction, reconciliation, and catalog generator for Ashlar.
  * Derives events from components/star/src/star.js and components/ln-core/star.js,
  * enriches them with descriptions/details from docs-mcp/components/star.md,
  * and produces:
@@ -764,7 +764,7 @@ export function buildCatalogs(componentEvents, staticUniqueEvents, docEventsByCo
 
 	const byComponentObj = {
 		$schema: 'http://json-schema.org/draft-07/schema#',
-		title: 'ln-ashlar Events by Component Catalog',
+		title: 'Ashlar Events by Component Catalog',
 		description: "Machine-readable catalog of events emitted and listened to per component. Generated from source by scripts/sync-ln-events.mjs — do not hand-edit. The detail field is a human-readable signature, not a machine-checkable type. The source field indicates per-entry provenance ('static' or 'dynamic-allowlist').",
 		generator: GENERATOR_NAME,
 		components: componentsOut
@@ -800,7 +800,7 @@ export function buildCatalogs(componentEvents, staticUniqueEvents, docEventsByCo
 
 	const indexObj = {
 		$schema: 'http://json-schema.org/draft-07/schema#',
-		title: 'ln-ashlar Flat Events Index',
+		title: 'Ashlar Flat Events Index',
 		description: "Flat index of all ln-* events for lookup. Generated — do not hand-edit. The detail field is a human-readable signature, not a machine-checkable type. The source field is 'static' (all occurrences proven statically), 'dynamic-allowlist' (all occurrences from allowlist), or 'mixed' (different provenance across emitting/listening sides).",
 		generator: GENERATOR_NAME,
 		events: flatEventsObj

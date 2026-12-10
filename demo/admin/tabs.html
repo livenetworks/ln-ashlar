@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Tabs — ln-ashlar</title>
+	<title>Tabs — Ashlar</title>
 	<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 	<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-dark-32x32.png?v=2" media="(prefers-color-scheme: dark)">
 	<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-dark-16x16.png?v=2" media="(prefers-color-scheme: dark)">
@@ -44,9 +44,9 @@
 	(function () {
 		var KEY = 'ln-demo-engine';
 		var HREF = {
-			ashlar: 'dist/admin.css?v=2.6.0',
-			tailwind: 'dist/admin-tailwind.css?v=2.6.0',
-			relaxed: 'dist/admin-relaxed.css?v=2.6.0'
+			ashlar: 'dist/admin.css?v=2.7.0',
+			tailwind: 'dist/admin-tailwind.css?v=2.7.0',
+			relaxed: 'dist/admin-relaxed.css?v=2.7.0'
 		};
 		var root = document.documentElement;
 		var engine = 'ashlar';
@@ -99,9 +99,9 @@
 		document.addEventListener('DOMContentLoaded', markActive);
 	})();
 	</script>
-	<link rel="stylesheet" href="../themes/enterprise-edge.css?v=2.6.0">
-	<link rel="stylesheet" href="../dist/ln-ashlar-dev.css?v=2.6.0">
-		<script src="../dist/ln-ashlar.iife.js" defer></script>
+	<link rel="stylesheet" href="../themes/enterprise-edge.css?v=2.7.0">
+	<link rel="stylesheet" href="../dist/ashlar-dev.css?v=2.7.0">
+		<script src="../dist/ashlar.iife.js" defer></script>
 	<script src="dist/demo.js" defer></script>
 </head>
 <body data-ln-debug>
@@ -211,8 +211,8 @@
 		<aside class="app-sidebar" id="demo-sidebar" data-ln-toggle="open">
 			<header>
 				<button data-ln-toggle-for="demo-sidebar" data-ln-toggle-action="close" aria-label="Close sidebar"><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-x"></use></svg></button>
-				<img class="logo logo-dark" src="ln-ashlar-logo-dark.png?v=2" alt="ln-ashlar">
-				<img class="logo logo-light" src="ln-ashlar-logo-light.png?v=2" alt="ln-ashlar">
+				<img class="logo logo-dark" src="ashlar-logo-dark.png?v=2" alt="Ashlar">
+				<img class="logo logo-light" src="ashlar-logo-light.png?v=2" alt="Ashlar">
 				<span class="app-name">ashlar-gui</span>
 				<search aria-label="Filter menu">
 					<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-search"></use></svg>
@@ -308,7 +308,7 @@
 			</main>
 
 			<footer>
-				<small>ashlar-gui v2.6.0</small>
+				<small>ashlar-gui v2.7.0</small>
 			</footer>
 		</aside>
 		<script>
@@ -335,7 +335,7 @@
 						<main class="prose">
 							<p><strong><code>ln-tabs</code></strong> is applied to a wrapper element via <code>&lt;section data-ln-tabs&gt;</code> enclosing trigger buttons (<code>data-ln-tab="key"</code>) and content panels (<code>data-ln-panel="key"</code>). When a user clicks a tab, it sets <code>data-ln-tabs-active="key"</code> on the wrapper. A <code>MutationObserver</code> instantly synchronizes the DOM: toggling <code>.hidden</code> and <code>aria-hidden</code> on panels and updating <code>aria-selected</code> on tab controls. When configured with an <code>id</code> and anchor triggers (<code>&lt;a href="#id:key"&gt;</code>), it synchronizes tab state with the URL hash for effortless deep-linking and browser back/forward history navigation.</p>
 
-							<p>In <code>ln-ashlar</code>, this paradigm provides an N-way exclusive view without cluttering the screen or loading separate pages, keeping state, ARIA, and visual styles strictly orthogonal.</p>
+							<p>In Ashlar, this paradigm provides an N-way exclusive view without cluttering the screen or loading separate pages, keeping state, ARIA, and visual styles strictly orthogonal.</p>
 
 							<div class="alert-box" style="margin: var(--size-md) 0; padding: var(--size-md); background: var(--bg-sunken); border-left: 4px solid var(--color-primary); border-radius: var(--radius-sm);">
 								<h4 style="margin-top: 0; color: var(--color-primary); display: flex; align-items: center; gap: var(--size-xs);">
@@ -348,7 +348,7 @@
 							</div>
 
 							<h4>Why ln-tabs is NOT built on ln-toggle</h4>
-							<p>It is common in frontend frameworks to squeeze tabs into N coordinated toggles. In <code>ln-ashlar</code>, we intentionally avoid this due to three major architectural differences:</p>
+							<p>It is common in frontend frameworks to squeeze tabs into N coordinated toggles. In Ashlar, we intentionally avoid this due to three major architectural differences:</p>
 							<ol>
 								<li>
 									<strong>Exclusive by Design:</strong> <code>ln-toggle</code> is a binary open/closed primitive. Squeezing tabs into it would require a complex coordinator layer to handle mutual exclusivity. <code>ln-tabs</code> enforces N-way exclusive selection by construction at the root wrapper level.
@@ -557,7 +557,7 @@ location.hash = 'user-tabs:settings&project-tabs:members';</code></pre>
 								<section data-ln-panel="install">
 									<h4>Install</h4>
 									<p>Right-click this tab and copy the link — you'll see <code>#docs-tabs:install</code> in the URL.</p>
-									<pre><code>npm install ln-ashlar</code></pre>
+									<pre><code>npm install @livenetworks/ashlar</code></pre>
 								</section>
 
 								<section data-ln-panel="usage" class="hidden">
@@ -772,7 +772,7 @@ document.addEventListener('ln-tabs:change', e =&gt; {
 		<!-- Footer -->
 		<footer class="app-footer">
 			<span>ashlar-gui &copy; 2026 LiveNetworks</span>
-			<span>ln-ashlar v2.6.0</span>
+			<span>Ashlar v2.7.0</span>
 		</footer>
 		</main>
 	</div><!-- /.app-wrapper -->

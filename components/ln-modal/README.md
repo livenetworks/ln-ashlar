@@ -8,7 +8,7 @@
 
 ## 1. Philosophy & The Modal Mindset
 
-In `ln-ashlar`, the core design principle is **Three-Layer Architecture** and **Component Isolation**. 
+In Ashlar, the core design principle is **Three-Layer Architecture** and **Component Isolation**. 
 
 `ln-modal` is a **Layer 1 Simple Component**. It manages ONLY the overlay panel state and dialog accessibility. It is completely isolated and unaware of sibling components, form logic, or data-fetching pipelines.
 

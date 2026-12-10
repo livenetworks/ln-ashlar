@@ -3,7 +3,7 @@ name: js-component-model
 classification: doctrine
 status: stable
 domain: frontend
-summary: JavaScript component architecture of ln-ashlar - IIFE registration, the Attribute Bridge, MutationObserver auto-initialization, and event-driven data flow.
+summary: JavaScript component architecture of Ashlar - IIFE registration, the Attribute Bridge, MutationObserver auto-initialization, and event-driven data flow.
 source: docs/architecture/component-guide.md, components/ln-core/README.md, components/COMPONENTS.md
 tags: [doctrine, javascript, components, events, reactive]
 ---
@@ -12,13 +12,13 @@ tags: [doctrine, javascript, components, events, reactive]
 
 ## Summary
 
-This document describes the JavaScript component architecture of `ln-ashlar`. It explains the three-layer pattern (Component vs. Coordinator), IIFE encapsulation, the Attribute Bridge pattern (Attribute as Single Source of Truth), automatic initialization via `MutationObserver`, the reactive rendering pipeline, and strict naming conventions for events and APIs.
+This document describes the JavaScript component architecture of Ashlar. It explains the three-layer pattern (Component vs. Coordinator), IIFE encapsulation, the Attribute Bridge pattern (Attribute as Single Source of Truth), automatic initialization via `MutationObserver`, the reactive rendering pipeline, and strict naming conventions for events and APIs.
 
 ---
 
 ## 1. The Three-Layer Architecture
 
-`ln-ashlar` application logic is separated into three distinct layers to ensure modularity, separation of concerns, and clean testing boundaries:
+Ashlar application logic is separated into three distinct layers to ensure modularity, separation of concerns, and clean testing boundaries:
 
 ```
 ┌────────────────────────────────────────────────────────┐
@@ -29,7 +29,7 @@ This document describes the JavaScript component architecture of `ln-ashlar`. It
 │  2. Components (Reusable DOM & State Modules)          │
 │  Owns state, CRUD, internal template rendering, and DOM│
 ├────────────────────────────────────────────────────────┤
-│  3. ln-ashlar Core (Library Primitives)                │
+│  3. Ashlar Core (Library Primitives)                │
 │  Low-level helpers: ln-core, fill(), buildDict(), etc. │
 └────────────────────────────────────────────────────────┘
 ```
@@ -82,7 +82,7 @@ A component with no own DOM — no instances, no observer — is a document-leve
 | **Application Data Layer** | `ln-data-store` + IndexedDB | Records, row caches, sync queues, conflict logs | Stored in Layer 3 / IndexedDB |
 | **Operational Mechanics** | JavaScript Memory | In-flight promises, `AbortController`, `queryGen`, `createBatcher` queues | Internal runtime mechanics |
 
-To maintain the HTML DOM as the single source of truth for all UI control state, `ln-ashlar` enforces the **Attribute Bridge Pattern** across all components:
+To maintain the HTML DOM as the single source of truth for all UI control state, Ashlar enforces the **Attribute Bridge Pattern** across all components:
 
 ### The Two-Host Pattern (Control vs. State Host)
 Components with separate triggers/inputs and targets use a decoupled two-host architecture:

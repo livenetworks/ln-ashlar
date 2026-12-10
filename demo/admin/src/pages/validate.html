@@ -1,4 +1,4 @@
-<!-- ln-page: title="Validate — ln-ashlar" h1="Validate" -->
+<!-- ln-page: title="Validate — Ashlar" h1="Validate" -->
 
 					<!-- Overview / philosophy -->
 					<section class="section-card">
@@ -6,7 +6,7 @@
 						<main class="prose">
 							<p><strong><code>ln-validate</code></strong> is applied to form controls (<code>&lt;input data-ln-validate&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>) inside a <code>.form-element</code> wrapper. On initialization, it automatically sets <code>novalidate</code> on the host form to take control of validation messaging. On field blur or input (after touched), it evaluates the browser's native C++ <code>ValidityState</code> API, dynamically unhiding matching error messages (<code>[data-ln-validate-error="rule"]</code>) and updating <code>aria-invalid</code>. If validation errors exist on form submit, it cancels submission and automatically focuses the first invalid input.</p>
 
-							<p>In <code>ln-ashlar</code>, validation is handled as a pure validity primitive (~160 lines of JavaScript) that wraps native browser APIs instead of relying on heavy client-side schema engines.</p>
+							<p>In Ashlar, validation is handled as a pure validity primitive (~160 lines of JavaScript) that wraps native browser APIs instead of relying on heavy client-side schema engines.</p>
 
 							<div class="alert-box" style="margin: var(--size-md) 0; padding: var(--size-md); background: var(--bg-sunken); border-left: 4px solid var(--color-primary); border-radius: var(--radius-sm);">
 								<h4 style="margin-top: 0; color: var(--color-primary); display: flex; align-items: center; gap: var(--size-xs);">

@@ -16,7 +16,7 @@ Scope: the banner `section.section-card` (three cards) in three demo source page
 
 ## Executor prompt (self-contained)
 
-You are implementing a demo-only fix in ln-ashlar (repo root `c:\laragon\www\ln-ashlar`). Tabs for indentation everywhere. Do not run any git command. Do not touch anything outside the files listed below.
+You are implementing a demo-only fix in Ashlar (repo root `c:\laragon\www\Ashlar`). Tabs for indentation everywhere. Do not run any git command. Do not touch anything outside the files listed below.
 
 ### Context
 The banner "3 Architectural Modes for ln-table" (a `section.section-card` containing three cards) is broken: inline `padding` on `.card` insets the card's own `> header`; `var(--bg-surface)` does not exist; `var(--color-info|warning|success)` are bare HSL triplets used without `hsl()` so they are invalid; `.card-grid` does not exist in the library. Fix: remove every inline `style=""` from the banner, turn the three-card group into `<ul id="table-modes">` / `<li>`, and style it once in a shared SCSS partial. Only the active card (`aria-current="page"`) gets an accent.
@@ -28,11 +28,11 @@ The banner "3 Architectural Modes for ln-table" (a `section.section-card` contai
 - Keep all text, links, `.btn`, `.btn-sm`, `.badge` markup exactly as is. The only attribute removals inside the banner are the inline `style` attributes.
 
 ### Prerequisites (read first)
-- `c:\laragon\www\ln-ashlar\demo\admin\src\scss\pages\_cards.scss` (pattern: id selector + `@include card`)
-- `c:\laragon\www\ln-ashlar\demo\admin\src\scss\pages\_dashboard.scss` (pattern: `> ul { @include grid-auto; --gap: ... }`)
-- `c:\laragon\www\ln-ashlar\demo\admin\src\scss\_demo-bundle.scss`
+- `c:\laragon\www\Ashlar\demo\admin\src\scss\pages\_cards.scss` (pattern: id selector + `@include card`)
+- `c:\laragon\www\Ashlar\demo\admin\src\scss\pages\_dashboard.scss` (pattern: `> ul { @include grid-auto; --gap: ... }`)
+- `c:\laragon\www\Ashlar\demo\admin\src\scss\_demo-bundle.scss`
 
-### Step 1. CREATE `c:\laragon\www\ln-ashlar\demo\admin\src\scss\pages\_table-modes.scss`
+### Step 1. CREATE `c:\laragon\www\Ashlar\demo\admin\src\scss\pages\_table-modes.scss`
 
 ```scss
 @use '../../../../../theme/config/mixins' as *;
@@ -52,10 +52,10 @@ The banner "3 Architectural Modes for ln-table" (a `section.section-card` contai
 }
 ```
 
-### Step 2. MODIFY `c:\laragon\www\ln-ashlar\demo\admin\src\scss\_demo-bundle.scss`
+### Step 2. MODIFY `c:\laragon\www\Ashlar\demo\admin\src\scss\_demo-bundle.scss`
 Add `@use 'pages/table-modes';` on a new line directly after `@use 'pages/table-filter';`.
 
-### Step 3. MODIFY `c:\laragon\www\ln-ashlar\demo\admin\src\pages\table.html` (banner grid, approx lines 8-30)
+### Step 3. MODIFY `c:\laragon\www\Ashlar\demo\admin\src\pages\table.html` (banner grid, approx lines 8-30)
 Replace the block from `<div class="card-grid" ...>` through its matching closing `</div>` (the line directly before `\t</main>` of the banner) with the NEW block. Active card = card 1 (SSR).
 
 OLD:
@@ -112,7 +112,7 @@ NEW:
 		</ul>
 ```
 
-### Step 4. MODIFY `c:\laragon\www\ln-ashlar\demo\admin\src\pages\table-api.html` (banner grid, approx lines 21-43)
+### Step 4. MODIFY `c:\laragon\www\Ashlar\demo\admin\src\pages\table-api.html` (banner grid, approx lines 21-43)
 Same replacement scope. Active card = card 2 (Remote API). Do not touch the `<style>` block at the top.
 
 OLD:
@@ -169,7 +169,7 @@ NEW:
 		</ul>
 ```
 
-### Step 5. MODIFY `c:\laragon\www\ln-ashlar\demo\admin\src\pages\table-seed.html` (banner grid, approx lines 8-30)
+### Step 5. MODIFY `c:\laragon\www\Ashlar\demo\admin\src\pages\table-seed.html` (banner grid, approx lines 8-30)
 Same replacement scope. Active card = card 3 (Injected Seed).
 
 OLD:

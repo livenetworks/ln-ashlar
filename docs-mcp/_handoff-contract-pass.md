@@ -8,7 +8,7 @@
 
 ## 1. Goal of the Task
 
-`validate_docs` (ln-ashlar MCP, "Live Networks" connector) reported **14 component docs**
+`validate_docs` (Ashlar MCP, "Live Networks" connector) reported **14 component docs**
 failing the parser contract. The task: fix contract violations WITHOUT touching source
 `js/` and `demo/` files — only `docs-mcp/`.
 
@@ -26,7 +26,7 @@ and `scripts/consolidate-admin-demos.mjs` exist).
 Consequences:
 - **Local re-verification = grep only.** There is no runnable local linter.
 - **Full re-verification = `validate_docs`**, which reads from the server copy
-  `/home/mcp/server/resources/ln-ashlar` — reflecting changes only after the server
+  `/home/mcp/server/resources/Ashlar` — reflecting changes only after the server
   **re-pulls** (after git push), not from the working directory.
 - Any change to parser **BEHAVIOR** must be applied by the user on the server; the repository
   only modifies docs, `_templates/`, and `README.md`.

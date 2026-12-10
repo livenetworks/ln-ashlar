@@ -1,8 +1,8 @@
 # MCP Parser Change Spec — §3 None-Declaration + Optional §4
 
-> **Audience:** maintainer of the `ln-ashlar` MCP server parser
+> **Audience:** maintainer of the Ashlar MCP server parser
 > (`validate_docs` tool / `tools/ashlar/lint-cli.js`), which lives in the
-> **server package** (`/home/mcp/server/...`), NOT in the ln-ashlar repo.
+> **server package** (`/home/mcp/server/...`), NOT in the Ashlar repo.
 > This file is co-located with the docs corpus (underscore prefix → not
 > indexed) purely as the change brief. Apply the three rule changes below to
 > the server-side parser so the corpus convention validates.

@@ -111,7 +111,7 @@ run('demo/admin/api-connector.html', async ({ page }) => {
 	});
 	assert(initial.baseUrl === API_ORIGIN, 'Instance baseUrl read from data-ln-api-base-url');
 	assert(initial.path === '/posts', 'Instance path read from data-ln-api-path');
-	assert(initial.headers['X-Test-Header'] === 'ln-ashlar-telemetry', 'Instance headers parsed from data-ln-api-headers JSON');
+	assert(initial.headers['X-Test-Header'] === 'ashlar-telemetry', 'Instance headers parsed from data-ln-api-headers JSON');
 	assert(initial.namespace === 'ln-api-connector', 'Instance namespace is ln-api-connector');
 	assert(initial.alias, 'el.lnConnector alias points to the same instance');
 
@@ -126,7 +126,7 @@ run('demo/admin/api-connector.html', async ({ page }) => {
 	let req = lastRequest();
 	assert(req.method === 'GET', 'request-sync issues GET');
 	assert(req.url === API_ORIGIN + '/posts', 'Without a since value the URL is baseUrl + path (' + req.url + ')');
-	assert(req.headers['x-test-header'] === 'ln-ashlar-telemetry', 'Custom X-Test-Header is sent');
+	assert(req.headers['x-test-header'] === 'ashlar-telemetry', 'Custom X-Test-Header is sent');
 	assert(req.headers['accept'] === 'application/json', 'Accept defaults to application/json');
 	assert(Array.isArray(detail.data) && detail.data.length === 1 && detail.data[0].id === 1, 'fetched event carries the parsed JSON body');
 	assert(detail.meta === null, 'fetched event meta defaults to null');
@@ -147,7 +147,7 @@ run('demo/admin/api-connector.html', async ({ page }) => {
 	assert(req.method === 'POST', 'request-create issues POST');
 	assert(req.url === API_ORIGIN + '/posts', 'POST goes to baseUrl + path');
 	assert(req.headers['content-type'] === 'application/json', 'Content-Type defaults to application/json');
-	assert(JSON.stringify(JSON.parse(req.body)) === JSON.stringify({ title: 'ISO 27001 Manual', body: 'ln-ashlar local-first payload', userId: 1 }),
+	assert(JSON.stringify(JSON.parse(req.body)) === JSON.stringify({ title: 'ISO 27001 Manual', body: 'Ashlar local-first payload', userId: 1 }),
 		'POST body is the detail.data JSON');
 	assert(detail.record && detail.record.id === 101, 'created event record is the (unwrapped) response body');
 	assert(detail.tempId === 'temp_12345', 'created event echoes tempId');

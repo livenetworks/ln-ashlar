@@ -2,7 +2,7 @@
 @use 'sass:math';
 
 // ==========================================================================
-// Contrast solver — ln-ashlar
+// Contrast solver — Ashlar
 // ==========================================================================
 // Pure Sass WCAG 2.x contrast math. No consumer yet — this module is not
 // @use'd anywhere. See .claude/plans/contrast-step1-solver.md.
@@ -25,7 +25,7 @@ $ln-contrast-ui:    3;  // interactive boundaries (WCAG 1.4.11)
 // (--color-scrim / --app-scrim-bg anchored to black rather than the ramp,
 // for the identical reason). The value itself is light mode's
 // --color-neutral-900, taken as a fixed Sass literal — not pure black —
-// because it is a color ln-ashlar actually paints (--fg-default resolves
+// because it is a color Ashlar actually paints (--fg-default resolves
 // to it in light mode), and it reproduces the approved architecture
 // plan's Decision A island percentages within ~1 point; pure black drifts
 // 4-6 points off those numbers. Do not rebind this to the ramp token.

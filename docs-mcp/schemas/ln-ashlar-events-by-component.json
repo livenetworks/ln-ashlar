@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
-	"title": "ln-ashlar Events by Component Catalog",
+	"title": "Ashlar Events by Component Catalog",
 	"description": "Machine-readable catalog of events emitted and listened to per component. Generated from source by scripts/sync-ln-events.mjs — do not hand-edit. The detail field is a human-readable signature, not a machine-checkable type. The source field indicates per-entry provenance ('static' or 'dynamic-allowlist').",
 	"generator": "scripts/sync-ln-events.mjs",
 	"components": {

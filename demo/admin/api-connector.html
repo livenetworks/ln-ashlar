@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>API Connector — ln-ashlar</title>
+	<title>API Connector — Ashlar</title>
 	<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 	<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-dark-32x32.png?v=2" media="(prefers-color-scheme: dark)">
 	<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-dark-16x16.png?v=2" media="(prefers-color-scheme: dark)">
@@ -44,9 +44,9 @@
 	(function () {
 		var KEY = 'ln-demo-engine';
 		var HREF = {
-			ashlar: 'dist/admin.css?v=2.6.0',
-			tailwind: 'dist/admin-tailwind.css?v=2.6.0',
-			relaxed: 'dist/admin-relaxed.css?v=2.6.0'
+			ashlar: 'dist/admin.css?v=2.7.0',
+			tailwind: 'dist/admin-tailwind.css?v=2.7.0',
+			relaxed: 'dist/admin-relaxed.css?v=2.7.0'
 		};
 		var root = document.documentElement;
 		var engine = 'ashlar';
@@ -99,9 +99,9 @@
 		document.addEventListener('DOMContentLoaded', markActive);
 	})();
 	</script>
-	<link rel="stylesheet" href="../themes/enterprise-edge.css?v=2.6.0">
-	<link rel="stylesheet" href="../dist/ln-ashlar-dev.css?v=2.6.0">
-		<script src="../dist/ln-ashlar.iife.js" defer></script>
+	<link rel="stylesheet" href="../themes/enterprise-edge.css?v=2.7.0">
+	<link rel="stylesheet" href="../dist/ashlar-dev.css?v=2.7.0">
+		<script src="../dist/ashlar.iife.js" defer></script>
 	<script src="dist/demo.js" defer></script>
 </head>
 <body data-ln-debug>
@@ -211,8 +211,8 @@
 		<aside class="app-sidebar" id="demo-sidebar" data-ln-toggle="open">
 			<header>
 				<button data-ln-toggle-for="demo-sidebar" data-ln-toggle-action="close" aria-label="Close sidebar"><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-x"></use></svg></button>
-				<img class="logo logo-dark" src="ln-ashlar-logo-dark.png?v=2" alt="ln-ashlar">
-				<img class="logo logo-light" src="ln-ashlar-logo-light.png?v=2" alt="ln-ashlar">
+				<img class="logo logo-dark" src="ashlar-logo-dark.png?v=2" alt="Ashlar">
+				<img class="logo logo-light" src="ashlar-logo-light.png?v=2" alt="Ashlar">
 				<span class="app-name">ashlar-gui</span>
 				<search aria-label="Filter menu">
 					<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-search"></use></svg>
@@ -308,7 +308,7 @@
 			</main>
 
 			<footer>
-				<small>ashlar-gui v2.6.0</small>
+				<small>ashlar-gui v2.7.0</small>
 			</footer>
 		</aside>
 		<script>
@@ -333,7 +333,7 @@
 	<header><h3>Overview &amp; Architecture</h3></header>
 	<main>
 		<p>Applied to a gateway element via <code>data-ln-api-connector</code> inside a coordinator tree, <code>ln-api-connector</code> encapsulates all connection parameters (base URLs, auth tokens, headers, and paths). It listens for request CustomEvents (<code>ln-api-connector:request-query</code>, <code>create</code>, <code>update</code>, <code>delete</code>), attaches a forced <code>X-LN-Response: data</code> header, and issues RESTful <code>fetch()</code> calls. Upon resolution, it parses JSON payloads and emits <code>ln-api-connector:data</code> or mutation response events to the parent coordinator.</p>
-		<p>In the decoupled 3-tier data lifecycle of <code>ln-ashlar</code>, the <strong>Transport Gateway</strong> owns all networking credentials and endpoints, remaining completely blind to database caches and schemas while keeping cache stores and UI presenters strictly network-agnostic.</p>
+		<p>In the decoupled 3-tier data lifecycle of Ashlar, the <strong>Transport Gateway</strong> owns all networking credentials and endpoints, remaining completely blind to database caches and schemas while keeping cache stores and UI presenters strictly network-agnostic.</p>
 
 		<div class="alert-box" style="margin: var(--size-md) 0; padding: var(--size-md); background: var(--bg-sunken); border-left: 4px solid var(--color-primary); border-radius: var(--radius-sm);">
 			<h4 style="margin-top: 0; color: var(--color-primary); display: flex; align-items: center; gap: var(--size-xs);">
@@ -355,7 +355,7 @@
 		<div data-ln-api-connector
 		     data-ln-api-base-url="https://jsonplaceholder.typicode.com"
 		     data-ln-api-path="/posts"
-		     data-ln-api-headers='{"X-Test-Header": "ln-ashlar-telemetry"}'
+		     data-ln-api-headers='{"X-Test-Header": "ashlar-telemetry"}'
 		     id="demo-api-connector"></div>
 	</main>
 </section>
@@ -380,7 +380,7 @@
 					</div>
 					<div class="form-element">
 						<label for="cfg-headers">Headers (JSON String)</label>
-						<textarea id="cfg-headers" style="font-family: monospace; min-height: 80px;">{"X-Test-Header": "ln-ashlar-telemetry"}</textarea>
+						<textarea id="cfg-headers" style="font-family: monospace; min-height: 80px;">{"X-Test-Header": "ashlar-telemetry"}</textarea>
 					</div>
 					<button type="submit" class="btn" style="align-self: flex-start;">Apply DOM Attribute Mutations</button>
 				</form>
@@ -518,7 +518,7 @@
 
 	document.getElementById('btn-create').addEventListener('click', function() {
 		const title = document.getElementById('trig-create-title').value;
-		const detail = { data: { title: title, body: 'ln-ashlar local-first payload', userId: 1 }, tempId: 'temp_12345' };
+		const detail = { data: { title: title, body: 'Ashlar local-first payload', userId: 1 }, tempId: 'temp_12345' };
 		writeTelemetry('IN', 'ln-api-connector:request-create', detail);
 		connectorEl.dispatchEvent(new CustomEvent('ln-api-connector:request-create', { detail: detail }));
 	});
@@ -556,7 +556,7 @@
 		<!-- Footer -->
 		<footer class="app-footer">
 			<span>ashlar-gui &copy; 2026 LiveNetworks</span>
-			<span>ln-ashlar v2.6.0</span>
+			<span>Ashlar v2.7.0</span>
 		</footer>
 		</main>
 	</div><!-- /.app-wrapper -->

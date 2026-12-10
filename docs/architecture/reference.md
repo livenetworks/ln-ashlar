@@ -1,6 +1,6 @@
-# ln-ashlar Architectural Reference
+# Ashlar Architectural Reference
 
-This document contains the detailed architectural patterns, specifications, and design guidelines for the `ln-ashlar` library components, styles, themes, tokens, and reactive systems.
+This document contains the detailed architectural patterns, specifications, and design guidelines for the Ashlar library components, styles, themes, tokens, and reactive systems.
 
 ---
 
@@ -69,7 +69,7 @@ Redefining the customization hooks (`--btn-padding-x` and `--btn-padding-y`) loc
 
 ### Rules
 
-- **No `btn--*` variant classes** in ln-ashlar — use `--color-primary` override
+- **No `btn--*` variant classes** in Ashlar — use `--color-primary` override
 - **No `translateY` or `box-shadow` on hover** — color change only
 - **ZERO hardcoded colors** — every color reads `var(--token)`
 - Production HTML uses semantic selectors, not `.btn` class
@@ -216,7 +216,7 @@ enter the `data-ln-*` namespace — it uses app-owned `data-*` attributes.
    @use '../config/mixins' as *;
    #new-component { @include new-component; }
    ```
-5. Add `@use 'components/new-component'` to `theme/ln-ashlar.scss`
+5. Add `@use 'components/new-component'` to `theme/ashlar.scss`
 6. Use `@include` mixins for properties, `var(--token)` for values — **NEVER** hardcoded colors
 
 ---
@@ -272,7 +272,7 @@ This does NOT apply to trivial fixes or established patterns — only new/substa
 
 ## Override Architecture
 
-ln-ashlar ships two layers: **mixins** (recipes) + **components** (defaults applied to selectors).
+Ashlar ships two layers: **mixins** (recipes) + **components** (defaults applied to selectors).
 Projects can override at any level:
 
 1. **Use the default** → do nothing, library CSS works out of the box
@@ -429,7 +429,7 @@ at `:root` alone it did not.
 
 ## Designs
 
-A design is an alternative binding layer compiled as its own bundle (`theme/ln-ashlar-relaxed.scss` -> `ln-ashlar-relaxed.css`): same markup, mixins, tokens and axes, different composition. A design adds no tokens. See the "Designs" section of `docs-mcp/doctrine/scss-architecture.md`.
+A design is an alternative binding layer compiled as its own bundle (`theme/ashlar-relaxed.scss` -> `ashlar-relaxed.css`): same markup, mixins, tokens and axes, different composition. A design adds no tokens. See the "Designs" section of `docs-mcp/doctrine/scss-architecture.md`.
 
 ## Size Tokens — Single Source of Truth
 

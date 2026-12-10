@@ -1,12 +1,12 @@
 // ==========================================================================
 // Admin Demo — Bundled build
 // ==========================================================================
-// This is the project layer: uses ln-ashlar mixins/tokens to build the
-// admin dashboard design. ln-ashlar CSS is included in the build via @use;
+// This is the project layer: uses Ashlar mixins/tokens to build the
+// admin dashboard design. Ashlar CSS is included in the build via @use;
 // the output is a single CSS file in dist/admin.css.
 // ==========================================================================
 
-// Framework (includes full ln-ashlar CSS)
-@use '../../../theme/ln-ashlar';
+// Framework (includes full Ashlar CSS)
+@use '../../../theme/ashlar';
 
 @use 'scss/demo-bundle';

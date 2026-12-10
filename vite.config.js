@@ -8,15 +8,15 @@ export default defineConfig({
 		emptyOutDir: true,
 		lib: {
 			entry: resolve(__dirname, 'components/index.js'),
-			name: 'LnAshlar',
+			name: 'Ashlar',
 			formats: ['es', 'iife'],
-			fileName: (format) => format === 'es' ? 'ln-ashlar.js' : 'ln-ashlar.iife.js'
+			fileName: (format) => format === 'es' ? 'ashlar.js' : 'ashlar.iife.js'
 		},
 		rollupOptions: {
 			output: {
 				assetFileNames: (assetInfo) => {
 					if (assetInfo.name && assetInfo.name.endsWith('.css')) {
-						return 'ln-ashlar.css';
+						return 'ashlar.css';
 					}
 					return 'assets/[name][extname]';
 				}

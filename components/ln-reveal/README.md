@@ -37,7 +37,7 @@
 
 ## CSS styling & accessibility
 
-Included in [ln-reveal.scss](./ln-reveal.scss) (bundled in `ln-ashlar-core`):
+Included in [ln-reveal.scss](./ln-reveal.scss) (bundled in `ashlar-core`):
 
 ```scss
 @media (prefers-reduced-motion: no-preference) {

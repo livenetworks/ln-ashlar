@@ -29,7 +29,7 @@ run('demo/admin/page-header.html', async ({ page }) => {
 	await page.waitForFunction(() => document.querySelectorAll('.ph-wrap').length === 4, { timeout: 10000 });
 	assert(true, 'Page loaded with 4 .ph-wrap demos');
 	const title = await page.title();
-	assert(title === 'Page Header — ln-ashlar', `Document title is "Page Header — ln-ashlar" (got "${title}")`);
+	assert(title === 'Page Header — Ashlar', `Document title is "Page Header — Ashlar" (got "${title}")`);
 
 	const data = await wraps();
 

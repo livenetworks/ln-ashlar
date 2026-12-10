@@ -19,7 +19,7 @@ import { buildQueryParams, buildQueryUrl, joinUrl, unwrapEnvelope } from './conn
 	}
 
 	const ATTRIBUTES = {
-		'data-ln-api-connector':                { type: 'marker', description: 'Mounts API connector bridging REST backend and ln-ashlar data coordinators' },
+		'data-ln-api-connector':                { type: 'marker', description: 'Mounts API connector bridging REST backend and Ashlar data coordinators' },
 		'data-ln-api-base-url':                 { prop: 'baseUrl',    read: attrStr, type: 'string', fallback: '', effect: _syncAttribute, description: 'Base URL endpoint for API requests' },
 		'data-ln-api-path':                     { prop: 'path',       read: _readPath, type: 'string', fallback: '', effect: _syncAttribute, description: 'Resource path appended to base URL' },
 		'data-ln-api-endpoint':                 { read: _readPath, type: 'string', fallback: '', effect: _syncAttribute, description: 'Alias for data-ln-api-path' },

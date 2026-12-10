@@ -1,5 +1,5 @@
 // ==========================================================================
-// ln-ashlar SPA starter — module-concatenation build
+// Ashlar SPA starter — module-concatenation build
 // ==========================================================================
 // Authoring model: one folder per module under src/, each holding up to three
 // files that share the folder name's intent — a .html snippet, a .js
@@ -12,7 +12,7 @@
 //   • CSS  — module .scss files aggregated and compiled via Dart Sass
 //
 // No per-file bundling: the .js files are plain, self-contained scripts that
-// only use the public globals exposed by the ln-ashlar bundle, so a literal
+// only use the public globals exposed by the Ashlar bundle, so a literal
 // concatenation is all that is needed.
 // ==========================================================================
 

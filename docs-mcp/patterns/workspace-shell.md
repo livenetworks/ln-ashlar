@@ -3,7 +3,7 @@ name: workspace-shell
 classification: pattern
 status: draft
 domain: frontend
-summary: Three-column full-height split workspace (navigation sidebar, flush grouped issue list/board, collapsible detail inspector) using the enterprise-edge skin and ln-ashlar primitives.
+summary: Three-column full-height split workspace (navigation sidebar, flush grouped issue list/board, collapsible detail inspector) using the enterprise-edge skin and Ashlar primitives.
 source:
   - demo/workspace/index.html
   - demo/workspace/workspace.css
@@ -21,7 +21,7 @@ The default [`app-shell`](../css/app-shell.md) uses a fixed full-width global to
 
 - **Three Full-Height Panes (`100dvh`):** Left navigation sidebar, center edge-to-edge work canvas, and a collapsible right detail inspector — all reaching the top edge of the viewport with independent per-pane headers and 1px hairline dividers.
 - **Skin vs. Layout Separation:** A structural skin (`data-skin="enterprise-edge"`) provides the visual craft (flat resting surfaces and inputs, preserved floating overlay shadows, crisp 3–16px radii, subtle button borders, fast transitions, and full-width container geometry), paired with `data-density="compact"`. The three-column grid itself is authored at the workspace layout/design layer.
-- **Zero-Framework Interactivity:** Collapsible sidebar/inspector/tree panels (`ln-toggle`), filter & appearance menus (`ln-popover`), issue creation (`ln-modal` + `ln-validate`), and status feedback (`ln-toast`) run directly on native `ln-ashlar` components with a thin Layer 2 coordinator.
+- **Zero-Framework Interactivity:** Collapsible sidebar/inspector/tree panels (`ln-toggle`), filter & appearance menus (`ln-popover`), issue creation (`ln-modal` + `ln-validate`), and status feedback (`ln-toast`) run directly on native Ashlar components with a thin Layer 2 coordinator.
 
 ---
 

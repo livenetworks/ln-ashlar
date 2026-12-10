@@ -1,10 +1,10 @@
-<!-- ln-page: title="Write Workflow — ln-ashlar" h1="Write Workflow" -->
+<!-- ln-page: title="Write Workflow — Ashlar" h1="Write Workflow" -->
 
 <!-- Overview -->
 <section class="section-card">
 	<header><h3>Overview &amp; Philosophy</h3></header>
 	<main>
-		<p>This page demonstrates the declarative <strong>form &rarr; data-layer write pipeline</strong> in <code>ln-ashlar</code>: a standard <code>&lt;form data-ln-form data-ln-data-coordinator-scope&gt;</code> serves as the single universal write-entry point. No application JavaScript constructs manual mutation events &mdash; a valid submit is left native, and <code>ln-data-coordinator</code> intercepts it at the document level, serializing input values, determining the effective HTTP method (<code>POST</code> &rarr; create, <code>PUT</code>/<code>PATCH</code> &rarr; update), and routing the mutation through the store &rarr; connector pipeline.</p>
+		<p>This page demonstrates the declarative <strong>form &rarr; data-layer write pipeline</strong> in Ashlar: a standard <code>&lt;form data-ln-form data-ln-data-coordinator-scope&gt;</code> serves as the single universal write-entry point. No application JavaScript constructs manual mutation events &mdash; a valid submit is left native, and <code>ln-data-coordinator</code> intercepts it at the document level, serializing input values, determining the effective HTTP method (<code>POST</code> &rarr; create, <code>PUT</code>/<code>PATCH</code> &rarr; update), and routing the mutation through the store &rarr; connector pipeline.</p>
 		<p class="text-sm text-sunken">Here the form carries a named scope (<code>data-ln-data-coordinator-scope="wwf-documents"</code>) matched against the coordinator by name. The scoped form still carries real HTML <code>action</code> and <code>method</code> attributes along with <code>data-ln-form-action-edit</code>, providing seamless progressive enhancement and native HTML fallback if JavaScript is disabled.</p>
 	</main>
 </section>

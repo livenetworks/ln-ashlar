@@ -102,7 +102,7 @@ cache.invalidate({ sort: newSort, filters: {}, search: '' });
 
 ### Why View Components (`ln-table` / `ln-list`) Own Windowing Parameters
 
-In `ln-ashlar`, `windowSize`, `pageSize` (`window-page`), and `threshold` (`window-threshold`) are owned by the **View Component** rather than the Transport Gateway (`ln-api-connector`).
+In Ashlar, `windowSize`, `pageSize` (`window-page`), and `threshold` (`window-threshold`) are owned by the **View Component** rather than the Transport Gateway (`ln-api-connector`).
 
 1. **Separation of Viewport Concerns:** The view component manages DOM layout, row heights, and scroll containers. A large data grid table on the main dashboard may require `pageSize: 200` to maximize scroll throughput, whereas a compact side-panel dropdown list backed by the same API endpoint may require `pageSize: 20`.
 2. **Page-Aligned Caching & Pre-fetching:** Requests are aligned to clean page multiples (`offset = 0`, `offset = 200`, `offset = 400`). When scrolling approaches `threshold` rows before an unloaded boundary, `ensure()` triggers pre-fetching for the next page chunk seamlessly.

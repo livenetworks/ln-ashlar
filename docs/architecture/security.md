@@ -1,12 +1,12 @@
 # Security Architecture & Best Practices
 
-This document outlines the security architecture, threat model mitigations, and best practices implemented in the `ln-ashlar` framework. It serves as a guide for developers to build safe, compliant, and secure local-first web applications.
+This document outlines the security architecture, threat model mitigations, and best practices implemented in the Ashlar framework. It serves as a guide for developers to build safe, compliant, and secure local-first web applications.
 
 ---
 
 ## 🛡️ Security Paradigm: Defense-in-Depth
 
-`ln-ashlar` is designed around a **secure-by-default** doctrine. Because it is a hybrid SCSS/vanilla JS framework operating close to the DOM, it implements strict, proactive client-side defenses to protect user data, prevent Cross-Site Scripting (XSS), and secure sensitive storage without degrading performance.
+Ashlar is designed around a **secure-by-default** doctrine. Because it is a hybrid SCSS/vanilla JS framework operating close to the DOM, it implements strict, proactive client-side defenses to protect user data, prevent Cross-Site Scripting (XSS), and secure sensitive storage without degrading performance.
 
 ```
                   ┌─────────────────────────────────────────┐
@@ -34,7 +34,7 @@ This document outlines the security architecture, threat model mitigations, and 
 
 ## 1. Cryptographic Utility Layer (`ln-core/crypto.js`)
 
-`ln-ashlar` provides a robust, built-in cryptographic utility module under its core barrel. This module leverages the native high-performance browser **Web Crypto API** to perform secure, asynchronous cryptographic operations without requiring bulky external libraries.
+Ashlar provides a robust, built-in cryptographic utility module under its core barrel. This module leverages the native high-performance browser **Web Crypto API** to perform secure, asynchronous cryptographic operations without requiring bulky external libraries.
 
 ### Core Cryptographic Helpers
 These functions are defined in `components/ln-core/crypto.js` and re-exported under `window.lnCore`:
@@ -102,7 +102,7 @@ window.lnCore.setStorageKey("your-secure-session-or-user-derived-secret");
 
 ## 3. Strict Content Security Policy (CSP) Compliance
 
-Older versions of DOM frameworks evaluated dynamic code snippets or templates using dangerous Javascript parsing (e.g., `new Function()` or `eval`). In `ln-ashlar`, **all dynamic eval vectors have been entirely removed**, enabling developers to deploy highly secure, strict Content Security Policies (CSP) without specifying `'unsafe-eval'`.
+Older versions of DOM frameworks evaluated dynamic code snippets or templates using dangerous Javascript parsing (e.g., `new Function()` or `eval`). In Ashlar, **all dynamic eval vectors have been entirely removed**, enabling developers to deploy highly secure, strict Content Security Policies (CSP) without specifying `'unsafe-eval'`.
 
 ### Registry-Based Mapper Resolution
 Rather than parsing raw string expressions out of inline `<script data-ln-mapper>` tags, the `data-ln-data-coordinator` leverages a safe, compiled **Mapper Registry Pattern**:
@@ -146,7 +146,7 @@ Rather than parsing raw string expressions out of inline `<script data-ln-mapper
 
 ## 4. Sensitive DOM-Attribute Protection
 
-Exposing API tokens, basic auth passphrases, or custom header credentials inside HTML markup invites data extraction via client-side XSS attacks or malicious browser extensions. `ln-ashlar` strictly enforces credential safety:
+Exposing API tokens, basic auth passphrases, or custom header credentials inside HTML markup invites data extraction via client-side XSS attacks or malicious browser extensions. Ashlar strictly enforces credential safety:
 
 * **No DOM-Exposed Secrets**: Custom credential attributes (such as `data-ln-api-credentials`) are deprecated and removed. 
 * **Implicit Same-Origin Credentials**: Connectors (`data-ln-api-connector` and `data-ln-couchdb-connector`) default to safe credential transmission (`credentials: 'same-origin'`). This relies on secure, HttpOnly session cookies managed by the browser, which are invisible to client-side scripts.
@@ -176,7 +176,7 @@ A primary security threat in single-page applications is **reflected Cross-Site 
 
 ### Safe Core Helpers
 
-`ln-ashlar` enforces security by separating route mounting from data binding. The framework provides two core helpers (`fillTemplate` and `fill`) designed specifically to make dynamic text and data injections safe by default.
+Ashlar enforces security by separating route mounting from data binding. The framework provides two core helpers (`fillTemplate` and `fill`) designed specifically to make dynamic text and data injections safe by default.
 
 #### 1. `fillTemplate(clone, data)` (Text-Node Substitution)
 For substitutions that live inside inline template text nodes (e.g. `<h1>Profile: {{username}}</h1>`), `fillTemplate` walks only text nodes in the cloned template using the browser's native `TreeWalker(clone, NodeFilter.SHOW_TEXT)`.

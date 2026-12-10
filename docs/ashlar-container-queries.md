@@ -1,10 +1,10 @@
-# Container Queries — ln-ashlar
+# Container Queries — Ashlar
 
 ---
 
 ## Philosophy
 
-Components in ln-ashlar do not know where they will be placed. A card grid rendered in a wide main column, a narrow modal, or a sidebar panel must adapt correctly in all three contexts — without the consuming project writing layout-specific overrides.
+Components in Ashlar do not know where they will be placed. A card grid rendered in a wide main column, a narrow modal, or a sidebar panel must adapt correctly in all three contexts — without the consuming project writing layout-specific overrides.
 
 CSS Container Queries make this possible: the **parent** declares a container context, and the **child** adapts to the available space of that parent — not the viewport.
 

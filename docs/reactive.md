@@ -1,6 +1,6 @@
 # Reactive Architecture Reference
 
-How ln-ashlar components manage state and drive DOM updates. Covers the core DOM primitives (`fill`, `renderList`) and the `createBatcher` microtask scheduler.
+How Ashlar components manage state and drive DOM updates. Covers the core DOM primitives (`fill`, `renderList`) and the `createBatcher` microtask scheduler.
 
 For the high-level pattern summary, see [components/COMPONENTS.md — Reactive Rendering Pattern](../components/COMPONENTS.md).
 
@@ -8,7 +8,7 @@ For the high-level pattern summary, see [components/COMPONENTS.md — Reactive R
 
 ## Two-Layer State Model
 
-Every ln-ashlar component has two state layers that serve different purposes. They are not alternatives — they work together.
+Every Ashlar component has two state layers that serve different purposes. They are not alternatives — they work together.
 
 ### External State — Attributes
 
@@ -198,7 +198,7 @@ renderList(
 
 ## State Synchronization & Microtask Batching
 
-ln-ashlar components manage internal state directly on component instances (or via `ln-data-store` for domain entities) rather than heavyweight reactive proxy wrappers, maintaining the DOM and attributes as the observable single source of truth.
+Ashlar components manage internal state directly on component instances (or via `ln-data-store` for domain entities) rather than heavyweight reactive proxy wrappers, maintaining the DOM and attributes as the observable single source of truth.
 
 ---
 

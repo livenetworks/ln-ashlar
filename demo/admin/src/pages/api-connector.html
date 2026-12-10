@@ -1,10 +1,10 @@
-<!-- ln-page: title="API Connector — ln-ashlar" h1="API Connector" -->
+<!-- ln-page: title="API Connector — Ashlar" h1="API Connector" -->
 
 <section class="section-card">
 	<header><h3>Overview &amp; Architecture</h3></header>
 	<main>
 		<p>Applied to a gateway element via <code>data-ln-api-connector</code> inside a coordinator tree, <code>ln-api-connector</code> encapsulates all connection parameters (base URLs, auth tokens, headers, and paths). It listens for request CustomEvents (<code>ln-api-connector:request-query</code>, <code>create</code>, <code>update</code>, <code>delete</code>), attaches a forced <code>X-LN-Response: data</code> header, and issues RESTful <code>fetch()</code> calls. Upon resolution, it parses JSON payloads and emits <code>ln-api-connector:data</code> or mutation response events to the parent coordinator.</p>
-		<p>In the decoupled 3-tier data lifecycle of <code>ln-ashlar</code>, the <strong>Transport Gateway</strong> owns all networking credentials and endpoints, remaining completely blind to database caches and schemas while keeping cache stores and UI presenters strictly network-agnostic.</p>
+		<p>In the decoupled 3-tier data lifecycle of Ashlar, the <strong>Transport Gateway</strong> owns all networking credentials and endpoints, remaining completely blind to database caches and schemas while keeping cache stores and UI presenters strictly network-agnostic.</p>
 
 		<div class="alert-box" style="margin: var(--size-md) 0; padding: var(--size-md); background: var(--bg-sunken); border-left: 4px solid var(--color-primary); border-radius: var(--radius-sm);">
 			<h4 style="margin-top: 0; color: var(--color-primary); display: flex; align-items: center; gap: var(--size-xs);">
@@ -26,7 +26,7 @@
 		<div data-ln-api-connector
 		     data-ln-api-base-url="https://jsonplaceholder.typicode.com"
 		     data-ln-api-path="/posts"
-		     data-ln-api-headers='{"X-Test-Header": "ln-ashlar-telemetry"}'
+		     data-ln-api-headers='{"X-Test-Header": "ashlar-telemetry"}'
 		     id="demo-api-connector"></div>
 	</main>
 </section>
@@ -51,7 +51,7 @@
 					</div>
 					<div class="form-element">
 						<label for="cfg-headers">Headers (JSON String)</label>
-						<textarea id="cfg-headers" style="font-family: monospace; min-height: 80px;">{"X-Test-Header": "ln-ashlar-telemetry"}</textarea>
+						<textarea id="cfg-headers" style="font-family: monospace; min-height: 80px;">{"X-Test-Header": "ashlar-telemetry"}</textarea>
 					</div>
 					<button type="submit" class="btn" style="align-self: flex-start;">Apply DOM Attribute Mutations</button>
 				</form>
@@ -189,7 +189,7 @@
 
 	document.getElementById('btn-create').addEventListener('click', function() {
 		const title = document.getElementById('trig-create-title').value;
-		const detail = { data: { title: title, body: 'ln-ashlar local-first payload', userId: 1 }, tempId: 'temp_12345' };
+		const detail = { data: { title: title, body: 'Ashlar local-first payload', userId: 1 }, tempId: 'temp_12345' };
 		writeTelemetry('IN', 'ln-api-connector:request-create', detail);
 		connectorEl.dispatchEvent(new CustomEvent('ln-api-connector:request-create', { detail: detail }));
 	});

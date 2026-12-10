@@ -94,7 +94,7 @@ After processing by `ln-external-links`:
 
 ## 4. CSS Styling & Behavioral Concept
 
-The injected hint is hidden by a rule that ships in `ln-ashlar-core.css`; no `.sr-only` utility is needed:
+The injected hint is hidden by a rule that ships in `ashlar-core.css`; no `.sr-only` utility is needed:
 
 ```scss
 // components/ln-external-links/ln-external-links.scss
@@ -114,7 +114,7 @@ The injected hint is hidden by a rule that ships in `ln-ashlar-core.css`; no `.s
 ### Common Pitfalls & Anti-patterns
 
 > [!CAUTION]
-> 1. **Missing core stylesheet:** Omitting `ln-ashlar-core.css` (which carries the `[data-ln-external-links-hint]` rule) will cause the hidden text `(opens in new tab)` to render visibly on the page.
+> 1. **Missing core stylesheet:** Omitting `ashlar-core.css` (which carries the `[data-ln-external-links-hint]` rule) will cause the hidden text `(opens in new tab)` to render visibly on the page.
 > 2. **Subdomain Links Treated as External:** Links pointing to different subdomains (e.g. `api.domain.com` vs `domain.com`) are correctly recognized as external because hostnames differ.
 
 ---

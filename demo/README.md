@@ -1,6 +1,6 @@
-# 🛠️ ln-ashlar Demo Infrastructure
+# 🛠️ Ashlar Demo Infrastructure
 
-This directory contains the codebase, assets, and templates for demonstrating the `ln-ashlar` UI library components.
+This directory contains the codebase, assets, and templates for demonstrating the Ashlar UI library components.
 
 ---
 

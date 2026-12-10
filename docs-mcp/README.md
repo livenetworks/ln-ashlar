@@ -1,17 +1,17 @@
-# docs-mcp — User Documentation Corpus for ln-ashlar
+# docs-mcp — User Documentation Corpus for Ashlar
 
-This directory is the **sole source** indexed and served by the `ln-ashlar` MCP server.
+This directory is the **sole source** indexed and served by the Ashlar MCP server.
 The goal: ensure all agents, developers, and library users share the exact same mindset—specifically, which attributes exist, what values they accept, which events are emitted, alongside ready-to-copy HTML markup templates.
 
 ## Architectural Overview: Dual-Core Capabilities (SSR & SPA) & Dual CSS Engine
 
-All agents consuming this corpus must understand that `ln-ashlar` supports **two distinct application architectures** on the same DOM-First foundation, alongside **Dual CSS Engine Support**:
+All agents consuming this corpus must understand that Ashlar supports **two distinct application architectures** on the same DOM-First foundation, alongside **Dual CSS Engine Support**:
 
-1. **Server-Rendered HTML (SSR Mode):** Progressive enhancement for backend frameworks (Laravel, Go, Django, Rails) where the server delivers HTML and `ln-ashlar` auto-activates interactivity via `data-ln-*` attributes.
+1. **Server-Rendered HTML (SSR Mode):** Progressive enhancement for backend frameworks (Laravel, Go, Django, Rails) where the server delivers HTML and Ashlar auto-activates interactivity via `data-ln-*` attributes.
 2. **Client-Side Single Page Applications (SPA / JSON Mode):** Pure client-side SPAs consuming REST/JSON APIs powered by `ln-router` (path routing & region swapping), `hash.js` (compound hash state & deep-linking), `ln-http`/`ln-api-connector` (async JSON API client), `lnCore.renderList`/`lnCore.fill` (client-side template binding), and `spa-starter/` (modular Layer 2 coordinators event-driven via `ln-router:navigated`).
 3. **Dual CSS Engine (Ashlar SCSS & Tailwind CSS v4):** 
-   - **Native Ashlar SCSS (`ln-ashlar.css`):** Class-free semantic styling, design tokens, and optimized CSSOM selector hierarchies.
-   - **Tailwind CSS v4 (`ln-ashlar-tailwind.css`):** A semantic component visual engine built with Tailwind v4 `@theme` tokens (`theme/tailwind/`) delivering 100% HTML markup parity with Native Ashlar SCSS—HTML stays semantic and free of presentational utility classes.
+   - **Native Ashlar SCSS (`ashlar.css`):** Class-free semantic styling, design tokens, and optimized CSSOM selector hierarchies.
+   - **Tailwind CSS v4 (`ashlar-tailwind.css`):** A semantic component visual engine built with Tailwind v4 `@theme` tokens (`theme/tailwind/`) delivering 100% HTML markup parity with Native Ashlar SCSS—HTML stays semantic and free of presentational utility classes.
 
 ## Audience and Layers
 

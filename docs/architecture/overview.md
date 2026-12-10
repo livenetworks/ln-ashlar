@@ -1,19 +1,19 @@
 # Architect Overview Guide
 
-Welcome to the `ln-ashlar` Architect Overview Guide. This is the master "read-this-first" document designed to introduce developers and system architects to the technical core of the framework. It explains our DOM-First doctrine, provides inventories of our mixins and components, outlines the override architecture, and walks through integrating the library into a new project.
+Welcome to the Ashlar Architect Overview Guide. This is the master "read-this-first" document designed to introduce developers and system architects to the technical core of the framework. It explains our DOM-First doctrine, provides inventories of our mixins and components, outlines the override architecture, and walks through integrating the library into a new project.
 
 ---
 
 ## 🏛️ The DOM-First Doctrine
 
-`ln-ashlar` is built on a simple technical reality: **the browser works natively with the DOM, not a Virtual DOM.** 
+Ashlar is built on a simple technical reality: **the browser works natively with the DOM, not a Virtual DOM.** 
 
-Modern frameworks often force developers to download megabytes of client-side JavaScript, compile it in runtime, and display blank skeleton loaders while waiting for cascading API request waterfalls. `ln-ashlar` takes the opposite approach:
+Modern frameworks often force developers to download megabytes of client-side JavaScript, compile it in runtime, and display blank skeleton loaders while waiting for cascading API request waterfalls. Ashlar takes the opposite approach:
 
 1. **Server-Rendered structure, client-rendered behavior:** The server (Laravel, Go, Rails, etc.) generates the complete, semantic HTML. The browser paints it immediately. A lightweight, native `MutationObserver` registers and binds vanilla JS components dynamically.
 2. **HTML describes WHAT, not HOW:** HTML markup should only consist of semantic tags and structural elements. Visual details belong exclusively in SCSS.
 3. **Pure SCSS Styling via `@include`:** We strictly forbid Tailwind-style utility classes in markup (avoid classes like `flex`, `grid-cols-4`, `text-red-500`). Markup is styled by applying SCSS mixins to semantic selectors (e.g., `#user-table { @include table-base; }`).
-4. **Zero Dependencies:** To ensure decades of stability and no transitive npm runtime tree, `ln-ashlar` contains zero runtime dependencies. This does not extend to `npm` packages served over a CDN — jsDelivr distributes `@tabler/icons` (see the [Dynamic SVG Icon Trust Boundary](security.md#7-dynamic-svg-icon-trust-boundary-ln-icons)), so a compromised release of that package would still propagate through the CDN into the page.
+4. **Zero Dependencies:** To ensure decades of stability and no transitive npm runtime tree, Ashlar contains zero runtime dependencies. This does not extend to `npm` packages served over a CDN — jsDelivr distributes `@tabler/icons` (see the [Dynamic SVG Icon Trust Boundary](security.md#7-dynamic-svg-icon-trust-boundary-ln-icons)), so a compromised release of that package would still propagate through the CDN into the page.
 
 ---
 
@@ -22,13 +22,13 @@ Modern frameworks often force developers to download megabytes of client-side Ja
 ### 1. The Ban on Utility Classes
 Utility classes couple your HTML structure directly to a specific visual layout. If you want to change a grid from 3 columns to 4, or alter a card's padding, you have to rewrite your HTML templates. 
 
-In `ln-ashlar`, the visual styling contract is fully decoupled from your markup:
+In Ashlar, the visual styling contract is fully decoupled from your markup:
 * **HTML** describes the **concept** (e.g., `<article id="news-item">`).
 * **SCSS** describes the **presentation** (e.g., `#news-item { @include card; }`).
 This keeps your templates clean, readable, and highly maintainable.
 
 ### 2. The Two-Layer SCSS Design
-Every visual style in `ln-ashlar` is split into two layers:
+Every visual style in Ashlar is split into two layers:
 * **Mixins (Recipes):** Located in `theme/config/mixins/`. These contain raw visual declarations (padding, borders, layouts) but generate no CSS output on their own.
 * **Components (Applications):** Located in `theme/components/`. These apply the mixin recipes to default selectors (like `table`, `input`, or `.btn` class) for easy prototyping.
 
@@ -62,7 +62,7 @@ We enforce a strict separation of concerns in our styling values. Spacing is gov
 
 ## 🎛️ CSS Mixin Inventory
 
-Here are the core SCSS mixins available in `ln-ashlar` and guidance on when to use them:
+Here are the core SCSS mixins available in Ashlar and guidance on when to use them:
 
 | Mixin | Location | When to Use |
 | :--- | :--- | :--- |
@@ -165,7 +165,7 @@ If a component's default style doesn't fit your layout, exclude it from your bun
 
 ## 🚀 New Project Integration Guide
 
-Setting up a new project with `ln-ashlar` is simple. Follow this folder structure to maintain the two-layer cascade:
+Setting up a new project with Ashlar is simple. Follow this folder structure to maintain the two-layer cascade:
 
 ### 1. Folder Layout
 ```
@@ -182,17 +182,17 @@ resources/
 ```
 
 ### 2. Structuring `main.scss`
-Import `ln-ashlar` configuration first, apply overrides, and import components:
+Import Ashlar configuration first, apply overrides, and import components:
 ```scss
-// 1. Import ln-ashlar SCSS tokens, mixins, and defaults
-@use 'ln-ashlar/theme/config/tokens' as *;
-@use 'ln-ashlar/theme/config/mixins' as *;
+// 1. Import Ashlar SCSS tokens, mixins, and defaults
+@use '@livenetworks/ashlar/theme/config/tokens' as *;
+@use '@livenetworks/ashlar/theme/config/mixins' as *;
 
 // 2. Load your brand-specific variables (rebind vocabulary tokens)
 @use 'config/tokens';
 
 // 3. Load core components
-@use 'ln-ashlar/theme/ln-ashlar';
+@use '@livenetworks/ashlar/theme/ashlar';
 
 // 4. Style your application views using semantic selectors
 @use 'config/mixins';
@@ -211,10 +211,10 @@ Import `ln-ashlar` configuration first, apply overrides, and import components:
 Import the library bundle and configure your data layer:
 ```javascript
 // 1. Import and auto-initialize JS components
-import 'ln-ashlar/components/index.js';
+import '@livenetworks/ashlar';
 
 // 2. Register a Domain Data Mapper
-import { registerDataMapper, setStorageKey } from 'ln-ashlar/components/ln-core';
+import { registerDataMapper, setStorageKey } from '@livenetworks/ashlar/components/ln-core/index.js';
 
 registerDataMapper('tasks', {
   ingress(serverRaw) {

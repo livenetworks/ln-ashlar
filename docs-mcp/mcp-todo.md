@@ -213,7 +213,7 @@
 
 ### НЕ се портира (одлука 2026-07-11)
 
-- `.claude/skills/ln-ashlar/**` — имплементациска референца; components/css/guides веќе го покриваат теренот (порт = дупликат + дрифт)
+- `.claude/skills/Ashlar/**` — имплементациска референца; components/css/guides веќе го покриваат теренот (порт = дупликат + дрифт)
 - `html/`, `css/`, `js/`, `architecture/**` — покриено со doctrine/
 - `frontend-design/` — Anthropic artifact-естетика; противречи на дизајн-јазикот за data tools (scroll-triggered анимации, „bold" фонтови)
 - `laravel/`, `database/`, `ln-starter/` — каменолом за ИДНИОТ backend корпус (види „Идни корпуси")
@@ -227,7 +227,7 @@
 
 Федериран модел: **дрифтува ли од код → живее со кодот; нема код → централно.** Серверот (Проект 2) индексира повеќе корпус-корени (config-низа); селекцијата е декларирана припадност преку `domain:` во frontmatter, НЕ динамична композиција. Парсер-импликации: `refactor-todo.md` §3.
 
-- **frontend** — овој корпус (`ln-ashlar/docs-mcp/`); сите постоечки документи носат експлицитно `domain: frontend` (batch дотагирано 2026-07-11).
+- **frontend** — овој корпус (`Ashlar/docs-mcp/`); сите постоечки документи носат експлицитно `domain: frontend` (batch дотагирано 2026-07-11).
 - **backend** — иден корпус во ln-starter репото (`ln-starter/docs-mcp/`, ист контракт и темплејти, ист commit-принцип); каменолом: `.claude/skills/laravel/`, `database/`, `ln-starter/`.
 - **process** — код-неврзани процедури (git конвенции, code-review правила, ISO); централен — „само документација" репо е безбедно САМО овде, зашто нема код од кој да дрифтува; каменолом: `.claude/skills/iso-ai-assistant/`, `doc-discipline/`.
 

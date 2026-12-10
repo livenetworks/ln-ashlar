@@ -3,7 +3,7 @@ name: data-flow
 classification: doctrine
 status: stable
 domain: frontend
-summary: Unidirectional data flow in ln-ashlar - concern boundaries, template binding matrix, and dynamic form synchronization.
+summary: Unidirectional data flow in Ashlar - concern boundaries, template binding matrix, and dynamic form synchronization.
 source: docs/architecture/data-flow.md
 tags: [doctrine, data-flow, events, templates, forms]
 ---
@@ -12,13 +12,13 @@ tags: [doctrine, data-flow, events, templates, forms]
 
 ## Summary
 
-This document explains how data flows unidirectionally through `ln-ashlar` across the boundaries of its core components. It maps the responsibilities of the four major concerns (Data, Render, Submit, Validate), details the decision matrix for data-to-DOM rendering (`{{ }}` vs. `data-ln-field`), and details form binding and region filling strategies.
+This document explains how data flows unidirectionally through Ashlar across the boundaries of its core components. It maps the responsibilities of the four major concerns (Data, Render, Submit, Validate), details the decision matrix for data-to-DOM rendering (`{{ }}` vs. `data-ln-field`), and details form binding and region filling strategies.
 
 ---
 
 ## 1. The Four Concerns
 
-`ln-ashlar` divides data operations into four isolated concerns. Concerns must only interact via events and never directly manipulate or query another concern's private states:
+Ashlar divides data operations into four isolated concerns. Concerns must only interact via events and never directly manipulate or query another concern's private states:
 
 | # | Concern | Component(s) | Primary Responsibility |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Data moves strictly in predictable, asynchronous loops:
 
 ## 3. Template Syntax Decision Matrix
 
-`ln-ashlar` features three ways to map data fields onto DOM nodes. Choosing the correct mechanism depends on **who** populates the element and **when** it occurs:
+Ashlar features three ways to map data fields onto DOM nodes. Choosing the correct mechanism depends on **who** populates the element and **when** it occurs:
 
 | Mechanism | Syntax | Processor | Lifecycle | Use Case |
 |---|---|---|---|---|

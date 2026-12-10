@@ -1,8 +1,8 @@
 # JS Components — Conventions and Patterns
 
-## ln-ashlar Project Architecture (mandatory)
+## Ashlar Project Architecture (mandatory)
 
-Every project using ln-ashlar JS components **MUST** follow three layers:
+Every project using Ashlar JS components **MUST** follow three layers:
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -13,7 +13,7 @@ Every project using ln-ashlar JS components **MUST** follow three layers:
 │  Components (reusable)                               │
 │  State + CRUD + request listeners + notifications    │
 ├─────────────────────────────────────────────────────┤
-│  ln-ashlar (library)                                 │
+│  Ashlar (library)                                 │
 │  ln-toggle, ln-accordion, ln-modal, ln-toast...      │
 └─────────────────────────────────────────────────────┘
 ```
@@ -164,7 +164,7 @@ _component.prototype.open = function () {
 
 ### Off-Doctrine: Checkbox State (The "Checkbox Hack")
 
-While utilizing an `<input type="checkbox">` and the CSS sibling selector (`:checked ~ .menu`) is a common "pure CSS" pattern for toggling dropdowns or modals, it is **off-doctrine** for `ln-ashlar` components and must not be used:
+While utilizing an `<input type="checkbox">` and the CSS sibling selector (`:checked ~ .menu`) is a common "pure CSS" pattern for toggling dropdowns or modals, it is **off-doctrine** for Ashlar components and must not be used:
 
 1. **Non-Observable Programmatic Updates:** Changing `.checked = true` programmatically via JavaScript **does not** dispatch native browser `'change'` or `'input'` events. It also **does not** trigger the `MutationObserver` (which only watches attribute modifications in the HTML markup). This completely breaks the reactive attribute-driven bridge.
 2. **Broken Encapsulation:** A checkbox lives inside or beside the component. To read or write state, external coordinators or other components would have to query the internal DOM structure (e.g., `modal.querySelector('input[type="checkbox"]').checked`), exposing private details.
@@ -437,7 +437,7 @@ The architecture follows the **Mediator pattern** (GoF): components do not commu
 
 ### Canonical Example: ln-accordion / ln-toggle
 
-The ln-ashlar library already implements this:
+The Ashlar library already implements this:
 
 - **ln-toggle** is a component (state layer): `data-ln-toggle` attribute is the single source of truth. MutationObserver detects attribute changes → applies `.open` class, emits `ln-toggle:open` / `ln-toggle:close`. The component exposes no state-mutating method; consumers write the attribute.
 - **ln-accordion** is a coordinator (mediator): listens to `ln-toggle:open` from children, sets `data-ln-toggle="close"` on siblings. **Never** reaches into a sibling's instance — writes the attribute and lets each toggle's own observer run its own close pipeline. Emits its own `ln-accordion:change`.
@@ -459,7 +459,7 @@ Toggle **doesn't know** that other toggles exist. Accordion **doesn't know** abo
 
 The same pattern scales from library to application:
 
-| ln-ashlar (library) | Project (application) | Role |
+| Ashlar (library) | Project (application) | Role |
 |---|---|---|
 | ln-toggle | ln-profile, ln-playlist, ln-deck | Component (state + events) |
 | ln-accordion | ln-mixer (coordinator) | Mediator (event wiring) |
@@ -589,7 +589,7 @@ import './ln-{name}/ln-{name}.scss';
 
 ## Request Events — Details
 
-> Architecture is defined in [ln-ashlar Project Architecture](#ln-ashlar-project-architecture-mandatory). This section covers technical details only.
+> Architecture is defined in [Ashlar Project Architecture](#ashlar-project-architecture-mandatory). This section covers technical details only.
 
 ### Implementation in Component
 

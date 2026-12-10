@@ -33,7 +33,7 @@ Define your custom CDN endpoint before importing the library:
 <script>
   window.LN_ICON_CUSTOM_CDN = "https://cdn.mycompany.com/assets/icons";
 </script>
-<script src="dist/ln-ashlar.iife.js" defer></script>
+<script src="dist/ashlar.iife.js" defer></script>
 
 <!-- Renders icon from your custom CDN -->
 <svg class="ln-icon" aria-hidden="true">

@@ -1,8 +1,8 @@
 # The Coordinator Doctrine
 
-In `ln-ashlar`, the **Coordinator** is an architectural pattern that acts as the decoupled "brain" of a multi-component layout or data flow. 
+In Ashlar, the **Coordinator** is an architectural pattern that acts as the decoupled "brain" of a multi-component layout or data flow. 
 
-Instead of building massive, monophonic components that try to own state, layout, user interaction, and data transport all at once, `ln-ashlar` decomposes systems into lightweight, independent **primitives** (like toggles, caches, and forms) and glues them together using **Coordinators**.
+Instead of building massive, monophonic components that try to own state, layout, user interaction, and data transport all at once, Ashlar decomposes systems into lightweight, independent **primitives** (like toggles, caches, and forms) and glues them together using **Coordinators**.
 
 ---
 
@@ -59,7 +59,7 @@ One protocol, three outcomes, no special-casing anywhere. The cancelable gate is
 
 ## 🎭 The Two Flavours of Coordinators
 
-Coordinators in `ln-ashlar` operate at both the **Presentation (UI) Layer** and the **Data Layer**.
+Coordinators in Ashlar operate at both the **Presentation (UI) Layer** and the **Data Layer**.
 
 ### A. Presentation Layer Coordinators (UI)
 These are visual components designed to coordinate layout primitives. They are lightweight, completely headless (they don't generate HTML or inject raw styles), and purely orchestrate.
@@ -311,7 +311,7 @@ See the mode-toggle markup and coordinator wiring in [`components/ln-modal/READM
 
 ## ⚡ Route & Feature Coordinators: The Authentic Ashlar Pattern
 
-In `ln-ashlar`, page and route coordinators are **authentic Layer 2 Ashlar components**. They are not loose script tags with global `document.addEventListener` listeners, nor are they heavy pseudo-classes with manual `mount()`/`unmount()` glue code.
+In Ashlar, page and route coordinators are **authentic Layer 2 Ashlar components**. They are not loose script tags with global `document.addEventListener` listeners, nor are they heavy pseudo-classes with manual `mount()`/`unmount()` glue code.
 
 Instead, they strictly adhere to core Ashlar component doctrines:
 1. **Self-Registration via `registerComponent`**: Automatically discovered and instantiated by the kernel's shared `MutationObserver` whenever their host element (`data-ln-tenant-editor`, `data-ln-tenants`) enters the DOM.
@@ -322,7 +322,7 @@ Instead, they strictly adhere to core Ashlar component doctrines:
 
 #### Canonical Example: The Tenant Coordinators (`tenants.js` & `tenant-editor.js`)
 
-Below are the two standard coordinator patterns in `ln-ashlar`:
+Below are the two standard coordinator patterns in Ashlar:
 
 ##### 1. Lean Declarative Event Mediator (`tenants.js`)
 When a view's markup is already driven by standard Ashlar primitives (`data-ln-table`, `data-ln-modal`, `data-ln-data-coordinator`), the coordinator is authored as a lightweight IIFE mediator (~20–40 lines). It has zero classes, zero router dependencies, and only forwards events:

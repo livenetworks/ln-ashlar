@@ -1,4 +1,4 @@
-# ln-ashlar Project Rules
+# Ashlar Project Rules
 
 > 📜 **Standalone Document:** Full human- and AI-readable engineering doctrines are maintained in [DOCTRINE.md](../DOCTRINE.md).
 
@@ -7,7 +7,7 @@
 ### A. Three-Layer Architecture
 - **Layer 1: Component (Reusable Data & DOM Layer)**: Manages state, CRUD, internal child DOM. Does NOT open modals, show toasts, or read external forms.
 - **Layer 2: Coordinator (Project UI Wiring & Mediator)**: Catches UI triggers (clicks, form submits), dispatches request events, bridges attributes across components, reacts to notification events (toasts/modals).
-- **Layer 3: ln-ashlar Core**: Low-level primitives (`ln-core`), utilities (`fill`, `buildDict`, `interceptValueProperty`), and base components.
+- **Layer 3: Ashlar Core**: Low-level primitives (`ln-core`), utilities (`fill`, `buildDict`, `interceptValueProperty`), and base components.
 
 ### B. Simple Components vs. Coordinators (Command & Query Separation)
 - **Simple Components** (e.g., `ln-toggle`, `ln-modal`, `ln-toast`, `ln-validate`): Must remain isolated, managing only their own DOM state and ARIA properties, completely unaware of other components.
