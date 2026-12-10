@@ -7,6 +7,31 @@ For GitHub releases and individual release pages, see [GitHub Releases](https://
 
 ---
 
+## [v2.6.0](https://github.com/livenetworks/ln-ashlar/blob/main/releases/v2.6.0.md) — December 10, 2026
+
+> **Summary:** Five new presentation & navigation components (`ln-count`, `ln-marquee`, `ln-reveal`, `ln-scrollspy`, `ln-typewriter`), shared `prefersReducedMotion()` helper and CSS scroll-driven motion mixins, `ln-table` virtual row-pool rotation optimization, and recycled-row mirror fixes in `ln-date` and `ln-number`.
+
+### Overview
+
+**1. New Presentation & Navigation Components (`ln-count`, `ln-marquee`, `ln-reveal`, `ln-scrollspy`, `ln-typewriter`).**
+- Added **`ln-count`** (`components/ln-count/`): viewport-triggered count-up decorator for `<data value="...">` / locale-formatted numbers that restores authored text verbatim, listens to `ln-core:locale-change`, and coordinates with `ln-number` via `ln-count:start` / `ln-count:done`.
+- Added **`ln-marquee`** (`components/ln-marquee/`): endless horizontal ticker for `<ul>` lists that clones decorative `inert` / `aria-hidden="true"` items to cover the container twice and animates purely on the CSS compositor (`transform`), pausing on hover and focus.
+- Added **`ln-reveal`** (`components/ln-reveal/`): SEO-safe, one-time fade-and-rise viewport entrance using a shared `IntersectionObserver` and Web Animations on `opacity` and `translate` with 90 ms batch staggering (capped at 450 ms) while leaving above-the-fold content visible.
+- Added **`ln-scrollspy`** (`components/ln-scrollspy/`): tracks `#fragment` section links inside a navigation list via `IntersectionObserver`, setting `aria-current="location"` on active links and syncing `data-ln-scrollspy` with the active section id.
+- Added **`ln-typewriter`** (`components/ln-typewriter/`): code-point-safe rotating typed/erased headline list with blinking caret, automatic pause on hover/focus/hidden tab, and full authored text preservation on `destroy()`.
+- Added shared `prefersReducedMotion()` helper in `components/ln-core/motion.js` (re-exported from `components/ln-core/index.js`).
+
+**2. CSS Scroll-Driven Motion & Presentation Demo (`theme/presentation/_scroll.scss`, `demo/landing/motion.html`).**
+- Added `theme/presentation/_scroll.scss` providing `@mixin scroll-progress`, `@mixin timeline-progress`, `@mixin scroll-lit`, and `@property --ln-lit`, progressively enhanced behind `@supports` and `@include motion-safe`.
+- Updated `theme/presentation/_navbar.scss` to highlight `[aria-current]:not([aria-current="false"])` links, registered new components in `theme/ln-ashlar-core.scss` and `components/index.js`, and added the interactive `demo/landing/motion.html` showcase (`build:demo-landing`).
+
+**3. Virtual Table Row-Pool Rotation & Recycled-Row Mirror Fixes (`ln-table`, `ln-date`, `ln-number`).**
+- Optimized `ln-table` virtual scrolling (`_shiftRowPool`) to rotate existing pool `<tr>` nodes across window shifts and skip re-rendering rows whose `_lnRecord` is still in the active window.
+- Fixed `ln-date` and `ln-number` text elements when recycled `ln-table` rows overwrite `datetime`, `data-ln-date`, `data-ln-number`, or text content so self-written `data-ln-value` mirrors (`_mirrorValue`) follow the updated source instead of keeping stale values.
+- Added unit tests (`tests/ln-count.test.js`, `tests/ln-marquee.test.js`, `tests/ln-reveal.test.js`, `tests/ln-scrollspy.test.js`, `tests/ln-typewriter.test.js`), headless localization regression tests (`tests/headless/localization.mjs`), and updated MCP docs, schemas, `web-types.json`, `ln-ashlar.html-data.json`, and `llms-full.txt`.
+
+---
+
 ## [v2.5.7](https://github.com/livenetworks/ln-ashlar/blob/main/releases/v2.5.7.md) — December 6, 2026
 
 > **Summary:** Fix missing `dist/` bundles in npm/CDN packages by adding `build:dist` + `prepack` and guarding against symlinked `dist/`, plus prevent redundant DOM filtering in delegated `ln-search`/`ln-filter` mode.
