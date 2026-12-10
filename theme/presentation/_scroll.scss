@@ -1,0 +1,131 @@
+// ==========================================================================
+// Presentation Scroll-Driven Motion — ln-ashlar
+// ==========================================================================
+// CSS-only motion tied to scroll position (animation-timeline). No JS, no
+// scroll listeners, compositor-only where it matters. Every rule is a
+// progressive enhancement: without animation-timeline support, or with
+// reduced motion, the end state is shown (full rail, all markers lit).
+//
+//   @mixin scroll-progress   — reading-progress bar (e.g. header::after)
+//   @mixin timeline-progress — rail that fills as a list scrolls past
+//   @mixin scroll-lit        — drives --ln-lit 0 → 1 as an element crosses
+//                              the activation line (timeline markers)
+//
+//   .site-header::after   { @include scroll-progress(var(--brand-gradient)); }
+//   #experience ol        { @include timeline-progress($inset-inline-start: 0.7rem); }
+//   #experience ol > li   { @include scroll-lit; }
+//   #experience ol > li::before {
+//       background: color-mix(in srgb, var(--accent) calc(var(--ln-lit) * 100%), var(--color-border));
+//   }
+// ==========================================================================
+
+@use '../config/mixins/motion' as *;
+
+// --ln-lit: 0 (not reached yet) → 1 (passed). Registered so it can be
+// animated and interpolated. Initial value 1 = the no-support end state.
+@property --ln-lit {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 1;
+}
+
+@keyframes ln-scroll-grow-x {
+	from { transform: scaleX(0); }
+	to   { transform: scaleX(1); }
+}
+
+@keyframes ln-scroll-grow-y {
+	from { transform: scaleY(0); }
+	to   { transform: scaleY(1); }
+}
+
+@keyframes ln-scroll-lit {
+	from { --ln-lit: 0; }
+	to   { --ln-lit: 1; }
+}
+
+// ---------------------------------------------------------------------------
+// Reading progress — apply to a pseudo-element (or an empty decorative node)
+// inside a positioned container. Grows left → right with the root scroller.
+// Hidden where scroll timelines are unsupported.
+// ---------------------------------------------------------------------------
+@mixin scroll-progress($background: hsl(var(--color-primary)), $thickness: 3px) {
+	content: '';
+	position: absolute;
+	inset-inline: 0;
+	inset-block-end: 0;
+	block-size: $thickness;
+	background: $background;
+	transform-origin: 0 50%;
+	transform: scaleX(0);
+	pointer-events: none;
+
+	@supports (animation-timeline: scroll()) {
+		@include motion-safe {
+			animation: ln-scroll-grow-x linear both;
+			animation-timeline: scroll(root block);
+		}
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Timeline rail with scroll fill — apply to the list (<ol>). Draws the track
+// (::before) and the fill (::after) at $inset-inline-start. The fill starts
+// when the list's top crosses the activation line and is full when its
+// bottom does. $line = distance of the activation line from the viewport
+// top, as a share of the viewport height.
+// ---------------------------------------------------------------------------
+@mixin timeline-progress(
+	$inset-inline-start: 0.75rem,
+	$thickness: 3px,
+	$track: color-mix(in srgb, var(--color-border) 80%, transparent),
+	$fill: hsl(var(--color-primary)),
+	$line: 60vh
+) {
+	position: relative;
+
+	&::before,
+	&::after {
+		content: '';
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: $inset-inline-start;
+		inline-size: $thickness;
+		border-radius: $thickness;
+		pointer-events: none;
+	}
+
+	&::before {
+		background: $track;
+	}
+
+	&::after {
+		background: $fill;
+		transform-origin: 50% 0;
+	}
+
+	@supports (animation-timeline: view()) {
+		@include motion-safe {
+			&::after {
+				animation: ln-scroll-grow-y linear both;
+				animation-timeline: view();
+				animation-range: cover calc(100vh - #{$line}) cover calc(100% - #{$line});
+			}
+		}
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Activation state for one item — drives --ln-lit from 0 to 1 as the item's
+// top edge crosses the activation line ($line from the viewport top, over a
+// short $ramp of scrolling). Style the item (or its marker) from --ln-lit.
+// ---------------------------------------------------------------------------
+@mixin scroll-lit($line: 60vh, $ramp: 6vh) {
+	@supports (animation-timeline: view()) {
+		@include motion-safe {
+			animation: ln-scroll-lit linear both;
+			animation-timeline: view();
+			animation-range: cover calc(100vh - #{$line}) cover calc(100vh - #{$line} + #{$ramp});
+		}
+	}
+}

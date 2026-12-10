@@ -1,0 +1,15 @@
+{
+	"$comment": "This file is partly generated. The $comment, component, generator, and each attribute's direction, sources, type, values, fallback, and description keys are owned by the generator and synchronized from JS source code. All other keys are preserved and safe to hand-author. Regenerate with `npm run sync:ln-schemas`.",
+	"component": "ln-scrollspy",
+	"generator": "scripts/sync-ln-schemas.mjs",
+	"attributes": {
+		"data-ln-scrollspy": {
+			"direction": "both",
+			"sources": [
+				"src/ln-scrollspy.js"
+			],
+			"type": "string",
+			"description": "Control state: id of the active section. Written by the component as sections scroll past; write an id to activate its link, empty for none."
+		}
+	}
+}

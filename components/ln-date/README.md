@@ -192,6 +192,10 @@ Source: `components/ln-date/ln-date.js`. Each `[data-ln-date]` gets a `_componen
 
 `data-ln-date`'s value is read once: empty or a keyword match (`short`, `medium`, `long`, and the `datetime` variants) resolves to `Intl.DateTimeFormat`; anything else is treated as a custom ICU-style token pattern with locale-aware month names. Formatters are cached at `_formatters[locale + '|' + JSON.stringify(options)]` — one entry per unique locale+options combo, same caching pattern as `ln-number`/`ln-time`.
 
+### Text elements
+
+On an element other than `<input>`, the date is read from the first of: `datetime` on a `<time>`, `data-ln-value`, `datetime`, a `data-ln-date` that holds a date, the text. When a non-`<time>` element has no `data-ln-value`, `ln-date` writes the ISO date there itself. That copy follows its source: when `datetime` or `data-ln-date` changes (a recycled `ln-table` row filled with another record), or the text is replaced, the date is read from the source again and the copy is rewritten. A `data-ln-value` written by anyone else is left alone and still wins.
+
 ### Value flow (picker)
 
 Calendar button click → `picker.showPicker()` (falls back to `picker.click()` if `showPicker()` throws — it requires a user gesture — or isn't supported) → user selects in the native picker → `change` fires on the hidden date input → `picker.value` (ISO) is read, written to the hidden form input directly (bypassing the interceptor, see below), formatted via `Intl`/custom pattern, and the display input + `ln-date:change` follow.

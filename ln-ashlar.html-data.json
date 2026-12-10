@@ -253,6 +253,22 @@
 			"description": "CouchDB server base endpoint URL"
 		},
 		{
+			"name": "data-ln-count",
+			"description": "Control state: idle (armed, counts up when it enters the viewport) or done (final value shown). Write idle to re-arm.",
+			"values": [
+				{
+					"name": "done"
+				},
+				{
+					"name": "idle"
+				}
+			]
+		},
+		{
+			"name": "data-ln-count-duration",
+			"description": "Count-up duration in milliseconds"
+		},
+		{
 			"name": "data-ln-data-coordinator",
 			"description": "Coordinator name or identifier for data routing"
 		},
@@ -795,6 +811,22 @@
 			"description": "Scroll threshold margin in items to trigger page fetch"
 		},
 		{
+			"name": "data-ln-marquee",
+			"description": "Control state: running (track scrolls) or paused. A bare host becomes running once its copies are in place.",
+			"values": [
+				{
+					"name": "paused"
+				},
+				{
+					"name": "running"
+				}
+			]
+		},
+		{
+			"name": "data-ln-marquee-clone",
+			"description": "data-ln-marquee-clone attribute"
+		},
+		{
 			"name": "data-ln-modal",
 			"description": "Control state of the modal dialog",
 			"values": [
@@ -1110,6 +1142,18 @@
 			"description": "Button trigger inside a repeated row that removes its owning item"
 		},
 		{
+			"name": "data-ln-reveal",
+			"description": "Control state. Bare: decided on load (visible content stays visible, content below the viewport is armed). idle: hidden, plays the entrance when it scrolls into view. shown: visible.",
+			"values": [
+				{
+					"name": "idle"
+				},
+				{
+					"name": "shown"
+				}
+			]
+		},
+		{
 			"name": "data-ln-route",
 			"description": "URL path pattern matched by this route template"
 		},
@@ -1185,6 +1229,10 @@
 			"name": "data-ln-scroll-update-hash",
 			"description": "Whether to update URL hash with target ID",
 			"valueSet": "b"
+		},
+		{
+			"name": "data-ln-scrollspy",
+			"description": "Control state: id of the active section. Written by the component as sections scroll past; write an id to activate its link, empty for none."
 		},
 		{
 			"name": "data-ln-search",
@@ -1732,6 +1780,26 @@
 		{
 			"name": "data-ln-translations-remove-label",
 			"description": "Accessible label template for translation removal buttons"
+		},
+		{
+			"name": "data-ln-typewriter",
+			"description": "Control state: running (phrases rotate) or paused (current phrase shown in full)",
+			"values": [
+				{
+					"name": "paused"
+				},
+				{
+					"name": "running"
+				}
+			]
+		},
+		{
+			"name": "data-ln-typewriter-hold",
+			"description": "Milliseconds a complete phrase stays on screen"
+		},
+		{
+			"name": "data-ln-typewriter-speed",
+			"description": "Milliseconds per typed character; erasing runs twice as fast"
 		},
 		{
 			"name": "data-ln-ui-coordinator",

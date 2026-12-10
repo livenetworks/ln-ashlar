@@ -45,7 +45,8 @@
 
 | Component | Use for | Don't use for |
 |---|---|---|
-| `ln-nav` | Primary navigation: navbars, sidebars | Breadcrumbs; panel switching → `ln-tabs` |
+| `ln-nav` | Primary navigation: navbars, sidebars | Breadcrumbs; panel switching → `ln-tabs`; single-page section tracking → `ln-scrollspy` |
+| `ln-scrollspy` | One-page / presentation navigation highlighting the active `#section` with `aria-current="location"` | Multi-page / SPA pathname highlighting → `ln-nav`; smooth scrolling → `ln-scroll` |
 | `ln-tabs` | Mutually exclusive panels. Hash deep-linking or localStorage persistence | Independent collapsibles → `ln-accordion` / `ln-toggle` |
 | `ln-breadcrumbs` | Location trail in deep hierarchies. **Not a JS component** — semantic HTML + SCSS only | Primary navigation → `ln-nav` |
 | `ln-link` | Links needing special behaviour: external, download, route hints | Standard internal navigation → plain `<a>` |
@@ -72,6 +73,15 @@
 |---|---|---|
 | `ln-key` | Application keyboard shortcuts or grouped retrofit maps that activate/focus existing semantic targets | Replacing native button/link keyboard behavior; arbitrary command execution |
 | `ln-scroll` | Smooth anchor scrolling to targets (`href` or `data-ln-scroll`) with optional form presets | Full SPA page navigation → `ln-router` |
+
+## Presentation & Motion
+
+| Component | Use for | Don't use for |
+|---|---|---|
+| `ln-count` | Scroll-triggered count-up for hero/KPI metrics (`<data value="...">`) that restores authored text | Static formatted numbers → `ln-number`; years, phone numbers, or codes |
+| `ln-marquee` | Endless horizontal logo, skill, or partner ticker (`<ul>`) on the CSS compositor | Interactive carousels, paginated lists, or long readable paragraphs |
+| `ln-reveal` | One-time fade-and-rise viewport entrance for below-the-fold sections and staggered card grids | Above-the-fold hero content; permanent visibility toggling → `ln-toggle` |
+| `ln-typewriter` | Rotating typed/erased short hero phrases in a `<ul>` with blinking caret | Multi-line paragraphs, links/markup inside items, or live announcements |
 
 ## Data Flow & AJAX
 

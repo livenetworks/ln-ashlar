@@ -1,0 +1,325 @@
+// ==========================================================================
+// Presentation Motion & Decorators Demo SCSS — ln-ashlar
+// ==========================================================================
+// Demonstrates ln-typewriter, ln-marquee, ln-reveal, ln-count, ln-scrollspy,
+// and CSS scroll-driven motion mixins (scroll-progress, timeline-progress,
+// scroll-lit) using pure semantic ID composition and design tokens.
+// ==========================================================================
+
+@use '../../theme/config/mixins' as *;
+@use '../../theme/presentation/effects' as *;
+@use '../../theme/presentation/scroll' as *;
+
+// ─── Sticky header reading-progress bar + responsive actions ──────────────
+.site-header {
+	&::after {
+		@include scroll-progress(
+			linear-gradient(90deg, hsl(var(--color-primary)), hsl(var(--color-primary-light, var(--color-primary)))),
+			3px
+		);
+	}
+
+	.nav-actions {
+		@include mq-down(nav) {
+			> a.btn,
+			#landing-theme-trigger span {
+				display: none;
+			}
+		}
+	}
+}
+
+// Sticky header anchor offset for ln-scroll + ln-scrollspy
+main > section[id] {
+	scroll-margin-top: 5.5rem;
+}
+
+// ─── Brand Logo Adaptation ────────────────────────────────────────────────
+.brand-logo {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	img {
+		border-radius: var(--radius-sm, 4px);
+		display: block;
+	}
+
+	.brand-logo-dark { display: block; }
+	.brand-logo-light { display: none; }
+}
+
+:root[data-mode="light"] .brand-logo {
+	.brand-logo-dark { display: none; }
+	.brand-logo-light { display: block; }
+}
+
+// ─── Hero Typewriter Stage ────────────────────────────────────────────────
+#hero-typewriter {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	min-block-size: 2.5rem;
+	margin-block: var(--size-md) var(--size-xl);
+	font-family: var(--font-mono, monospace);
+	font-size: clamp(1.05rem, 2vw, 1.35rem);
+	font-weight: 600;
+	color: hsl(var(--color-primary));
+	--ln-typewriter-caret: hsl(var(--color-primary));
+
+	&:not([data-ln-typewriter="running"], [data-ln-typewriter="paused"]) > li + li::before {
+		content: " · ";
+		color: var(--color-text-muted);
+	}
+}
+
+#typewriter-panel {
+	max-inline-size: 42rem;
+	margin-inline: auto;
+	margin-block-start: var(--size-2xl);
+	padding: var(--size-lg);
+	text-align: start;
+
+	> header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--size-md);
+		margin-block-end: var(--size-md);
+	}
+
+	ul[data-ln-typewriter] {
+		min-block-size: 2rem;
+		font-size: var(--text-lead, 1.15rem);
+		font-weight: 600;
+		color: var(--color-fg);
+		--ln-typewriter-caret: hsl(var(--color-primary));
+	}
+
+	> footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--size-sm);
+		margin-block-start: var(--size-md);
+		padding-block-start: var(--size-md);
+		border-block-start: 1px solid var(--color-border);
+		font-size: var(--text-body-sm, 0.875rem);
+		color: var(--color-text-muted);
+	}
+}
+
+// ─── Marquee Band ─────────────────────────────────────────────────────────
+#marquee-band {
+	overflow: hidden;
+	padding-block: var(--size-md);
+	margin-block: var(--size-xl);
+	mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+
+#marquee-track {
+	--ln-marquee-duration: 30s;
+	--ln-marquee-gap: var(--size-md);
+
+	> li {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--size-xs);
+		padding: var(--size-sm) var(--size-lg);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-full, 999px);
+		background: var(--color-bg-elevated, var(--color-bg-secondary));
+		color: var(--color-fg);
+		font-weight: 500;
+		white-space: nowrap;
+
+		.ln-icon {
+			color: hsl(var(--color-primary));
+		}
+	}
+}
+
+#marquee-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: var(--size-md);
+}
+
+// ─── Reveal Grid ──────────────────────────────────────────────────────────
+#reveal-grid {
+	> li {
+		@include glow-hover;
+		display: flex;
+		flex-direction: column;
+		gap: var(--size-sm);
+		padding: var(--size-xl);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-bg-elevated, var(--color-bg-secondary));
+		transition: transform var(--transition-base), border-color var(--transition-base);
+
+		&:hover {
+			transform: translateY(-4px);
+			border-color: hsl(var(--color-primary));
+		}
+
+		.ln-icon {
+			inline-size: 1.5rem;
+			block-size: 1.5rem;
+			color: hsl(var(--color-primary));
+		}
+
+		h3 {
+			margin: 0;
+			font-size: var(--text-h4, 1.125rem);
+		}
+
+		p {
+			margin: 0;
+			color: var(--color-text-muted);
+		}
+	}
+}
+
+#reveal-controls,
+#count-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: var(--size-sm);
+	margin-block-start: var(--size-xl);
+}
+
+// ─── Count-Up Metrics ─────────────────────────────────────────────────────
+#count-metrics {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+	gap: var(--size-lg);
+
+	> li {
+		padding: var(--size-xl);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-bg-elevated, var(--color-bg-secondary));
+		text-align: center;
+
+		strong {
+			display: block;
+			font-size: clamp(2rem, 4vw, 3rem);
+			font-weight: 800;
+			line-height: 1.1;
+			margin-block-end: var(--size-xs);
+			font-variant-numeric: tabular-nums;
+		}
+
+		span {
+			display: block;
+			font-weight: 600;
+			color: var(--color-fg);
+			margin-block-end: var(--size-2xs, 0.25rem);
+		}
+
+		p {
+			margin: 0;
+			font-size: var(--text-body-sm, 0.875rem);
+			color: var(--color-text-muted);
+		}
+	}
+}
+
+// ─── CSS Scroll-Driven Timeline (theme/presentation/_scroll.scss) ─────────
+#scroll-timeline-list {
+	@include timeline-progress($inset-inline-start: 0.75rem);
+	max-inline-size: 46rem;
+	margin-inline: auto;
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-xl);
+	padding-inline-start: 2.5rem;
+
+	> li {
+		@include scroll-lit;
+		position: relative;
+		padding: var(--size-lg);
+		border: 1px solid color-mix(in srgb, hsl(var(--color-primary)) calc(var(--ln-lit) * 55%), var(--color-border));
+		border-radius: var(--radius-lg);
+		background: var(--color-bg-elevated, var(--color-bg-secondary));
+
+		&::before {
+			content: '';
+			position: absolute;
+			inset-inline-start: -2.18rem;
+			inset-block-start: 1.5rem;
+			inline-size: 0.9rem;
+			block-size: 0.9rem;
+			border-radius: 50%;
+			border: 2px solid var(--color-bg);
+			background: color-mix(in srgb, hsl(var(--color-primary)) calc(var(--ln-lit) * 100%), var(--color-border));
+			transform: scale(calc(0.85 + var(--ln-lit) * 0.25));
+		}
+
+		h3 {
+			margin: 0 0 var(--size-xs);
+		}
+
+		p {
+			margin: 0;
+			color: var(--color-text-muted);
+		}
+	}
+}
+
+// ─── Scrollspy & Event Monitor ────────────────────────────────────────────
+#event-monitor {
+	max-inline-size: 48rem;
+	margin-inline: auto;
+	padding: var(--size-xl);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	background: var(--color-bg-elevated, var(--color-bg-secondary));
+
+	> header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--size-sm);
+		margin-block-end: var(--size-md);
+	}
+}
+
+#scrollspy-jump-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-xs);
+	margin-block-end: var(--size-md);
+}
+
+#event-log {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-2xs, 0.25rem);
+	max-block-size: 14rem;
+	overflow-y: auto;
+	padding: var(--size-md);
+	border-radius: var(--radius-md);
+	background: var(--color-bg);
+	border: 1px solid var(--color-border);
+	font-family: var(--font-mono, monospace);
+	font-size: 0.8125rem;
+	color: var(--color-text-muted);
+
+	> li {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--size-md);
+
+		code {
+			color: hsl(var(--color-primary));
+		}
+	}
+}

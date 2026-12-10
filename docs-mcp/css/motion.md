@@ -4,8 +4,8 @@ classification: css
 status: active
 domain: frontend
 summary: Accessible motion design, transition timing, easing curves, and prefers-reduced-motion gating via motion-safe.
-source: theme/config/mixins/_motion.scss
-tags: [motion, animation, transitions, easing, accessibility, a11y]
+source: theme/config/mixins/_motion.scss, theme/presentation/_scroll.scss
+tags: [motion, animation, transitions, easing, scroll-driven, accessibility, a11y]
 ---
 
 # 💫 motion
@@ -58,6 +58,10 @@ The `motion` system (`theme/config/mixins/_motion.scss` and `theme/config/_token
 | Name | Kind | Parameters / Values | Description |
 |---|---|---|---|
 | `motion-safe` | mixin | — | Wraps animations/transitions in `@media (prefers-reduced-motion: no-preference)` |
+| `scroll-progress` | mixin | `$background`, `$thickness: 3px` | CSS-only reading progress bar on a pseudo-element (`animation-timeline: scroll(root block)`), gated by `@supports` + `motion-safe` (`theme/presentation/_scroll.scss`) |
+| `timeline-progress` | mixin | `$inset-inline-start`, `$thickness`, `$track`, `$fill`, `$line: 60vh` | CSS-only vertical timeline rail (`::before` track + `::after` scroll-driven fill via `animation-timeline: view()`) |
+| `scroll-lit` | mixin | `$line: 60vh`, `$ramp: 6vh` | Drives registered `--ln-lit` (`0` → `1`) as a timeline item crosses the activation line; falls back to `1` without support or under reduced motion |
+| `--ln-lit` | token | `0` – `1` (initial `1`) | Registered `@property` `<number>` driven by `scroll-lit` for interpolating marker/item styles |
 | `--transition-fast` | token | `0.15s cubic-bezier(0.4, 0, 0.2, 1)` | Rapid micro-interactions (hover, active) |
 | `--transition-base` | token | `0.2s cubic-bezier(0.4, 0, 0.2, 1)` | Standard UI transitions (collapsible panels, tabs) |
 | `--transition-slow` | token | `0.3s cubic-bezier(0.4, 0, 0.2, 1)` | Large-scale spatial transitions (dialogs, drawers) |

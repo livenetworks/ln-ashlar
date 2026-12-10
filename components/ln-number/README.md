@@ -192,6 +192,10 @@ On every `input` event:
 5. **Trailing Decimals & Zeros:** Preserves input text during active progressive decimal typing, synchronizes `_hidden`, and dispatches `ln-number:input`.
 6. **Standard Formatting:** `Intl.NumberFormat` formats the display value, restores cursor position via digit-count index calculation, synchronizes `_hidden`, and dispatches `ln-number:input`.
 
+### Text elements
+
+On an element other than `<input>`, the raw number is read from the first of: `data-ln-value`, a `data-ln-number` that carries a figure (`data-ln-number="1234.5"`), the text. When the element has no `data-ln-value`, `ln-number` writes the figure there itself. That copy follows its source: when `data-ln-number` changes (a recycled `ln-table` row filled with another record), or the text is replaced, the figure is read from the source again and the copy is rewritten. A `data-ln-value` written by anyone else is left alone and still wins over `data-ln-number`.
+
 ### Backspace Separator Interception
 
 When the cursor is positioned directly after a thousand separator (e.g. `1,|234`), pressing Backspace is intercepted by `_onKeyDown` (guarded against active range selections). It deletes the preceding digit directly and dispatches a native `input` event, keeping parent form validations (`ln-validate`, `ln-autosave`) synchronized and preventing infinite cursor traps.

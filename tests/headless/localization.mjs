@@ -81,6 +81,29 @@ run('demo/admin/localization.html', async ({ page }) => {
 
 	const formData = id => page.evaluate(fid => Object.fromEntries(new FormData(document.getElementById(fid))), id);
 
+	// Mounts a <span> with these attributes and text in the demo scope, lets the formatter
+	// take it, then applies `write` (attributes, and the text under the key "text") in one
+	// task, the way a recycled ln-table row is refilled. Returns the text before and after.
+	async function rewriteMounted(attrs, text, write) {
+		return page.evaluate(async (attrs, text, write) => {
+			const tick = () => new Promise(r => setTimeout(r, 50));
+			const el = document.createElement('span');
+			for (const name in attrs) el.setAttribute(name, attrs[name]);
+			el.textContent = text;
+			document.getElementById('demo-localization-scope').appendChild(el);
+			await tick();
+			const before = el.textContent;
+			for (const name in write) {
+				if (name === 'text') el.textContent = write[name];
+				else el.setAttribute(name, write[name]);
+			}
+			await tick();
+			const after = el.textContent;
+			el.remove();
+			return { before, after };
+		}, attrs, text, write);
+	}
+
 	async function pickLocale(value) {
 		await page.click('#locale-popover-trigger');
 		await page.waitForFunction(() => document.getElementById('locale-popover').getAttribute('data-ln-popover') === 'open', { timeout: 5000 });
@@ -167,6 +190,45 @@ run('demo/admin/localization.html', async ({ page }) => {
 		await expectEq(textOf, '.demo-number-cards article:nth-child(2) strong', '5,000', '<strong data-ln-number="5000" decimals=2> formatted');
 		await expectEq(sel => document.querySelector(sel).getAttribute('data-ln-value'), '.demo-number-cards article:nth-child(2) strong',
 			'5000', '<strong> attribute value becomes data-ln-value');
+	});
+
+	await section('ln-number: text element follows a rewritten data-ln-number', async () => {
+		// A recycled ln-table row gets another record: its binding rewrites data-ln-number
+		// and the fallback text in one task. The data-ln-value that ln-number mirrored from
+		// the old figure must not keep the old figure on screen.
+		await load();
+		const sel = '.demo-number-cards article:nth-child(2) strong';
+		const valueOf = s => document.querySelector(s).getAttribute('data-ln-value');
+		// Writes in the page, lets the observers run, then returns the text.
+		const settle = (s, write) => page.evaluate(async (s, write) => {
+			const el = document.querySelector(s);
+			for (const name in write) {
+				if (name === 'text') el.textContent = write[name];
+				else el.setAttribute(name, write[name]);
+			}
+			await new Promise(r => setTimeout(r, 50));
+			return el.textContent;
+		}, s, write);
+
+		await expectEq(textOf, sel, '5,000', 'Starts from the authored figure');
+		await settle(sel, { 'data-ln-number': '3600', text: '3600' });
+		await expectEq(textOf, sel, '3,600', 'Shows the new figure, not the old mirror');
+		await expectEq(valueOf, sel, '3600', 'The mirrored data-ln-value follows the new figure');
+		await expectEq(s => document.querySelector(s).lnNumber.value, sel, 3600, 'lnNumber.value is the new figure');
+
+		await settle(sel, { 'data-ln-number': '42' });
+		await expectEq(textOf, sel, '42', 'A data-ln-number change alone re-formats');
+
+		await settle(sel, { 'data-ln-value': '7' });
+		await expectEq(textOf, sel, '7', 'An authored data-ln-value wins over data-ln-number');
+		const after = await settle(sel, { 'data-ln-number': '8' });
+		assert(after === '7', `An authored data-ln-value still wins after data-ln-number changes: expected "7", got ${JSON.stringify(after)}`);
+
+		// The text is the source here; the attribute effect runs before _onSubtreeChange.
+		const r = await rewriteMounted({ 'data-ln-number': '', 'data-ln-number-decimals': '2' }, '1234.5',
+			{ 'data-ln-number-decimals': '0', text: '99' });
+		assert(r.before === '1,234.5' && r.after === '99',
+			`Replaced text wins when an attribute changes in the same task: expected "1,234.5" -> "99", got ${JSON.stringify(r.before)} -> ${JSON.stringify(r.after)}`);
 	});
 
 	// ─── 3. ln-number: typing ──────────────────────────────────
@@ -304,6 +366,25 @@ run('demo/admin/localization.html', async ({ page }) => {
 	});
 
 	// ─── 5. Locale cascade ─────────────────────────────────────
+
+	await section('ln-date: text element follows a rewritten source', async () => {
+		// The data-ln-value that ln-date writes on a non-<time> element must follow its
+		// source, whether an attribute or the text, as in the ln-number section above.
+		await load();
+		const fmt = { 'data-ln-date': '', 'data-ln-date-format': 'dd.MM.yyyy' };
+		const cases = [
+			['Text replaced', fmt, { text: '2027-01-02' }, '02.01.2027'],
+			['datetime rewritten', { ...fmt, datetime: '2026-07-25' }, { datetime: '2027-01-02', text: '2027-01-02' }, '02.01.2027'],
+			['Date in data-ln-date rewritten', { 'data-ln-date': '2026-07-25', 'data-ln-date-format': 'dd.MM.yyyy' },
+				{ 'data-ln-date': '2027-01-02', text: '2027-01-02' }, '02.01.2027'],
+			['Text replaced with a format change', fmt, { 'data-ln-date-format': 'MM.yyyy', text: '2028-03-04' }, '03.2028']
+		];
+		for (const [label, attrs, write, expected] of cases) {
+			const r = await rewriteMounted(attrs, '2026-07-25', write);
+			assert(r.before === '25.07.2026' && r.after === expected,
+				`${label}: expected "25.07.2026" -> ${JSON.stringify(expected)}, got ${JSON.stringify(r.before)} -> ${JSON.stringify(r.after)}`);
+		}
+	});
 
 	await section('Locale picker: search filter in popover', async () => {
 		await load();

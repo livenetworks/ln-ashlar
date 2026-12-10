@@ -24,6 +24,7 @@ ln-core exposes helpers in these categories:
 - **Progress Math** — clamp and percentage calculations (`progress.js`)
 - **Date Utilities** — flexible date input parsing and ISO formatting (`date.js`)
 - **Number Utilities** — locale-aware separators, number sanitizing, parsing, and formatting (`number.js`)
+- **Motion Preferences** — live `prefers-reduced-motion: reduce` query for JS-driven presentation components (`prefersReducedMotion`) (`motion.js`)
 - **Attribute Contracts & Parsers** — attribute specs, live getters, typed readers, and dev-time validation (`attrSpec`, `defineAttrs`, `attrStr`, `attrInt`, `attrFloat`, `attrBool`, `attrEnum`, `attrJson`, `validateAttrValue`, `isDevMode`) (`attrs.js`)
 
 Source of truth: modular sub-files in `components/ln-core/`. Import from `'../../ln-core'` (barrel).
@@ -1098,4 +1099,14 @@ Encodes `{ field, direction }` into `field.direction` (e.g. `amount.desc`). Deco
 
 ### `queryFilterEncode(values)` / `queryFilterDecode(val)`
 Encodes and decodes comma-separated filter value lists (e.g. `?status=active,pending`).
+
+---
+
+## motion.js (Motion Preferences)
+
+Shared by presentation components with JS-driven motion (`ln-count`, `ln-marquee`, `ln-reveal`, `ln-typewriter`). CSS-only motion gates itself with `@include motion-safe`; JS-driven motion queries this helper instead.
+
+### `prefersReducedMotion()`
+Returns `true` when the user's OS/browser matches `(prefers-reduced-motion: reduce)`. Read live on every call so mid-session preference changes take effect immediately. Safely returns `false` when `window` or `window.matchMedia` is unavailable.
+
 

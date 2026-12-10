@@ -59,6 +59,18 @@ import { calculateCursorPosition } from './number-model.js';
 
 		if (dom.tagName !== 'INPUT') {
 			this.isTextElement = true;
+			this._animating = false;
+			this._onCountStart = function (e) {
+				if (e.target === dom) self._animating = true;
+			};
+			this._onCountDone = function (e) {
+				if (e.target === dom) {
+					self._animating = false;
+					self._formatTextContent();
+				}
+			};
+			dom.addEventListener('ln-count:start', this._onCountStart);
+			dom.addEventListener('ln-count:done', this._onCountDone);
 			this._initTextElement();
 			return this;
 		}
@@ -198,11 +210,23 @@ import { calculateCursorPosition } from './number-model.js';
 		const dom = this.dom;
 		let valAttr = dom.getAttribute('data-ln-value');
 		let numAttr = dom.getAttribute('data-ln-number');
+		const hasNumAttr = numAttr !== null && numAttr !== '' && numAttr !== 'true';
+
+		// A data-ln-value this instance wrote is a copy of its source, not a source, so read
+		// the source again: data-ln-number can be rewritten (a recycled ln-table row gets
+		// another record), and replaced text reaches here before _onSubtreeChange when an
+		// attribute changes in the same task. Text this instance formatted keeps the copy:
+		// the copy is then the only raw value left.
+		const ownMirror = this._autoValue && valAttr !== null && valAttr === this._mirrorValue;
+		if (ownMirror && (hasNumAttr || dom.textContent !== this._formattedText)) valAttr = null;
 
 		let candidate = null;
+		const nativeVal = dom.tagName === 'DATA' ? dom.getAttribute('value') : null;
 		if (valAttr !== null && valAttr !== '') {
 			candidate = valAttr;
-		} else if (numAttr !== null && numAttr !== '' && numAttr !== 'true') {
+		} else if (nativeVal !== null && nativeVal !== '') {
+			candidate = nativeVal;
+		} else if (hasNumAttr) {
 			candidate = numAttr;
 		} else {
 			candidate = dom.textContent.trim();
@@ -211,9 +235,12 @@ import { calculateCursorPosition } from './number-model.js';
 		const num = parseFloat(candidate);
 		if (!isNaN(num)) {
 			this._rawValue = num;
-			if (!dom.hasAttribute('data-ln-value')) {
+			if (!dom.hasAttribute('data-ln-value') || ownMirror) {
+				const mirror = String(num);
 				this._autoValue = true;
-				dom.setAttribute('data-ln-value', String(num));
+				this._mirrorValue = mirror;
+				// Written only when it differs: the write re-enters here through the attribute effect.
+				if (dom.getAttribute('data-ln-value') !== mirror) dom.setAttribute('data-ln-value', mirror);
 			}
 			this._formatTextContent();
 		} else {
@@ -222,6 +249,7 @@ import { calculateCursorPosition } from './number-model.js';
 	};
 
 	_component.prototype._formatTextContent = function () {
+		if (this._animating) return;
 		if (this._rawValue !== null && !isNaN(this._rawValue)) {
 			const maxDecimals = this.dom.getAttribute('data-ln-number-decimals');
 			const formatted = formatNumber(this._rawValue, getLocale(this.dom), { maxDecimals });
@@ -415,7 +443,10 @@ import { calculateCursorPosition } from './number-model.js';
 		if (this._onLocaleChange) {
 			document.removeEventListener('ln-core:locale-change', this._onLocaleChange);
 		}
-		if (!this.isTextElement) {
+		if (this.isTextElement) {
+			this.dom.removeEventListener('ln-count:start', this._onCountStart);
+			this.dom.removeEventListener('ln-count:done', this._onCountDone);
+		} else {
 			if (this._onFormReset && this.dom.form) {
 				this.dom.form.removeEventListener('reset', this._onFormReset);
 			}
@@ -434,7 +465,7 @@ import { calculateCursorPosition } from './number-model.js';
 
 	function _onSubtreeChange(el) {
 		const inst = el[DOM_ATTRIBUTE];
-		if (!inst || !inst.isTextElement) return;
+		if (!inst || !inst.isTextElement || inst._animating) return;
 		if (el.textContent !== inst._formattedText) {
 			if (inst._autoValue) el.removeAttribute('data-ln-value');
 			inst._initTextElement();

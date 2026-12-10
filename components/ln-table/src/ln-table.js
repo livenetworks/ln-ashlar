@@ -96,6 +96,17 @@ import { calculateSelectionState, calculateVirtualWindow, calculatePoolSize, tog
 		}
 	}
 
+	// A pooled row is re-filled on every render: write a binding only when its value
+	// changed, so an unchanged one queues no mutation for the shared observers and
+	// the formatters (ln-number, ln-date) that react to them.
+	function _setAttr(el, name, value) {
+		if (el.getAttribute(name) !== value) el.setAttribute(name, value);
+	}
+
+	function _setText(node, value) {
+		if (node.textContent !== value) node.textContent = value;
+	}
+
 	function _findScrollContainer(el, table) {
 		let p = table ? table.parentElement : el;
 		while (p && p !== document.body && p !== document.documentElement) {
@@ -965,7 +976,7 @@ import { calculateSelectionState, calculateVirtualWindow, calculatePoolSize, tog
 		if (!record) return;
 		tr._lnRecord = record;
 		if (record.id != null) {
-			tr.setAttribute('data-ln-table-row-id', record.id);
+			_setAttr(tr, 'data-ln-table-row-id', String(record.id));
 		}
 
 		const bindings = tr._lnBindings || this._compileRowBindings(tr);
@@ -978,18 +989,19 @@ import { calculateSelectionState, calculateVirtualWindow, calculatePoolSize, tog
 				function (_, key) { return record[key] !== undefined && record[key] !== null ? record[key] : ''; }
 			);
 			if (item.isLeaf && item.el) {
-				item.el.textContent = val;
+				_setText(item.el, val);
 			} else if (item.node && item.node.parentNode) {
-				item.node.textContent = val;
+				_setText(item.node, val);
 			} else if (item.el) {
-				item.el.textContent = val;
+				_setText(item.el, val);
 			}
 		}
 
 		const attrs = bindings.attrs;
 		for (let i = 0; i < attrs.length; i++) {
 			const item = attrs[i];
-			item.el.setAttribute(
+			_setAttr(
+				item.el,
 				item.name,
 				item.raw.replace(
 					/\{\{\s*(\w+)\s*\}\}/g,
@@ -1003,7 +1015,7 @@ import { calculateSelectionState, calculateVirtualWindow, calculatePoolSize, tog
 			const item = cellAttrs[i];
 			const val = record[item.field];
 			if (val != null) {
-				item.el.setAttribute(item.attr, val);
+				_setAttr(item.el, item.attr, String(val));
 			}
 		}
 
@@ -1011,7 +1023,7 @@ import { calculateSelectionState, calculateVirtualWindow, calculatePoolSize, tog
 			for (let j = 0; j < this.ths.length; j++) {
 				const colName = this.ths[j].getAttribute('data-ln-table-col');
 				if (colName && j < tr.cells.length && record[colName] != null) {
-					tr.cells[j].textContent = String(record[colName]);
+					_setText(tr.cells[j], String(record[colName]));
 				}
 			}
 		}
@@ -1066,6 +1078,26 @@ import { calculateSelectionState, calculateVirtualWindow, calculatePoolSize, tog
 		}
 	};
 
+	// Pool slot k shows record (window start + k). When the window moves by `shift`
+	// rows, rotate the pool the same way (rows leaving at one end move to the other),
+	// so the rows still inside the window keep their records and only the moved rows
+	// need a new one. A jump of a whole pool or more has nothing to keep.
+	_component.prototype._shiftRowPool = function (shift) {
+		const pool = this._rowPool;
+		const n = Math.abs(shift);
+		if (n === 0 || n >= pool.length) return;
+		if (shift > 0) {
+			const moved = pool.splice(0, n);
+			for (let i = 0; i < n; i++) this.tbody.insertBefore(moved[i], this._bottomSpacer);
+			pool.push(...moved);
+		} else {
+			const moved = pool.splice(pool.length - n, n);
+			const first = pool[0];
+			for (let i = 0; i < n; i++) this.tbody.insertBefore(moved[i], first);
+			pool.unshift(...moved);
+		}
+	};
+
 	// Viewport scroll position relative to the first data row, and viewport height.
 	_component.prototype._scrollMetrics = function () {
 		const theadH = this.thead ? this.thead.offsetHeight : 0;
@@ -1114,6 +1146,10 @@ import { calculateSelectionState, calculateVirtualWindow, calculatePoolSize, tog
 		const endRow = vw.end;
 
 		if (startRow === this._vStart && endRow === this._vEnd) return;
+		// Every data, filter, sort or pitch change resets _vStart to -1 before rendering;
+		// a set _vStart means only the scroll position moved since the last render.
+		const prevStart = this._vStart;
+		const scrolled = prevStart >= 0;
 		this._vStart = startRow;
 		this._vEnd = endRow;
 
@@ -1121,6 +1157,7 @@ import { calculateSelectionState, calculateVirtualWindow, calculatePoolSize, tog
 		const neededRows = endRow - startRow;
 
 		this._ensureRowPool(neededRows, colSpan);
+		if (scrolled) this._shiftRowPool(startRow - prevStart);
 
 		if (vw.topPadding > 0) {
 			this._topTd.style.height = vw.topPadding + 'px';
@@ -1142,8 +1179,10 @@ import { calculateSelectionState, calculateVirtualWindow, calculatePoolSize, tog
 			const rowEl = this._rowPool[k];
 			const dataIndex = startRow + k;
 			if (k < neededRows && dataIndex < total) {
-				rowEl.style.display = '';
+				if (rowEl.style.display) rowEl.style.display = '';
 				const rec = data[dataIndex];
+				// After the shift a row still inside the window already shows its record.
+				if (scrolled && rowEl._lnRecord === rec) continue;
 				if (rec && rec.html) {
 					const temp = document.createElement('tbody');
 					temp.innerHTML = rec.html;
@@ -1157,7 +1196,7 @@ import { calculateSelectionState, calculateVirtualWindow, calculatePoolSize, tog
 				} else {
 					this._updateRow(rowEl, rec);
 				}
-			} else {
+			} else if (rowEl.style.display !== 'none') {
 				rowEl.style.display = 'none';
 			}
 		}

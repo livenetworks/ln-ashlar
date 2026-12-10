@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark" data-theme="ocean" data-skin="default">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>ln-ashlar — Presentation Motion &amp; Decorators Showcase</title>
+	<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=2">
+	<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png?v=2">
+	<link rel="shortcut icon" href="../favicon.ico?v=2">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+	<!-- Presentation Stylesheet -->
+	<link rel="stylesheet" href="../dist/ln-ashlar-landing.css">
+	<link rel="stylesheet" href="../dist/ln-ashlar-dev.css">
+	<link rel="stylesheet" href="motion.css">
+
+	<!-- ln-ashlar JavaScript Bundle -->
+	<script src="../dist/ln-ashlar.iife.js" defer></script>
+</head>
+<body>
+
+	<!-- ================================================================== -->
+	<!-- 1. Sticky Navigation Header with scroll-progress + ln-scrollspy    -->
+	<!-- ================================================================== -->
+	<header class="site-header">
+		<div class="landing-container">
+			<nav class="site-nav" aria-label="Main Navigation">
+				<a href="index.html" class="nav-brand">
+					<span class="brand-logo">
+						<img src="../assets/ln-ashlar-emblem-dark-64.png" alt="ln-ashlar" class="brand-logo-dark" width="28" height="28">
+						<img src="../assets/ln-ashlar-emblem-light-64.png" alt="ln-ashlar" class="brand-logo-light" width="28" height="28">
+					</span>
+					<span>ln-ashlar <small>motion</small></span>
+				</a>
+
+				<ul id="desktop-scrollspy" class="nav-menu" data-ln-scrollspy>
+					<li><a href="#hero" class="nav-link" data-ln-scroll>Typewriter</a></li>
+					<li><a href="#marquee" class="nav-link" data-ln-scroll>Marquee</a></li>
+					<li><a href="#reveal" class="nav-link" data-ln-scroll>Reveal</a></li>
+					<li><a href="#count" class="nav-link" data-ln-scroll>Count</a></li>
+					<li><a href="#timeline" class="nav-link" data-ln-scroll>Scroll CSS</a></li>
+					<li><a href="#scrollspy-demo" class="nav-link" data-ln-scroll>Scrollspy</a></li>
+				</ul>
+
+				<div class="nav-actions">
+					<button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-mode" title="Toggle Light/Dark Mode" aria-label="Toggle Light/Dark Mode">
+						<svg class="ln-icon" id="mode-icon" aria-hidden="true"><use href="#ln-icon-sun"></use></svg>
+					</button>
+
+					<div>
+						<button type="button" class="btn btn-ghost btn-sm" id="landing-theme-trigger" data-ln-popover-for="landing-theme-popover" aria-label="Theme Presets">
+							<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-palette"></use></svg>
+							<span>Theme</span>
+						</button>
+						<div popover="manual" data-ln-popover id="landing-theme-popover" class="landing-theme-popover">
+							<span class="picker-section-title">Brand Themes</span>
+							<div class="picker-grid">
+								<button type="button" class="btn btn-ghost btn-sm" data-set-theme="ocean">Ocean</button>
+								<button type="button" class="btn btn-ghost btn-sm" data-set-theme="sunset">Sunset</button>
+								<button type="button" class="btn btn-ghost btn-sm" data-set-theme="aurora">Aurora</button>
+								<button type="button" class="btn btn-ghost btn-sm" data-set-theme="violet">Violet</button>
+								<button type="button" class="btn btn-ghost btn-sm" data-set-theme="cyber">Cyber</button>
+							</div>
+							<span class="picker-section-title">Skins</span>
+							<div class="picker-grid">
+								<button type="button" class="btn btn-ghost btn-sm" data-set-skin="default">Default</button>
+								<button type="button" class="btn btn-ghost btn-sm" data-set-skin="soft">Soft</button>
+								<button type="button" class="btn btn-ghost btn-sm" data-set-skin="glass">Glass</button>
+								<button type="button" class="btn btn-ghost btn-sm" data-set-skin="outline">Outline</button>
+							</div>
+						</div>
+					</div>
+
+					<a href="index.html" class="btn btn-outline btn-sm">Landing Demo</a>
+
+					<button type="button" class="btn btn-ghost btn-sm menu-toggle" data-ln-toggle-for="site-menu" aria-label="Menu">
+						<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-menu-2"></use></svg>
+					</button>
+				</div>
+			</nav>
+		</div>
+
+		<!-- Mobile Menu (independent ln-scrollspy instance) -->
+		<nav id="site-menu" data-ln-toggle class="collapsible" aria-label="Mobile Navigation">
+			<div class="collapsible-body">
+				<ul data-ln-scrollspy>
+					<li><a href="#hero" data-ln-scroll>Typewriter</a></li>
+					<li><a href="#marquee" data-ln-scroll>Marquee</a></li>
+					<li><a href="#reveal" data-ln-scroll>Reveal</a></li>
+					<li><a href="#count" data-ln-scroll>Count</a></li>
+					<li><a href="#timeline" data-ln-scroll>Scroll CSS</a></li>
+					<li><a href="#scrollspy-demo" data-ln-scroll>Scrollspy</a></li>
+				</ul>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<!-- ============================================================== -->
+		<!-- 2. Hero + ln-typewriter                                        -->
+		<!-- ============================================================== -->
+		<section id="hero" class="hero-section hero-centered ambient-glow-top">
+			<div class="landing-container">
+				<div class="hero-badge-wrap">
+					<a href="#scrollspy-demo" class="badge-pill" data-ln-scroll>
+						<span class="badge-dot"></span>
+						<span>5 New Presentation Decorators + Scroll-Driven CSS</span>
+						<span aria-hidden="true">&rarr;</span>
+					</a>
+				</div>
+
+				<h1 class="hero-title">
+					Presentation motion built on <span class="text-gradient-vibrant">semantic HTML</span>
+				</h1>
+
+				<!-- Primary ln-typewriter -->
+				<ul id="hero-typewriter" data-ln-typewriter>
+					<li>Zero runtime dependencies</li>
+					<li>DOM-first control attributes</li>
+					<li>SEO-safe &amp; no-JS progressive enhancement</li>
+					<li>Respects prefers-reduced-motion automatically</li>
+				</ul>
+
+				<p class="hero-lead">
+					Scroll down to experience <code>ln-typewriter</code>, <code>ln-marquee</code>, <code>ln-reveal</code>, <code>ln-count</code>, <code>ln-scrollspy</code>, and CSS-only scroll timelines — with zero wrapper bloat.
+				</p>
+
+				<div class="hero-actions">
+					<a href="#marquee" class="btn btn-hero btn-glow" data-ln-scroll>
+						<span>Explore Components</span>
+						<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-arrow-down"></use></svg>
+					</a>
+					<a href="#scrollspy-demo" class="btn btn-hero btn-outline" data-ln-scroll>
+						<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-activity"></use></svg>
+						<span>Inspect Live Events</span>
+					</a>
+				</div>
+
+				<!-- Interactive ln-typewriter control panel -->
+				<div id="typewriter-panel" class="glass-panel">
+					<header>
+						<span class="badge-pill">ln-typewriter &bull; Custom Speed</span>
+						<button type="button" class="btn btn-outline btn-sm" id="btn-toggle-typewriter">Pause</button>
+					</header>
+					<ul id="custom-typewriter" data-ln-typewriter data-ln-typewriter-speed="105" data-ln-typewriter-hold="2200">
+						<li>Hover or focus inside to hold automatically</li>
+						<li>Unicode-safe: Кирилица, café, 🚀</li>
+						<li>Write data-ln-typewriter="paused" for WCAG 2.2.2 controls</li>
+					</ul>
+					<footer>
+						<span><code>data-ln-typewriter-speed="105"</code> &bull; <code>data-ln-typewriter-hold="2200"</code></span>
+						<span>State: <strong id="typewriter-state">running</strong></span>
+					</footer>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============================================================== -->
+		<!-- 3. ln-marquee                                                  -->
+		<!-- ============================================================== -->
+		<section id="marquee" class="landing-section">
+			<div class="landing-container">
+				<header class="section-header" data-ln-reveal>
+					<span class="badge-pill">ln-marquee</span>
+					<h2>Seamless infinite horizontal ticker</h2>
+					<p>
+						JavaScript only clones the authored <code>&lt;li&gt;</code> items with <code>aria-hidden="true"</code> and <code>inert</code> until the track covers its parent twice. Motion runs purely on the CSS compositor and pauses on hover or keyboard focus.
+					</p>
+				</header>
+			</div>
+
+			<aside id="marquee-band" aria-label="Ashlar core capabilities">
+				<ul id="marquee-track" data-ln-marquee>
+					<li><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-bolt"></use></svg> Zero Runtime Dependencies</li>
+					<li><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-shield-check"></use></svg> W3C Standards First</li>
+					<li><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-accessible"></use></svg> WCAG 2.2.2 Pause on Hover &amp; Focus</li>
+					<li><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-cpu"></use></svg> Compositor-Only Transform</li>
+					<li><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-palette"></use></svg> 3-Axis Orthogonal Theming</li>
+					<li><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-code"></use></svg> Semantic HTML5 Contracts</li>
+				</ul>
+			</aside>
+
+			<div class="landing-container">
+				<div id="marquee-controls">
+					<button type="button" class="btn btn-outline btn-sm" id="btn-toggle-marquee">Pause Marquee</button>
+					<span class="badge-pill">State: <strong id="marquee-state">running</strong></span>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============================================================== -->
+		<!-- 4. ln-reveal                                                   -->
+		<!-- ============================================================== -->
+		<section id="reveal" class="landing-section">
+			<div class="landing-container">
+				<header class="section-header" data-ln-reveal>
+					<span class="badge-pill">ln-reveal</span>
+					<h2>Staggered viewport entrances, SEO-safe by design</h2>
+					<p>
+						Only elements below the viewport on load become <code>data-ln-reveal="idle"</code>. Siblings entering in the same observer batch stagger by <code>90ms</code> (capped at <code>450ms</code>) using Web Animations on <code>opacity</code> + <code>translate</code>, keeping hover <code>transform</code> lifts intact.
+					</p>
+				</header>
+
+				<ul id="reveal-grid" class="cards-grid">
+					<li data-ln-reveal>
+						<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-eye"></use></svg>
+						<h3>Never Hidden Without JS</h3>
+						<p>Bare <code>data-ln-reveal</code> attributes stay visible in server HTML and for crawlers.</p>
+					</li>
+					<li data-ln-reveal>
+						<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-stack-2"></use></svg>
+						<h3>Automatic Batch Stagger</h3>
+						<p>Cards revealed together animate in 90ms increments with zero manual delay classes.</p>
+					</li>
+					<li data-ln-reveal>
+						<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-sparkles"></use></svg>
+						<h3>Hover-Safe WAAPI</h3>
+						<p>Animates individual <code>translate</code> so CSS <code>transform</code> hover lifts keep working.</p>
+					</li>
+					<li data-ln-reveal>
+						<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-brand-speedtest"></use></svg>
+						<h3>One Shared Observer</h3>
+						<p>A single <code>IntersectionObserver</code> tracks every instance and disconnects when done.</p>
+					</li>
+					<li data-ln-reveal>
+						<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-heart-handshake"></use></svg>
+						<h3>Reduced-Motion First</h3>
+						<p>Under <code>prefers-reduced-motion: reduce</code>, every host resolves to <code>shown</code> immediately.</p>
+					</li>
+					<li data-ln-reveal>
+						<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-refresh"></use></svg>
+						<h3>Declarative Re-Arm</h3>
+						<p>Write <code>data-ln-reveal="idle"</code> to replay the entrance from any coordinator.</p>
+					</li>
+				</ul>
+
+				<div id="reveal-controls">
+					<button type="button" class="btn btn-outline btn-sm" id="btn-rearm-reveal">
+						<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-refresh"></use></svg>
+						<span>Re-arm Cards (data-ln-reveal="idle")</span>
+					</button>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============================================================== -->
+		<!-- 5. ln-count                                                    -->
+		<!-- ============================================================== -->
+		<section id="count" class="landing-section">
+			<div class="landing-container">
+				<header class="section-header" data-ln-reveal>
+					<span class="badge-pill">ln-count</span>
+					<h2>Locale-aware count-up metrics</h2>
+					<p>
+						Authored text is the real final number. When 40% visible, <code>ln-count</code> animates from <code>0</code> with ease-out cubic and restores the authored text verbatim — keeping suffixes like <code>+</code> and <code>%</code> outside the host.
+					</p>
+				</header>
+
+				<ul id="count-metrics">
+					<li data-ln-reveal>
+						<strong class="text-gradient"><data value="7993" data-ln-count data-ln-number>7,993</data>+</strong>
+						<span>Production Deployments</span>
+						<p>Combined <code>data-ln-count</code> + <code>data-ln-number</code></p>
+					</li>
+					<li data-ln-reveal>
+						<strong class="text-gradient"><data value="99.95" data-ln-count data-ln-number data-ln-number-decimals="2" data-ln-count-duration="2200">99.95</data>%</strong>
+						<span>Global Edge Uptime</span>
+						<p>Decimals + locale switch &bull; <code>2200ms</code></p>
+					</li>
+					<li data-ln-reveal>
+						<strong class="text-gradient"><data value="1250.5" data-ln-count data-ln-count-duration="1400">1,250.5</data>ms</strong>
+						<span>Standalone Count</span>
+						<p><code>data-ln-count</code> alone &bull; follows <code>lang</code></p>
+					</li>
+					<li data-ln-reveal>
+						<strong class="text-gradient"><data value="0" data-ln-count>0</data></strong>
+						<span>Runtime Dependencies</span>
+						<p>Pure W3C DOM &amp; browser primitives</p>
+					</li>
+				</ul>
+
+				<div id="count-controls">
+					<button type="button" class="btn btn-outline btn-sm" id="btn-rearm-count">
+						<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-refresh"></use></svg>
+						<span>Re-arm Counters</span>
+					</button>
+					<button type="button" class="btn btn-ghost btn-sm" data-set-locale="en-US">EN (en-US)</button>
+					<button type="button" class="btn btn-ghost btn-sm" data-set-locale="mk-MK">MK (mk-MK)</button>
+					<button type="button" class="btn btn-ghost btn-sm" data-set-locale="de-DE">DE (de-DE)</button>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============================================================== -->
+		<!-- 6. CSS Scroll-Driven Motion (_scroll.scss)                     -->
+		<!-- ============================================================== -->
+		<section id="timeline" class="landing-section">
+			<div class="landing-container">
+				<header class="section-header" data-ln-reveal>
+					<span class="badge-pill">theme/presentation/_scroll.scss</span>
+					<h2>CSS-only scroll-driven timeline &amp; reading progress</h2>
+					<p>
+						Notice the top reading-progress bar on the sticky header (<code>@include scroll-progress</code>) and the vertical rail below (<code>@include timeline-progress</code> + <code>@include scroll-lit</code>). Zero JavaScript, gated by <code>@supports (animation-timeline)</code> and <code>@include motion-safe</code>.
+					</p>
+				</header>
+
+				<ol id="scroll-timeline-list">
+					<li>
+						<h3>1. Semantic HTML5 Shell</h3>
+						<p>Author real lists, headings, <code>&lt;data&gt;</code> figures, and fragment links. Every visitor and crawler receives complete content before a single byte of JS runs.</p>
+					</li>
+					<li>
+						<h3>2. Progressive Motion Enhancement</h3>
+						<p>Attach declarative <code>data-ln-*</code> attributes and SCSS scroll mixins. Browsers without scroll timelines or users with reduced motion see the clean, fully lit end state.</p>
+					</li>
+					<li>
+						<h3>3. Observable DOM Control Plane</h3>
+						<p>Pause a marquee, re-arm a counter, or switch the active scrollspy section directly via <code>setAttribute()</code> or DevTools — no hidden JS state mirrors.</p>
+					</li>
+					<li>
+						<h3>4. Zero-Bloat Compositor Performance</h3>
+						<p>Every animation sticks to <code>transform</code>, <code>translate</code>, and <code>opacity</code> for 60fps scrolling and 100/100 Core Web Vitals.</p>
+					</li>
+				</ol>
+			</div>
+		</section>
+
+		<!-- ============================================================== -->
+		<!-- 7. ln-scrollspy & Live Event Monitor                           -->
+		<!-- ============================================================== -->
+		<section id="scrollspy-demo" class="landing-section">
+			<div class="landing-container">
+				<header class="section-header" data-ln-reveal>
+					<span class="badge-pill">ln-scrollspy</span>
+					<h2>Active section tracking &amp; live event monitor</h2>
+					<p>
+						As you scroll, <code>ln-scrollspy</code> writes the active section ID to <code>data-ln-scrollspy</code> and moves <code>aria-current="location"</code> across both the desktop and mobile menus independently.
+					</p>
+				</header>
+
+				<div id="event-monitor">
+					<header>
+						<strong>Active <code>data-ln-scrollspy</code>: <code id="scrollspy-active-id">—</code></strong>
+						<button type="button" class="btn btn-ghost btn-sm" id="btn-clear-log">Clear Log</button>
+					</header>
+
+					<ul id="scrollspy-jump-list" aria-label="Programmatically set active scrollspy section">
+						<li><button type="button" class="btn btn-outline btn-sm" data-set-spy="hero">Set #hero</button></li>
+						<li><button type="button" class="btn btn-outline btn-sm" data-set-spy="marquee">Set #marquee</button></li>
+						<li><button type="button" class="btn btn-outline btn-sm" data-set-spy="reveal">Set #reveal</button></li>
+						<li><button type="button" class="btn btn-outline btn-sm" data-set-spy="count">Set #count</button></li>
+						<li><button type="button" class="btn btn-outline btn-sm" data-set-spy="timeline">Set #timeline</button></li>
+						<li><button type="button" class="btn btn-outline btn-sm" data-set-spy="scrollspy-demo">Set #scrollspy-demo</button></li>
+					</ul>
+
+					<ul id="event-log" aria-label="Live component lifecycle events">
+						<li><span>Waiting for component events… scroll or toggle controls above.</span></li>
+					</ul>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="landing-container">
+			<div class="footer-bottom">
+				<div>&copy; 2026 Live Networks &bull; Built with ln-ashlar presentation primitives.</div>
+				<nav aria-label="Demo Navigation">
+					<a href="../index.html">All Demos</a>
+					<a href="index.html">Landing Demo</a>
+					<a href="../corporate/index.html">Corporate Demo</a>
+					<a href="../admin/index.html">Admin Demo</a>
+				</nav>
+			</div>
+		</div>
+	</footer>
+
+	<!-- Lightweight Demo Coordinator (zero-class IIFE mediator) -->
+	<script>
+	(function () {
+		const root = document.documentElement;
+		const logList = document.getElementById('event-log');
+		const activeIdEl = document.getElementById('scrollspy-active-id');
+		const desktopSpy = document.getElementById('desktop-scrollspy');
+		const customTw = document.getElementById('custom-typewriter');
+		const twStateEl = document.getElementById('typewriter-state');
+		const twBtn = document.getElementById('btn-toggle-typewriter');
+		const marqueeTrack = document.getElementById('marquee-track');
+		const marqueeStateEl = document.getElementById('marquee-state');
+		const marqueeBtn = document.getElementById('btn-toggle-marquee');
+		let hasEvents = false;
+
+		function pushLog(name, detail) {
+			if (!logList) return;
+			if (!hasEvents) {
+				logList.textContent = '';
+				hasEvents = true;
+			}
+			const li = document.createElement('li');
+			const code = document.createElement('code');
+			code.textContent = name;
+			const span = document.createElement('span');
+			span.textContent = detail;
+			li.appendChild(code);
+			li.appendChild(span);
+			logList.prepend(li);
+			while (logList.children.length > 20) logList.lastElementChild.remove();
+		}
+
+		// Theme & Mode Switcher
+		const btnToggleMode = document.getElementById('btn-toggle-mode');
+		const modeIconUse = document.querySelector('#mode-icon use');
+		if (btnToggleMode) {
+			btnToggleMode.addEventListener('click', function () {
+				const next = (root.getAttribute('data-mode') || 'dark') === 'dark' ? 'light' : 'dark';
+				root.setAttribute('data-mode', next);
+				if (modeIconUse) modeIconUse.setAttribute('href', next === 'dark' ? '#ln-icon-sun' : '#ln-icon-moon');
+			});
+		}
+		document.querySelectorAll('[data-set-theme]').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				root.setAttribute('data-theme', btn.getAttribute('data-set-theme'));
+				const pop = document.getElementById('landing-theme-popover');
+				if (pop && pop.lnPopover) pop.lnPopover.close();
+			});
+		});
+		document.querySelectorAll('[data-set-skin]').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				root.setAttribute('data-skin', btn.getAttribute('data-set-skin'));
+				const pop = document.getElementById('landing-theme-popover');
+				if (pop && pop.lnPopover) pop.lnPopover.close();
+			});
+		});
+
+		// Typewriter pause/resume
+		if (twBtn && customTw) {
+			twBtn.addEventListener('click', function () {
+				const next = customTw.getAttribute('data-ln-typewriter') === 'paused' ? 'running' : 'paused';
+				customTw.setAttribute('data-ln-typewriter', next);
+			});
+		}
+
+		// Marquee pause/resume
+		if (marqueeBtn && marqueeTrack) {
+			marqueeBtn.addEventListener('click', function () {
+				const next = marqueeTrack.getAttribute('data-ln-marquee') === 'paused' ? 'running' : 'paused';
+				marqueeTrack.setAttribute('data-ln-marquee', next);
+			});
+		}
+
+		// Re-arm reveals
+		const rearmRevealBtn = document.getElementById('btn-rearm-reveal');
+		if (rearmRevealBtn) {
+			rearmRevealBtn.addEventListener('click', function () {
+				document.querySelectorAll('#reveal-grid > li[data-ln-reveal]').forEach(function (el) {
+					el.setAttribute('data-ln-reveal', 'idle');
+				});
+				pushLog('coordinator', 'Re-armed #reveal-grid items -> idle');
+			});
+		}
+
+		// Re-arm counters
+		const rearmCountBtn = document.getElementById('btn-rearm-count');
+		if (rearmCountBtn) {
+			rearmCountBtn.addEventListener('click', function () {
+				document.querySelectorAll('#count-metrics [data-ln-count]').forEach(function (el) {
+					el.setAttribute('data-ln-count', 'idle');
+				});
+				pushLog('coordinator', 'Re-armed #count-metrics -> idle');
+			});
+		}
+
+		// Live locale switcher (updates <html lang="..."> -> triggers ln-core:locale-change)
+		document.querySelectorAll('[data-set-locale]').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				const locale = btn.getAttribute('data-set-locale');
+				root.setAttribute('lang', locale);
+				pushLog('ln-core:locale-change', 'lang="' + locale + '"');
+			});
+		});
+
+		// Programmatic scrollspy attribute writes
+		document.querySelectorAll('[data-set-spy]').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				if (desktopSpy) desktopSpy.setAttribute('data-ln-scrollspy', btn.getAttribute('data-set-spy'));
+			});
+		});
+
+		const clearBtn = document.getElementById('btn-clear-log');
+		if (clearBtn) {
+			clearBtn.addEventListener('click', function () {
+				logList.textContent = '';
+				hasEvents = false;
+			});
+		}
+
+		// Listen to bubbling component events
+		document.addEventListener('ln-scrollspy:change', function (e) {
+			if (e.target !== desktopSpy || !e.detail) return;
+			if (activeIdEl) activeIdEl.textContent = e.detail.to || '(none)';
+			pushLog('ln-scrollspy:change', (e.detail.from || '∅') + ' → ' + (e.detail.to || '∅'));
+		});
+
+		document.addEventListener('ln-count:start', function (e) {
+			if (e.detail) pushLog('ln-count:start', 'value=' + e.detail.value);
+		});
+		document.addEventListener('ln-count:done', function (e) {
+			if (e.detail) pushLog('ln-count:done', 'value=' + e.detail.value);
+		});
+
+		document.addEventListener('ln-reveal:show', function (e) {
+			if (e.detail && e.detail.target) {
+				pushLog('ln-reveal:show', e.detail.target.tagName.toLowerCase());
+			}
+		});
+
+		document.addEventListener('ln-marquee:pause', function () {
+			if (marqueeStateEl) marqueeStateEl.textContent = 'paused';
+			if (marqueeBtn) marqueeBtn.textContent = 'Resume Marquee';
+			pushLog('ln-marquee:pause', 'track paused');
+		});
+		document.addEventListener('ln-marquee:resume', function () {
+			if (marqueeStateEl) marqueeStateEl.textContent = 'running';
+			if (marqueeBtn) marqueeBtn.textContent = 'Pause Marquee';
+			pushLog('ln-marquee:resume', 'track running');
+		});
+
+		document.addEventListener('ln-typewriter:pause', function (e) {
+			if (e.target !== customTw) return;
+			if (twStateEl) twStateEl.textContent = 'paused';
+			if (twBtn) twBtn.textContent = 'Resume';
+			pushLog('ln-typewriter:pause', 'index=' + (e.detail ? e.detail.index : 0));
+		});
+		document.addEventListener('ln-typewriter:resume', function (e) {
+			if (e.target !== customTw) return;
+			if (twStateEl) twStateEl.textContent = 'running';
+			if (twBtn) twBtn.textContent = 'Pause';
+			pushLog('ln-typewriter:resume', 'index=' + (e.detail ? e.detail.index : 0));
+		});
+	})();
+	</script>
+</body>
+</html>

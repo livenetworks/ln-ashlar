@@ -1,0 +1,49 @@
+// ==========================================================================
+// ln-marquee — functional track mechanics
+// ==========================================================================
+// The host <ul> is the track: one row, as wide as its content. Its parent
+// clips it (overflow: hidden — project CSS). The track moves by exactly half
+// its width, so item spacing must live INSIDE each item: use
+// --ln-marquee-gap (applied as margin-inline-end), never `gap` on the track,
+// or the loop jumps by half a gap.
+//
+//   --ln-marquee-duration  one full loop (default 40s)
+//   --ln-marquee-gap       space after every item (default 0)
+// ==========================================================================
+
+[data-ln-marquee] {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 0;
+	inline-size: max-content;
+
+	> * {
+		flex-shrink: 0;
+		margin-inline-end: var(--ln-marquee-gap, 0px);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		&[data-ln-marquee="running"],
+		&[data-ln-marquee="paused"] {
+			animation: ln-marquee var(--ln-marquee-duration, 40s) linear infinite;
+		}
+
+		&[data-ln-marquee="paused"],
+		&:hover,
+		&:focus-within {
+			animation-play-state: paused;
+		}
+	}
+
+	// Reduced motion: the component stays inert — show the list as a list.
+	@media (prefers-reduced-motion: reduce) {
+		flex-wrap: wrap;
+		inline-size: auto;
+	}
+}
+
+@keyframes ln-marquee {
+	to {
+		transform: translate3d(-50%, 0, 0);
+	}
+}

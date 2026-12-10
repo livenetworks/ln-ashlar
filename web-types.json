@@ -1,7 +1,7 @@
 {
 	"$schema": "https://json.schemastore.org/web-types",
 	"name": "@livenetworks/ashlar",
-	"version": "2.5.6",
+	"version": "2.5.7",
 	"framework": "html",
 	"contributions": {
 		"html": {
@@ -395,6 +395,24 @@
 					"description": "CouchDB server base endpoint URL",
 					"value": {
 						"type": "string"
+					}
+				},
+				{
+					"name": "data-ln-count",
+					"description": "Control state: idle (armed, counts up when it enters the viewport) or done (final value shown). Write idle to re-arm.",
+					"value": {
+						"type": "enum",
+						"items": [
+							"done",
+							"idle"
+						]
+					}
+				},
+				{
+					"name": "data-ln-count-duration",
+					"description": "Count-up duration in milliseconds",
+					"value": {
+						"type": "number"
 					}
 				},
 				{
@@ -1070,6 +1088,24 @@
 					}
 				},
 				{
+					"name": "data-ln-marquee",
+					"description": "Control state: running (track scrolls) or paused. A bare host becomes running once its copies are in place.",
+					"value": {
+						"type": "enum",
+						"items": [
+							"paused",
+							"running"
+						]
+					}
+				},
+				{
+					"name": "data-ln-marquee-clone",
+					"description": "data-ln-marquee-clone attribute",
+					"value": {
+						"type": "string"
+					}
+				},
+				{
 					"name": "data-ln-modal",
 					"description": "Control state of the modal dialog",
 					"value": {
@@ -1419,6 +1455,17 @@
 					}
 				},
 				{
+					"name": "data-ln-reveal",
+					"description": "Control state. Bare: decided on load (visible content stays visible, content below the viewport is armed). idle: hidden, plays the entrance when it scrolls into view. shown: visible.",
+					"value": {
+						"type": "enum",
+						"items": [
+							"idle",
+							"shown"
+						]
+					}
+				},
+				{
 					"name": "data-ln-route",
 					"description": "URL path pattern matched by this route template",
 					"value": {
@@ -1517,6 +1564,13 @@
 					"description": "Whether to update URL hash with target ID",
 					"value": {
 						"type": "boolean"
+					}
+				},
+				{
+					"name": "data-ln-scrollspy",
+					"description": "Control state: id of the active section. Written by the component as sections scroll past; write an id to activate its link, empty for none.",
+					"value": {
+						"type": "string"
 					}
 				},
 				{
@@ -2243,6 +2297,31 @@
 					"description": "Accessible label template for translation removal buttons",
 					"value": {
 						"type": "string"
+					}
+				},
+				{
+					"name": "data-ln-typewriter",
+					"description": "Control state: running (phrases rotate) or paused (current phrase shown in full)",
+					"value": {
+						"type": "enum",
+						"items": [
+							"paused",
+							"running"
+						]
+					}
+				},
+				{
+					"name": "data-ln-typewriter-hold",
+					"description": "Milliseconds a complete phrase stays on screen",
+					"value": {
+						"type": "number"
+					}
+				},
+				{
+					"name": "data-ln-typewriter-speed",
+					"description": "Milliseconds per typed character; erasing runs twice as fast",
+					"value": {
+						"type": "number"
 					}
 				},
 				{

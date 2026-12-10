@@ -526,6 +526,40 @@
 				}
 			]
 		},
+		"ln-count": {
+			"emits": [
+				{
+					"name": "ln-count:before-start",
+					"cancelable": true,
+					"description": "Host entered the viewport; about to count. `preventDefault()` shows the final value without animating.",
+					"detail": "{ value: number }",
+					"source": "static"
+				},
+				{
+					"name": "ln-count:done",
+					"cancelable": false,
+					"description": "Final value shown (after a count, a skip, or a direct `done` write).",
+					"detail": "{ value: number | null }",
+					"source": "static"
+				},
+				{
+					"name": "ln-count:start",
+					"cancelable": false,
+					"description": "Counting started.",
+					"detail": "{ value: number }",
+					"source": "static"
+				}
+			],
+			"listens": [
+				{
+					"name": "ln-core:locale-change",
+					"cancelable": false,
+					"description": "Dispatched on `document` whenever a `lang` attribute changes anywhere in the page; `ln-date`, `ln-number` and `ln-time` re-format on it. The language is switched by setting `lang` — never by dispatching this event.",
+					"detail": "{}",
+					"source": "static"
+				}
+			]
+		},
 		"ln-data-coordinator": {
 			"emits": [
 				{
@@ -1668,6 +1702,39 @@
 				}
 			]
 		},
+		"ln-marquee": {
+			"emits": [
+				{
+					"name": "ln-marquee:before-pause",
+					"cancelable": true,
+					"description": "`paused` was written. `preventDefault()` keeps it running.",
+					"detail": "{ target: HTMLElement }",
+					"source": "static"
+				},
+				{
+					"name": "ln-marquee:before-resume",
+					"cancelable": true,
+					"description": "`running` was written. `preventDefault()` keeps it paused.",
+					"detail": "{ target: HTMLElement }",
+					"source": "static"
+				},
+				{
+					"name": "ln-marquee:pause",
+					"cancelable": false,
+					"description": "Track stopped.",
+					"detail": "{ target: HTMLElement }",
+					"source": "static"
+				},
+				{
+					"name": "ln-marquee:resume",
+					"cancelable": false,
+					"description": "Track moving again.",
+					"detail": "{ target: HTMLElement }",
+					"source": "static"
+				}
+			],
+			"listens": []
+		},
 		"ln-modal": {
 			"emits": [
 				{
@@ -1751,6 +1818,20 @@
 					"cancelable": false,
 					"description": "Dispatched on `document` whenever a `lang` attribute changes anywhere in the page; `ln-date`, `ln-number` and `ln-time` re-format on it. The language is switched by setting `lang` — never by dispatching this event.",
 					"detail": "{}",
+					"source": "static"
+				},
+				{
+					"name": "ln-count:done",
+					"cancelable": false,
+					"description": "Final value shown (after a count, a skip, or a direct `done` write).",
+					"detail": "{ value: number | null }",
+					"source": "static"
+				},
+				{
+					"name": "ln-count:start",
+					"cancelable": false,
+					"description": "Counting started.",
+					"detail": "{ value: number }",
 					"source": "static"
 				}
 			]
@@ -1988,6 +2069,25 @@
 				}
 			]
 		},
+		"ln-reveal": {
+			"emits": [
+				{
+					"name": "ln-reveal:before-show",
+					"cancelable": true,
+					"description": "Host is entering the viewport. `preventDefault()` keeps it `idle`. Not emitted for hosts already visible on load.",
+					"detail": "{ target: HTMLElement }",
+					"source": "static"
+				},
+				{
+					"name": "ln-reveal:show",
+					"cancelable": false,
+					"description": "Entrance started; host is `shown`.",
+					"detail": "{ target: HTMLElement }",
+					"source": "static"
+				}
+			],
+			"listens": []
+		},
 		"ln-router": {
 			"emits": [
 				{
@@ -2028,6 +2128,25 @@
 					"cancelable": false,
 					"description": "Dispatched immediately after `scrollIntoView` is triggered.",
 					"detail": "{ target: HTMLElement, link: HTMLElement, href: string }",
+					"source": "static"
+				}
+			],
+			"listens": []
+		},
+		"ln-scrollspy": {
+			"emits": [
+				{
+					"name": "ln-scrollspy:before-change",
+					"cancelable": true,
+					"description": "The active section is about to change. `preventDefault()` keeps the previous one.",
+					"detail": "{ from: string, to: string }",
+					"source": "static"
+				},
+				{
+					"name": "ln-scrollspy:change",
+					"cancelable": false,
+					"description": "`aria-current` moved to the new section's links.",
+					"detail": "{ from: string, to: string, link: HTMLAnchorElement | null }",
 					"source": "static"
 				}
 			],
@@ -2487,6 +2606,39 @@
 					"source": "static"
 				}
 			]
+		},
+		"ln-typewriter": {
+			"emits": [
+				{
+					"name": "ln-typewriter:before-pause",
+					"cancelable": true,
+					"description": "`paused` was written. `preventDefault()` keeps it running.",
+					"detail": "{ index: number }",
+					"source": "static"
+				},
+				{
+					"name": "ln-typewriter:before-resume",
+					"cancelable": true,
+					"description": "`running` was written. `preventDefault()` keeps it paused.",
+					"detail": "{ index: number }",
+					"source": "static"
+				},
+				{
+					"name": "ln-typewriter:pause",
+					"cancelable": false,
+					"description": "Paused; the current phrase is shown in full.",
+					"detail": "{ index: number }",
+					"source": "static"
+				},
+				{
+					"name": "ln-typewriter:resume",
+					"cancelable": false,
+					"description": "Rotation resumed.",
+					"detail": "{ index: number }",
+					"source": "static"
+				}
+			],
+			"listens": []
 		},
 		"ln-ui-coordinator": {
 			"emits": [

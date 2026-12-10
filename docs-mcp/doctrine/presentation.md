@@ -151,6 +151,7 @@ Every presentation module exports functional SCSS mixins:
 - `@mixin cta-box`
 - `@mixin glass-panel`, `@mixin glow-hover`
 - `@mixin photo-backdrop($scrim: photo-scrim())` and `@function photo-scrim($angle: 90deg, $from: 92%, $to: 30%)`
+- `@mixin scroll-progress`, `@mixin timeline-progress`, `@mixin scroll-lit` (CSS-only scroll-driven motion from `theme/presentation/_scroll.scss`, progressively enhanced with `@supports` and `@include motion-safe`)
 
 Project developers can compose these mixins against completely custom semantic IDs without placing a single component class in their HTML:
 
@@ -225,6 +226,7 @@ Presentation marketing pages in `ln-ashlar` use the exact same Layer 1 component
 - **Lead Capture & Inquiries:** Use [`ln-modal`](../components/ln-modal.md) (`<dialog data-ln-modal>`) for high-converting contact and demo modals.
 - **Billing Period Switches:** Use [`ln-tabs`](../components/ln-tabs.md) or accessible button groups for monthly / annual pricing toggles.
 - **Live Theme & Appearance Pickers:** Use [`ln-popover`](../components/ln-popover.md) (`popover` API with graceful polyfill) for non-modal floating control panels.
+- **Presentation Motion & Navigation Decorators:** Use [`ln-typewriter`](../components/ln-typewriter.md) for rotating hero phrases, [`ln-marquee`](../components/ln-marquee.md) for seamless logo/capability tickers, [`ln-reveal`](../components/ln-reveal.md) for staggered below-the-fold entrances, [`ln-count`](../components/ln-count.md) for viewport-triggered metric count-ups, and [`ln-scrollspy`](../components/ln-scrollspy.md) (paired with [`ln-scroll`](../components/ln-scroll.md)) for active section highlighting (`aria-current="location"`).
 - **Collapsed Header Menu:** Below the `nav` breakpoint (`$bp-nav`, 820px) `.site-header` hides `.nav-menu` and shows `.menu-toggle`. The toggle opens a `<nav>` that is a **direct child** of `.site-header`, driven by [`ln-toggle`](../components/ln-toggle.md) + `.collapsible`. Above the breakpoint, both the toggle and the panel are hidden.
 
 ```html

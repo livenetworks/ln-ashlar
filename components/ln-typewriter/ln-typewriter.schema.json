@@ -1,0 +1,41 @@
+{
+	"$comment": "This file is partly generated. The $comment, component, generator, and each attribute's direction, sources, type, values, fallback, and description keys are owned by the generator and synchronized from JS source code. All other keys are preserved and safe to hand-author. Regenerate with `npm run sync:ln-schemas`.",
+	"component": "ln-typewriter",
+	"generator": "scripts/sync-ln-schemas.mjs",
+	"attributes": {
+		"data-ln-typewriter": {
+			"direction": "both",
+			"sources": [
+				"ln-typewriter.scss",
+				"src/ln-typewriter.js"
+			],
+			"type": "enum",
+			"values": [
+				"running",
+				"paused"
+			],
+			"fallback": "running",
+			"description": "Control state: running (phrases rotate) or paused (current phrase shown in full)"
+		},
+		"data-ln-typewriter-hold": {
+			"direction": null,
+			"sources": [
+				"src/ln-typewriter.js"
+			],
+			"type": "integer",
+			"fallback": 1800,
+			"min": 0,
+			"description": "Milliseconds a complete phrase stays on screen"
+		},
+		"data-ln-typewriter-speed": {
+			"direction": null,
+			"sources": [
+				"src/ln-typewriter.js"
+			],
+			"type": "integer",
+			"fallback": 70,
+			"min": 10,
+			"description": "Milliseconds per typed character; erasing runs twice as fast"
+		}
+	}
+}

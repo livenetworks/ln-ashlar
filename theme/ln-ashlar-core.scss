@@ -13,9 +13,11 @@
 @use '../components/ln-external-links/ln-external-links';
 @use '../components/ln-filter/ln-filter';
 @use '../components/ln-list/ln-list';
+@use '../components/ln-marquee/ln-marquee';
 @use '../components/ln-modal/ln-modal';
 @use '../components/ln-popover/ln-popover';
 @use '../components/ln-repeater/ln-repeater';
+@use '../components/ln-reveal/ln-reveal';
 @use '../components/ln-search/ln-search';
 @use '../components/ln-sortable/ln-sortable';
 @use '../components/ln-table/ln-table';
@@ -23,5 +25,6 @@
 @use '../components/ln-toast/ln-toast';
 @use '../components/ln-toggle/ln-toggle';
 @use '../components/ln-tooltip/ln-tooltip';
+@use '../components/ln-typewriter/ln-typewriter';
 @use '../components/ln-upload/ln-upload';
 @use '../components/ln-validate/ln-validate';

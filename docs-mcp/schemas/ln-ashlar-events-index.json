@@ -555,6 +555,7 @@
 				"ln-core"
 			],
 			"listened_by": [
+				"ln-count",
 				"ln-date",
 				"ln-number",
 				"ln-time"
@@ -705,6 +706,40 @@
 			"description": "Dispatched upon successful document edit.",
 			"detail": "{ record: Object, id: ID, message: String, meta: Object }",
 			"source": "mixed"
+		},
+		"ln-count:before-start": {
+			"emitted_by": [
+				"ln-count"
+			],
+			"listened_by": [],
+			"cancelable": true,
+			"description": "Host entered the viewport; about to count. `preventDefault()` shows the final value without animating.",
+			"detail": "{ value: number }",
+			"source": "static"
+		},
+		"ln-count:done": {
+			"emitted_by": [
+				"ln-count"
+			],
+			"listened_by": [
+				"ln-number"
+			],
+			"cancelable": false,
+			"description": "Final value shown (after a count, a skip, or a direct `done` write).",
+			"detail": "{ value: number | null }",
+			"source": "static"
+		},
+		"ln-count:start": {
+			"emitted_by": [
+				"ln-count"
+			],
+			"listened_by": [
+				"ln-number"
+			],
+			"cancelable": false,
+			"description": "Counting started.",
+			"detail": "{ value: number }",
+			"source": "static"
 		},
 		"ln-data-coordinator:error": {
 			"emitted_by": [
@@ -1434,6 +1469,46 @@
 			"detail": "{ field: String, direction: String, matched: Number, total: Number }",
 			"source": "static"
 		},
+		"ln-marquee:before-pause": {
+			"emitted_by": [
+				"ln-marquee"
+			],
+			"listened_by": [],
+			"cancelable": true,
+			"description": "`paused` was written. `preventDefault()` keeps it running.",
+			"detail": "{ target: HTMLElement }",
+			"source": "static"
+		},
+		"ln-marquee:before-resume": {
+			"emitted_by": [
+				"ln-marquee"
+			],
+			"listened_by": [],
+			"cancelable": true,
+			"description": "`running` was written. `preventDefault()` keeps it paused.",
+			"detail": "{ target: HTMLElement }",
+			"source": "static"
+		},
+		"ln-marquee:pause": {
+			"emitted_by": [
+				"ln-marquee"
+			],
+			"listened_by": [],
+			"cancelable": false,
+			"description": "Track stopped.",
+			"detail": "{ target: HTMLElement }",
+			"source": "static"
+		},
+		"ln-marquee:resume": {
+			"emitted_by": [
+				"ln-marquee"
+			],
+			"listened_by": [],
+			"cancelable": false,
+			"description": "Track moving again.",
+			"detail": "{ target: HTMLElement }",
+			"source": "static"
+		},
 		"ln-modal:before-close": {
 			"emitted_by": [
 				"ln-modal"
@@ -1788,6 +1863,26 @@
 			"detail": "{ item?: HTMLElement, index?: number, focusNeighbor?: boolean }",
 			"source": "static"
 		},
+		"ln-reveal:before-show": {
+			"emitted_by": [
+				"ln-reveal"
+			],
+			"listened_by": [],
+			"cancelable": true,
+			"description": "Host is entering the viewport. `preventDefault()` keeps it `idle`. Not emitted for hosts already visible on load.",
+			"detail": "{ target: HTMLElement }",
+			"source": "static"
+		},
+		"ln-reveal:show": {
+			"emitted_by": [
+				"ln-reveal"
+			],
+			"listened_by": [],
+			"cancelable": false,
+			"description": "Entrance started; host is `shown`.",
+			"detail": "{ target: HTMLElement }",
+			"source": "static"
+		},
 		"ln-router:before-navigate": {
 			"emitted_by": [
 				"ln-router"
@@ -1836,6 +1931,26 @@
 			"cancelable": false,
 			"description": "Dispatched immediately after `scrollIntoView` is triggered.",
 			"detail": "{ target: HTMLElement, link: HTMLElement, href: string }",
+			"source": "static"
+		},
+		"ln-scrollspy:before-change": {
+			"emitted_by": [
+				"ln-scrollspy"
+			],
+			"listened_by": [],
+			"cancelable": true,
+			"description": "The active section is about to change. `preventDefault()` keeps the previous one.",
+			"detail": "{ from: string, to: string }",
+			"source": "static"
+		},
+		"ln-scrollspy:change": {
+			"emitted_by": [
+				"ln-scrollspy"
+			],
+			"listened_by": [],
+			"cancelable": false,
+			"description": "`aria-current` moved to the new section's links.",
+			"detail": "{ from: string, to: string, link: HTMLAnchorElement | null }",
 			"source": "static"
 		},
 		"ln-search:change": {
@@ -2332,6 +2447,46 @@
 			"cancelable": false,
 			"description": "Requests deactivation of a language programmatically. Event listener is bound to the container element (`data-ln-translations`), not `document`.",
 			"detail": "{ lang: String }",
+			"source": "static"
+		},
+		"ln-typewriter:before-pause": {
+			"emitted_by": [
+				"ln-typewriter"
+			],
+			"listened_by": [],
+			"cancelable": true,
+			"description": "`paused` was written. `preventDefault()` keeps it running.",
+			"detail": "{ index: number }",
+			"source": "static"
+		},
+		"ln-typewriter:before-resume": {
+			"emitted_by": [
+				"ln-typewriter"
+			],
+			"listened_by": [],
+			"cancelable": true,
+			"description": "`running` was written. `preventDefault()` keeps it paused.",
+			"detail": "{ index: number }",
+			"source": "static"
+		},
+		"ln-typewriter:pause": {
+			"emitted_by": [
+				"ln-typewriter"
+			],
+			"listened_by": [],
+			"cancelable": false,
+			"description": "Paused; the current phrase is shown in full.",
+			"detail": "{ index: number }",
+			"source": "static"
+		},
+		"ln-typewriter:resume": {
+			"emitted_by": [
+				"ln-typewriter"
+			],
+			"listened_by": [],
+			"cancelable": false,
+			"description": "Rotation resumed.",
+			"detail": "{ index: number }",
 			"source": "static"
 		},
 		"ln-upload:before-clear": {

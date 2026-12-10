@@ -1,0 +1,21 @@
+{
+	"$comment": "This file is partly generated. The $comment, component, generator, and each attribute's direction, sources, type, values, fallback, and description keys are owned by the generator and synchronized from JS source code. All other keys are preserved and safe to hand-author. Regenerate with `npm run sync:ln-schemas`.",
+	"component": "ln-reveal",
+	"generator": "scripts/sync-ln-schemas.mjs",
+	"attributes": {
+		"data-ln-reveal": {
+			"direction": "both",
+			"sources": [
+				"ln-reveal.scss",
+				"src/ln-reveal.js"
+			],
+			"type": "enum",
+			"values": [
+				"idle",
+				"shown"
+			],
+			"fallback": "shown",
+			"description": "Control state. Bare: decided on load (visible content stays visible, content below the viewport is armed). idle: hidden, plays the entrance when it scrolls into view. shown: visible."
+		}
+	}
+}

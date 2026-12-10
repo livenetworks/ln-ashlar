@@ -130,6 +130,7 @@ This service module exposes no declarative HTML attributes directly on itself.
 | `tokenizeSearchQuery` | `(raw: unknown)` | `Array<String>` | Tokenizes search queries on whitespace for multi-term AND matching. |
 | `matchesSearchTokens` | `(text: String, tokens: Array<String>)` | `Boolean` | Evaluates case-insensitive AND matching of tokens across text content. |
 | `matchesFilterValues` | `(text: String, values: Array<String>)` | `Boolean` | Evaluates case-insensitive OR matching of active filter values. |
+| `prefersReducedMotion` | `()` | `Boolean` | Returns `true` when `(prefers-reduced-motion: reduce)` matches. Read live on every call for JS-driven motion components (`motion.js`). |
 
 ### Events API
 
@@ -156,6 +157,7 @@ This service module exposes no declarative HTML attributes directly on itself.
 - **`progress.js`** — `calculateProgress`
 - **`matching.js`** — `normalizeSearchTerm`, `tokenizeSearchQuery`, `parseSearchFields`, `matchesSearchTokens`, `collapseSearchParts`, `matchesFilterValues`
 - **`compare.js`** — `detectValueType`, `compareValues`
+- **`motion.js`** — `prefersReducedMotion`
 
 ---
 

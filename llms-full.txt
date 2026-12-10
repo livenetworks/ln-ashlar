@@ -125,7 +125,8 @@ Before writing or editing HTML, SCSS, or JS code, verify:
 
 | Component | Use for | Don't use for |
 |---|---|---|
-| `ln-nav` | Primary navigation: navbars, sidebars | Breadcrumbs; panel switching → `ln-tabs` |
+| `ln-nav` | Primary navigation: navbars, sidebars | Breadcrumbs; panel switching → `ln-tabs`; single-page section tracking → `ln-scrollspy` |
+| `ln-scrollspy` | One-page / presentation navigation highlighting the active `#section` with `aria-current="location"` | Multi-page / SPA pathname highlighting → `ln-nav`; smooth scrolling → `ln-scroll` |
 | `ln-tabs` | Mutually exclusive panels. Hash deep-linking or localStorage persistence | Independent collapsibles → `ln-accordion` / `ln-toggle` |
 | `ln-breadcrumbs` | Location trail in deep hierarchies. **Not a JS component** — semantic HTML + SCSS only | Primary navigation → `ln-nav` |
 | `ln-link` | Links needing special behaviour: external, download, route hints | Standard internal navigation → plain `<a>` |
@@ -152,6 +153,15 @@ Before writing or editing HTML, SCSS, or JS code, verify:
 |---|---|---|
 | `ln-key` | Application keyboard shortcuts or grouped retrofit maps that activate/focus existing semantic targets | Replacing native button/link keyboard behavior; arbitrary command execution |
 | `ln-scroll` | Smooth anchor scrolling to targets (`href` or `data-ln-scroll`) with optional form presets | Full SPA page navigation → `ln-router` |
+
+## Presentation & Motion
+
+| Component | Use for | Don't use for |
+|---|---|---|
+| `ln-count` | Scroll-triggered count-up for hero/KPI metrics (`<data value="...">`) that restores authored text | Static formatted numbers → `ln-number`; years, phone numbers, or codes |
+| `ln-marquee` | Endless horizontal logo, skill, or partner ticker (`<ul>`) on the CSS compositor | Interactive carousels, paginated lists, or long readable paragraphs |
+| `ln-reveal` | One-time fade-and-rise viewport entrance for below-the-fold sections and staggered card grids | Above-the-fold hero content; permanent visibility toggling → `ln-toggle` |
+| `ln-typewriter` | Rotating typed/erased short hero phrases in a `<ul>` with blinking caret | Multi-line paragraphs, links/markup inside items, or live announcements |
 
 ## Data Flow & AJAX
 
@@ -1075,6 +1085,7 @@ This service module exposes no declarative HTML attributes directly on itself.
 | `tokenizeSearchQuery` | `(raw: unknown)` | `Array<String>` | Tokenizes search queries on whitespace for multi-term AND matching. |
 | `matchesSearchTokens` | `(text: String, tokens: Array<String>)` | `Boolean` | Evaluates case-insensitive AND matching of tokens across text content. |
 | `matchesFilterValues` | `(text: String, values: Array<String>)` | `Boolean` | Evaluates case-insensitive OR matching of active filter values. |
+| `prefersReducedMotion` | `()` | `Boolean` | Returns `true` when `(prefers-reduced-motion: reduce)` matches. Read live on every call for JS-driven motion components (`motion.js`). |
 
 ### Events API
 
@@ -1146,6 +1157,51 @@ This service module exposes no declarative HTML attributes directly on itself.
 | `ln-couchdb-connector:bulk-deleted` | Emits | No | Dispatched upon successful bulk deletion. | `{ response: Object, ids: Array, message: String, meta: Object }` |
 | `ln-couchdb-connector:error` | Emits | No | Dispatched upon HTTP or network errors. | `{ action: String, error: String, status: Int, conflictData?: Object, meta: Object }` |
 | `ln-couchdb-connector:config-changed` | Emits | No | Dispatched whenever `refreshConfig()` reloads URL, headers, and credentials (including on init). | `{ url: String, db: String, auth: String, headers: Object }` |
+
+---
+
+---
+
+### ln-count
+- **Classification:** `simple` | **Status:** `stable`
+- **Summary:** Counts a number up from zero when it scrolls into view, formatted for the page locale, then restores the authored text exactly.
+
+> **Classification:** 🟢 Simple component / Presentation decorator
+> Animates a figure from 0 to its value the first time it enters the viewport. The server-rendered text is the final state: crawlers, no-JS visitors and reduced-motion users read the real number, and the authored text is put back when the count ends.
+
+#### Minimal HTML Markup & Usage:
+```html
+<!-- Preferred: machine value on <data> -->
+<strong><data value="20" data-ln-count>20</data>+</strong>
+
+<!-- Combined with ln-number (stays in sync on locale change) -->
+<strong><data value="7993" data-ln-count data-ln-number>7,993</data>+</strong>
+
+<!-- Value parsed from the text, slower count -->
+<span data-ln-count data-ln-count-duration="2400">1.250</span>
+
+<!-- Re-arm from a coordinator: counts again next time it is in view -->
+<script>el.setAttribute('data-ln-count', 'idle');</script>
+```
+
+---
+
+#### Declarative API Contract (Attributes & Events):
+### Attributes Table
+
+| Attribute | Element | Type / Values | Default | Description |
+|---|---|---|---|---|
+| `data-ln-count` | any (prefer `<data>`) | `"idle"` \| `"done"` | `"idle"` | Control state. `idle`: armed, counts when it enters the viewport. `done`: final value shown. Write `idle` to re-arm. |
+| `data-ln-count-duration` | host | `Number` (ms, ≥ 0) | `1600` | Count duration. `0` shows the value at once. |
+| `value` | `<data>` host | `Number` | — | Target value; overrides text parsing. |
+
+### Events API
+
+| Event | Direction | Cancelable | Description | `detail` Object |
+|---|---|---|---|---|
+| `ln-count:before-start` | Emits | Yes | Host entered the viewport; about to count. `preventDefault()` shows the final value without animating. | `{ value: number }` |
+| `ln-count:start` | Emits | No | Counting started. | `{ value: number }` |
+| `ln-count:done` | Emits | No | Final value shown (after a count, a skip, or a direct `done` write). | `{ value: number \| null }` |
 
 ---
 
@@ -3060,6 +3116,46 @@ In Data-Driven mode, the list requests data via coordinator events and populates
 
 ---
 
+### ln-marquee
+- **Classification:** `simple` | **Status:** `stable`
+- **Summary:** Endless horizontal ticker for a list — clones the items until the track covers its container twice and loops it with a compositor-only CSS animation.
+
+> **Classification:** 🟢 Simple component / Presentation decorator
+> Makes a `<ul>` scroll sideways forever (skills, logos, clients). JavaScript only fills the track with decorative copies; the motion is a CSS `transform` animation, paused on hover and focus.
+
+#### Minimal HTML Markup & Usage:
+```html
+<aside id="skills-band" aria-label="Key areas">   <!-- parent clips: overflow: hidden -->
+    <ul data-ln-marquee>
+        <li>Cybersecurity</li>
+        <li>ISO/IEC 27001</li>
+        <li>Software architecture</li>
+    </ul>
+</aside>
+```
+
+---
+
+#### Declarative API Contract (Attributes & Events):
+### Attributes Table
+
+| Attribute | Element | Type / Values | Default | Description |
+|---|---|---|---|---|
+| `data-ln-marquee` | `<ul>` / `<ol>` | `"running"` \| `"paused"` | `"running"` | Control state. A bare host becomes `running` once its copies are in place. |
+
+### Events API
+
+| Event | Direction | Cancelable | Description | `detail` Object |
+|---|---|---|---|---|
+| `ln-marquee:before-pause` | Emits | Yes | `paused` was written. `preventDefault()` keeps it running. | `{ target: HTMLElement }` |
+| `ln-marquee:pause` | Emits | No | Track stopped. | `{ target: HTMLElement }` |
+| `ln-marquee:before-resume` | Emits | Yes | `running` was written. `preventDefault()` keeps it paused. | `{ target: HTMLElement }` |
+| `ln-marquee:resume` | Emits | No | Track moving again. | `{ target: HTMLElement }` |
+
+---
+
+---
+
 ### ln-modal
 - **Classification:** `simple` | **Status:** `stable`
 - **Summary:** A native dialog modal component that manages overlay panels, native focus trapping, scroll locking, and cancel event synchronization.
@@ -4113,6 +4209,44 @@ All emitted events bubble from the repeater root (`{ bubbles: true }`):
 
 ---
 
+### ln-reveal
+- **Classification:** `simple` | **Status:** `stable`
+- **Summary:** Plays a one-time fade-and-rise entrance when an element scrolls into view; content above the fold and no-JS pages are never hidden.
+
+> **Classification:** 🟢 Simple component / Presentation decorator
+> Fades and lifts an element in the first time it enters the viewport. SEO-safe by construction: nothing is hidden before JavaScript decides, elements already on screen at load stay put, and reduced-motion users see everything at once.
+
+#### Minimal HTML Markup & Usage:
+```html
+<header data-ln-reveal>…</header>
+
+<ul class="cards-grid">
+    <li data-ln-reveal>…</li>   <!-- siblings entering together are staggered -->
+    <li data-ln-reveal>…</li>
+    <li data-ln-reveal>…</li>
+</ul>
+```
+
+---
+
+#### Declarative API Contract (Attributes & Events):
+### Attributes Table
+
+| Attribute | Element | Type / Values | Default | Description |
+|---|---|---|---|---|
+| `data-ln-reveal` | any block | bare \| `"idle"` \| `"shown"` | bare | Control state. Bare: decided on load. `idle`: hidden, plays the entrance when it scrolls into view. `shown`: visible. |
+
+### Events API
+
+| Event | Direction | Cancelable | Description | `detail` Object |
+|---|---|---|---|---|
+| `ln-reveal:before-show` | Emits | Yes | Host is entering the viewport. `preventDefault()` keeps it `idle`. Not emitted for hosts already visible on load. | `{ target: HTMLElement }` |
+| `ln-reveal:show` | Emits | No | Entrance started; host is `shown`. | `{ target: HTMLElement }` |
+
+---
+
+---
+
 ### ln-router
 - **Classification:** `coordinator` | **Status:** `stable`
 - **Summary:** SPA router engine managing declarative template routes, path specificity ranking, multi-region outlets, View Transitions, and teardown lifecycles.
@@ -4262,6 +4396,45 @@ All emitted events bubble from the repeater root (`{ bubbles: true }`):
 |---|---|---|---|---|
 | `ln-scroll:before-scroll` | Emits | Yes | Dispatched on link/button before scrolling begins. Calling `e.preventDefault()` halts scroll. | `{ target: HTMLElement, link: HTMLElement, href: string }` |
 | `ln-scroll:scrolled` | Emits | No | Dispatched immediately after `scrollIntoView` is triggered. | `{ target: HTMLElement, link: HTMLElement, href: string }` |
+
+---
+
+---
+
+### ln-scrollspy
+- **Classification:** `simple` | **Status:** `stable`
+- **Summary:** Marks the in-page navigation link of the section currently being read with aria-current="location", from IntersectionObserver reports.
+
+> **Classification:** 🟢 Simple component / Navigation decorator
+> Put it on the list (or nav) that holds `#fragment` links. As sections scroll past, the link of the active section gets `aria-current="location"`; the host's `data-ln-scrollspy` holds the active section id.
+
+#### Minimal HTML Markup & Usage:
+```html
+<ul class="nav-menu" data-ln-scrollspy>
+    <li><a href="#about" class="nav-link" data-ln-scroll>About</a></li>
+    <li><a href="#work" class="nav-link" data-ln-scroll>Work</a></li>
+    <li><a href="#contact" class="nav-link" data-ln-scroll>Contact</a></li>
+</ul>
+
+<!-- A second (mobile) menu can spy the same sections independently -->
+<nav id="site-menu"><ul data-ln-scrollspy>…</ul></nav>
+```
+
+---
+
+#### Declarative API Contract (Attributes & Events):
+### Attributes Table
+
+| Attribute | Element | Type / Values | Default | Description |
+|---|---|---|---|---|
+| `data-ln-scrollspy` | list / nav holding the links | `String` (section id) | `""` | Control state: id of the active section. Written by the component; write an id to activate its link, empty for none. |
+
+### Events API
+
+| Event | Direction | Cancelable | Description | `detail` Object |
+|---|---|---|---|---|
+| `ln-scrollspy:before-change` | Emits | Yes | The active section is about to change. `preventDefault()` keeps the previous one. | `{ from: string, to: string }` |
+| `ln-scrollspy:change` | Emits | No | `aria-current` moved to the new section's links. | `{ from: string, to: string, link: HTMLAnchorElement \| null }` |
 
 ---
 
@@ -6004,6 +6177,52 @@ The initialized instance is exposed on the container element via `dom.lnTranslat
 > - The default language is not read from `trans`; its values live in the base fields filled by `ln-form`.
 > - The base fields are never written by this component.
 > - **Intentional non-transactional `ln-fill` semantics:** `_clearLanguages()` always clears previous record languages first (including SSR ones) to prevent cross-record data bleed when switching records in Edit modals. If an external listener vetoes `ln-translations:before-add` for one language, only that language is skipped while the rest of the record still hydrates cleanly.
+
+---
+
+---
+
+### ln-typewriter
+- **Classification:** `simple` | **Status:** `stable`
+- **Summary:** Rotates the items of a list one at a time, typing and erasing each phrase with a caret; the full list stays in the HTML for crawlers and no-JS visitors.
+
+> **Classification:** 🟢 Simple component / Presentation decorator
+> Turns a `<ul>` of short phrases into a rotating, typed line ("Software Architect", "ISO Lead Auditor", …). Every phrase is real list content; the component only hides the inactive items and trims the active one while typing.
+
+#### Minimal HTML Markup & Usage:
+```html
+<ul data-ln-typewriter>
+    <li>ISO 27001 Lead Auditor</li>
+    <li>Software Architect</li>
+    <li>Founder of Live Networks</li>
+</ul>
+
+<!-- Slower typing, longer hold -->
+<ul data-ln-typewriter data-ln-typewriter-speed="110" data-ln-typewriter-hold="2600">…</ul>
+```
+
+Without JavaScript the list is a list; show it on one line in project CSS, e.g.
+`[data-ln-typewriter]:not([data-ln-typewriter="running"], [data-ln-typewriter="paused"]) > li + li::before { content: " · "; }`.
+
+---
+
+#### Declarative API Contract (Attributes & Events):
+### Attributes Table
+
+| Attribute | Element | Type / Values | Default | Description |
+|---|---|---|---|---|
+| `data-ln-typewriter` | `<ul>` / `<ol>` | `"running"` \| `"paused"` | `"running"` | Control state. A bare host is written `running` when it starts. `paused` shows the current phrase in full. |
+| `data-ln-typewriter-speed` | host | `Number` (ms, ≥ 10) | `70` | Milliseconds per typed character. |
+| `data-ln-typewriter-hold` | host | `Number` (ms, ≥ 0) | `1800` | How long a complete phrase stays. |
+
+### Events API
+
+| Event | Direction | Cancelable | Description | `detail` Object |
+|---|---|---|---|---|
+| `ln-typewriter:before-pause` | Emits | Yes | `paused` was written. `preventDefault()` keeps it running. | `{ index: number }` |
+| `ln-typewriter:pause` | Emits | No | Paused; the current phrase is shown in full. | `{ index: number }` |
+| `ln-typewriter:before-resume` | Emits | Yes | `running` was written. `preventDefault()` keeps it paused. | `{ index: number }` |
+| `ln-typewriter:resume` | Emits | No | Rotation resumed. | `{ index: number }` |
 
 ---
 

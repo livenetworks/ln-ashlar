@@ -106,7 +106,8 @@
 				background-color: var(--bg-hover);
 			}
 
-			&.active {
+			&.active,
+			&[aria-current]:not([aria-current="false"]) {
 				color: hsl(var(--color-primary));
 				background-color: color-mix(in srgb, hsl(var(--color-primary)) 10%, transparent);
 			}
@@ -162,7 +163,7 @@
 			}
 
 			&.active,
-			&[aria-current="page"] {
+			&[aria-current]:not([aria-current="false"]) {
 				color: hsl(var(--color-primary));
 				background-color: color-mix(in srgb, hsl(var(--color-primary)) 10%, transparent);
 			}

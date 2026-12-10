@@ -199,7 +199,7 @@ function Q(e, t) {
   }
   return e;
 }
-function De(e, t) {
+function qe(e, t) {
   e.matches && e.matches("[data-ln-form], [data-ln-fillable]") && (window.lnCore._debugSink && window.lnCore._debugSink("event", "ln-fill", e, t ?? null), e.dispatchEvent(new CustomEvent("ln-fill", { detail: t ?? null, bubbles: !0 })));
   const n = e.querySelectorAll("[data-ln-form], [data-ln-fillable]");
   for (let a = 0; a < n.length; a++)
@@ -241,7 +241,7 @@ function J(e, t) {
   }
   return e;
 }
-function Ie(e, t, n, a, l, i) {
+function De(e, t, n, a, l, i) {
   const r = {};
   for (let o = 0; o < e.children.length; o++) {
     const s = e.children[o], c = s.getAttribute("data-ln-render-key");
@@ -262,8 +262,8 @@ function Ie(e, t, n, a, l, i) {
   }
   e.textContent = "", e.appendChild(d);
 }
-typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.fillTemplate = J, window.lnCore.fill = Q, window.lnCore.lnFill = De, window.lnCore.renderList = Ie);
-function I(e, t, n) {
+typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.fillTemplate = J, window.lnCore.fill = Q, window.lnCore.lnFill = qe, window.lnCore.renderList = De);
+function D(e, t, n) {
   const a = e.getAttribute(t);
   return a === null ? n : a;
 }
@@ -335,7 +335,7 @@ function te(e, t, n, a, l) {
     }
   return !0;
 }
-function qe(e, t, n) {
+function Ie(e, t, n) {
   for (const a in n) {
     const [l, i, r] = n[a];
     Object.defineProperty(e, a, {
@@ -378,10 +378,10 @@ function $e(e) {
           break;
         case "string":
         default:
-          l = I;
+          l = D;
           break;
       }
-    l || (l = I), t[a.prop] = [l, n, a.fallback];
+    l || (l = D), t[a.prop] = [l, n, a.fallback];
   }
   return t;
 }
@@ -400,7 +400,7 @@ function Oe(e) {
   if (e.onAttrChange && e.declared) for (const n of e.declared) t.add(n);
   return t;
 }
-typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.defineAttrs = qe, window.lnCore.attrSpec = $e, window.lnCore.attrStr = I, window.lnCore.attrInt = K, window.lnCore.attrBool = P, window.lnCore.attrList = X, window.lnCore.attrEnum = Y, window.lnCore.attrFloat = Z, window.lnCore.attrJson = ee);
+typeof window < "u" && (window.lnCore = window.lnCore || {}, window.lnCore.defineAttrs = Ie, window.lnCore.attrSpec = $e, window.lnCore.attrStr = D, window.lnCore.attrInt = K, window.lnCore.attrBool = P, window.lnCore.attrList = X, window.lnCore.attrEnum = Y, window.lnCore.attrFloat = Z, window.lnCore.attrJson = ee);
 function y(e, t) {
   if (!e[t.attribute]) {
     window.lnCore._persistSink && e.hasAttribute && e.hasAttribute("data-ln-persist") && window.lnCore._persistSink(e, t.selector);
@@ -863,6 +863,8 @@ const M = /* @__PURE__ */ new Set([
   "data-ln-couchdb-db",
   "data-ln-couchdb-headers",
   "data-ln-couchdb-url",
+  "data-ln-count",
+  "data-ln-count-duration",
   "data-ln-data-coordinator",
   "data-ln-data-coordinator-connector",
   "data-ln-data-coordinator-filters",
@@ -949,6 +951,8 @@ const M = /* @__PURE__ */ new Set([
   "data-ln-list-window",
   "data-ln-list-window-page",
   "data-ln-list-window-threshold",
+  "data-ln-marquee",
+  "data-ln-marquee-clone",
   "data-ln-modal",
   "data-ln-modal-close",
   "data-ln-modal-for",
@@ -990,6 +994,7 @@ const M = /* @__PURE__ */ new Set([
   "data-ln-repeater-min",
   "data-ln-repeater-reindex",
   "data-ln-repeater-remove",
+  "data-ln-reveal",
   "data-ln-route",
   "data-ln-route-keep",
   "data-ln-route-target",
@@ -1003,6 +1008,7 @@ const M = /* @__PURE__ */ new Set([
   "data-ln-scroll-focus",
   "data-ln-scroll-set",
   "data-ln-scroll-update-hash",
+  "data-ln-scrollspy",
   "data-ln-search",
   "data-ln-search-clear",
   "data-ln-search-clear-for",
@@ -1098,6 +1104,9 @@ const M = /* @__PURE__ */ new Set([
   "data-ln-translations-placeholder",
   "data-ln-translations-prefix",
   "data-ln-translations-remove-label",
+  "data-ln-typewriter",
+  "data-ln-typewriter-hold",
+  "data-ln-typewriter-speed",
   "data-ln-ui-coordinator",
   "data-ln-upload",
   "data-ln-upload-accept",
@@ -1263,7 +1272,7 @@ function it(e = typeof document < "u" ? document : null, t = M) {
   }
   return a;
 }
-function q(e = typeof document < "u" ? document : null, t = {}) {
+function I(e = typeof document < "u" ? document : null, t = {}) {
   if (!e)
     return { idIssues: [], storeIssues: [], uniquenessIssues: [], spellingIssues: [], total: 0 };
   const n = t.validAttributes || M, a = ot(e), l = rt(e), i = lt(e), r = it(e, n), d = [
@@ -1283,14 +1292,14 @@ function q(e = typeof document < "u" ? document : null, t = {}) {
     total: d.length
   };
 }
-let D = null;
+let q = null;
 function g(e = typeof document < "u" ? document : null, t = 50, n = null) {
   if (!e || !L()) return;
-  clearTimeout(D);
+  clearTimeout(q);
   const a = () => {
-    D = setTimeout(() => {
-      D = null;
-      const l = q(e);
+    q = setTimeout(() => {
+      q = null;
+      const l = I(e);
       n && n(l);
     }, t);
   };
@@ -1336,7 +1345,7 @@ function ut() {
     return this.dom = i, g(i), V(), this;
   }
   a.prototype.verify = function(i, r) {
-    return q(i || (this.dom ? this.dom.ownerDocument || this.dom : document), r);
+    return I(i || (this.dom ? this.dom.ownerDocument || this.dom : document), r);
   }, a.prototype.destroy = function() {
     delete this.dom[t], V();
   };
@@ -1346,12 +1355,12 @@ function ut() {
     onSubtreeChange: (i) => g(i)
   });
   l.verify = function(i, r) {
-    return q(i || document, r);
+    return I(i || document, r);
   }, l.schedule = function(i, r, d) {
     return g(i || document, r, d);
   };
 })();
 export {
   g as scheduleVerification,
-  q as verifyDOM
+  I as verifyDOM
 };

@@ -98,6 +98,11 @@ Each component ships one file — usage guide plus architecture reference
 | Translations | `data-ln-translations` | [components/ln-translations/README.md](../components/ln-translations/README.md) |
 | Repeater | `data-ln-repeater` | [components/ln-repeater/README.md](../components/ln-repeater/README.md) |
 | External Links | (automatic) | [components/ln-external-links/README.md](../components/ln-external-links/README.md) |
+| Count | `data-ln-count` | [components/ln-count/README.md](../components/ln-count/README.md) |
+| Marquee | `data-ln-marquee` | [components/ln-marquee/README.md](../components/ln-marquee/README.md) |
+| Reveal | `data-ln-reveal` | [components/ln-reveal/README.md](../components/ln-reveal/README.md) |
+| Scrollspy | `data-ln-scrollspy` | [components/ln-scrollspy/README.md](../components/ln-scrollspy/README.md) |
+| Typewriter | `data-ln-typewriter` | [components/ln-typewriter/README.md](../components/ln-typewriter/README.md) |
 
 ---
 

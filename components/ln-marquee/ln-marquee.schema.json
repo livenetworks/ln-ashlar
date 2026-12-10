@@ -1,0 +1,27 @@
+{
+	"$comment": "This file is partly generated. The $comment, component, generator, and each attribute's direction, sources, type, values, fallback, and description keys are owned by the generator and synchronized from JS source code. All other keys are preserved and safe to hand-author. Regenerate with `npm run sync:ln-schemas`.",
+	"component": "ln-marquee",
+	"generator": "scripts/sync-ln-schemas.mjs",
+	"attributes": {
+		"data-ln-marquee": {
+			"direction": "both",
+			"sources": [
+				"ln-marquee.scss",
+				"src/ln-marquee.js"
+			],
+			"type": "enum",
+			"values": [
+				"running",
+				"paused"
+			],
+			"fallback": "running",
+			"description": "Control state: running (track scrolls) or paused. A bare host becomes running once its copies are in place."
+		},
+		"data-ln-marquee-clone": {
+			"direction": "runtime",
+			"sources": [
+				"src/ln-marquee.js"
+			]
+		}
+	}
+}

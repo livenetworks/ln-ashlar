@@ -303,6 +303,11 @@ For detailed manual instructions, properties, attributes, and events of individu
 | **Translations** | 🗣️ **[ln-translations docs](components/ln-translations/README.md)** | 📄 **[translations architecture](components/ln-translations/README.md)** |
 | **Repeater** | 🔁 **[ln-repeater docs](components/ln-repeater/README.md)** | 📄 **[repeater architecture](components/ln-repeater/README.md)** |
 | **External Links** | 🌐 **[ln-external-links docs](components/ln-external-links/README.md)** | 📄 **[external-links architecture](components/ln-external-links/README.md)** |
+| **Count** | 🔢 **[ln-count docs](components/ln-count/README.md)** | 📄 **[count architecture](components/ln-count/README.md)** |
+| **Marquee** | 🎞️ **[ln-marquee docs](components/ln-marquee/README.md)** | 📄 **[marquee architecture](components/ln-marquee/README.md)** |
+| **Reveal** | ✨ **[ln-reveal docs](components/ln-reveal/README.md)** | 📄 **[reveal architecture](components/ln-reveal/README.md)** |
+| **Scrollspy** | 🧭 **[ln-scrollspy docs](components/ln-scrollspy/README.md)** | 📄 **[scrollspy architecture](components/ln-scrollspy/README.md)** |
+| **Typewriter** | ⌨️ **[ln-typewriter docs](components/ln-typewriter/README.md)** | 📄 **[typewriter architecture](components/ln-typewriter/README.md)** |
 | **Debug** | 🐞 **[ln-debug docs](components/ln-debug/README.md)** | 📄 **[debug architecture](components/ln-debug/README.md)** |
 
 ---

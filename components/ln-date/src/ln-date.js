@@ -315,19 +315,32 @@ import {
 
 	_component.prototype._initTextElement = function () {
 		const dom = this.dom;
-		const valAttr = dom.getAttribute('data-ln-value');
+		let valAttr = dom.getAttribute('data-ln-value');
 		const dateAttr = dom.getAttribute('data-ln-date');
 		const datetimeAttr = dom.getAttribute('datetime');
+
+		let attrSource = null;
+		if (datetimeAttr !== null && datetimeAttr !== '') {
+			attrSource = datetimeAttr;
+		} else if (dateAttr !== null && dateAttr !== '' && dateAttr !== 'true' && !KEYWORD_RE.test(dateAttr)) {
+			attrSource = dateAttr;
+		}
+
+		// A data-ln-value this instance wrote is a copy of its source, not a source, so read
+		// the source again: datetime or data-ln-date can be rewritten (a recycled ln-table row
+		// gets another record), and replaced text reaches here before _onSubtreeChange when an
+		// attribute changes in the same task. Text this instance formatted keeps the copy:
+		// the copy is then the only raw value left.
+		const ownMirror = this._autoValue && valAttr !== null && valAttr === this._mirrorValue;
+		if (ownMirror && (attrSource !== null || dom.textContent !== this._formattedText)) valAttr = null;
 
 		let candidate = null;
 		if (dom.tagName === 'TIME' && datetimeAttr !== null && datetimeAttr !== '') {
 			candidate = datetimeAttr;
 		} else if (valAttr !== null && valAttr !== '') {
 			candidate = valAttr;
-		} else if (datetimeAttr !== null && datetimeAttr !== '') {
-			candidate = datetimeAttr;
-		} else if (dateAttr !== null && dateAttr !== '' && dateAttr !== 'true' && !KEYWORD_RE.test(dateAttr)) {
-			candidate = dateAttr;
+		} else if (attrSource !== null) {
+			candidate = attrSource;
 		} else {
 			candidate = dom.textContent.trim();
 		}
@@ -336,9 +349,11 @@ import {
 		if (date && !isNaN(date.getTime())) {
 			const iso = formatDateToISO(date);
 			this._rawValue = iso;
-			if (dom.tagName !== 'TIME' && !dom.hasAttribute('data-ln-value')) {
+			if (dom.tagName !== 'TIME' && (!dom.hasAttribute('data-ln-value') || ownMirror)) {
 				this._autoValue = true;
-				dom.setAttribute('data-ln-value', iso);
+				this._mirrorValue = iso;
+				// Written only when it differs: the write re-enters here through the attribute effect.
+				if (dom.getAttribute('data-ln-value') !== iso) dom.setAttribute('data-ln-value', iso);
 			}
 			this._formatTextContent();
 		} else {

@@ -1,0 +1,36 @@
+{
+	"$comment": "This file is partly generated. The $comment, component, generator, and each attribute's direction, sources, type, values, fallback, and description keys are owned by the generator and synchronized from JS source code. All other keys are preserved and safe to hand-author. Regenerate with `npm run sync:ln-schemas`.",
+	"component": "ln-count",
+	"generator": "scripts/sync-ln-schemas.mjs",
+	"attributes": {
+		"data-ln-count": {
+			"direction": "both",
+			"sources": [
+				"src/ln-count.js"
+			],
+			"type": "enum",
+			"values": [
+				"idle",
+				"done"
+			],
+			"fallback": "idle",
+			"description": "Control state: idle (armed, counts up when it enters the viewport) or done (final value shown). Write idle to re-arm."
+		},
+		"data-ln-count-duration": {
+			"direction": null,
+			"sources": [
+				"src/ln-count.js"
+			],
+			"type": "integer",
+			"fallback": 1600,
+			"min": 0,
+			"description": "Count-up duration in milliseconds"
+		},
+		"data-ln-value": {
+			"direction": "author",
+			"sources": [
+				"src/ln-count.js"
+			]
+		}
+	}
+}

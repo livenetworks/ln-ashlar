@@ -1,0 +1,33 @@
+// ==========================================================================
+// ln-typewriter — caret
+// ==========================================================================
+// Shown only once the component runs (data-ln-typewriter="running" /
+// "paused"); a bare or inert host is a plain list. The caret is an
+// inline-block, so an erased (empty) item keeps its line box — no layout
+// shift between phrases.
+//
+//   --ln-typewriter-caret  caret color (default currentColor)
+// ==========================================================================
+
+[data-ln-typewriter="running"],
+[data-ln-typewriter="paused"] {
+	> li:not([hidden])::after {
+		content: '';
+		display: inline-block;
+		inline-size: 0.08em;
+		block-size: 1em;
+		margin-inline-start: 0.1em;
+		vertical-align: -0.12em;
+		background: var(--ln-typewriter-caret, currentColor);
+
+		@media (prefers-reduced-motion: no-preference) {
+			animation: ln-typewriter-caret 1s steps(1) infinite;
+		}
+	}
+}
+
+@keyframes ln-typewriter-caret {
+	50% {
+		opacity: 0;
+	}
+}
